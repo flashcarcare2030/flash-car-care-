@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Car Care</title>
+<style>
+body{margin:0;background:#101820;color:white;font-family:Arial;text-align:center}
+header{background:#172630;padding:25px}
+h1,h2{color:#e8bd48}
+main{max-width:600px;margin:auto;padding:15px}
+.card{background:#1d2c36;padding:20px;margin:15px 0;border-radius:14px}
+label{display:block;text-align:right;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;box-sizing:border-box;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;margin-top:15px;background:#e8bd48;border:0;border-radius:8px;font-size:17px;font-weight:bold}
+.price{color:#e8bd48}
+#result{margin-top:15px;color:#8ee0a8}
+</style>
+</head>
+<body>
+<header>
+<h1>FLASH CAR CARE</h1>
+<h2>فلاش كار كير</h2>
+<p>نهتم بعربيتك كأنها عربيتنا 🚘</p>
+<p>غسيل متنقل - عناية كاملة بالسيارة</p>
+</header>
+<main>
+<section class="card">
+<h2>خدماتنا وأسعارنا</h2>
+<p>غسيل داخلي: <span class="price">250 جنيه</span></p>
+<p>غسيل خارجي: <span class="price">250 جنيه</span></p>
+<p>باقة السيارة الواحدة: <span class="price">600 جنيه</span></p>
+</section>
+<section class="card">
+<h2>احجز خدمتك الآن</h2>
+<form id="bookingForm">
+<label>الاسم</label>
+<input id="customer" required>
+<label>رقم الموبايل</label>
+<input id="phone" type="tel" required>
+<label>نوع السيارة</label>
+<input id="car" required>
+<label>المنطقة</label>
+<select id="area" required>
+<option value="">اختر المنطقة</option>
+<option>التجمع الخامس</option>
+<option>مدينتي</option>
+<option>الشروق</option>
+<option>العبور</option>
+<option>مصر الجديدة</option>
+<option>مدينة نصر</option>
+<option>منطقة أخرى</option>
+</select>
+<label>الخدمة</label>
+<select id="service" required>
+<option value="">اختر الخدمة</option>
+<option>غسيل داخلي - 250 جنيه</option>
+<option>غسيل خارجي - 250 جنيه</option>
+<option>باقة السيارة الواحدة - 600 جنيه</option>
+</select>
+<label>تاريخ الحجز</label>
+<input id="date" type="date" required>
+<label>الوقت المناسب</label>
+<select id="time" required>
+<option value="">اختر الوقت</option>
+<option>9 صباحاً</option>
+<option>10 صباحاً</option>
+<option>11 صباحاً</option>
+<option>12 ظهراً</option>
+<option>1 ظهراً</option>
+<option>2 ظهراً</option>
+<option>3 عصراً</option>
+<option>4 عصراً</option>
+<option>5 مساءً</option>
+</select>
+<label>ملاحظات</label>
+<textarea id="notes"></textarea>
+<button type="submit">إرسال طلب الحجز</button>
+</form>
+<p id="result"></p>
+</section>
+<section class="card">
+<h2>تواصل معنا</h2>
+<p>واتساب: 01559232247</p>
+<p>الحجز لا يتأكد إلا بعد موافقة الإدارة.</p>
+</section>
+</main>
+<script>
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+const booking={
+name:document.getElementById("customer").value,
+phone:document.getElementById("phone").value,
+car:document.getElementById("car").value,
+area:document.getElementById("area").value,
+service:document.getElementById("service").value,
+date:document.getElementById("date").value,
+time:document.getElementById("time").value,
+notes:document.getElementById("notes").value,
+status:"في انتظار موافقة الإدارة"
+};
+let bookings=JSON.parse(localStorage.getItem("flashBookings")||"[]");
+bookings.push(booking);
+localStorage.setItem("flashBookings",JSON.stringify(bookings));
+document.getElementById("result").textContent="تم استلام طلبك تجريبياً، وفي انتظار موافقة الإدارة.";
+this.reset();
+});
+</script>
+</body>
+</html>
