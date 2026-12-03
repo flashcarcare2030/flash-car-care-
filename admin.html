@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة حجوزات Flash Car Care</title>
+<style>
+body{background:#101820;color:white;font-family:Arial;padding:15px;text-align:center}
+h1,h2{color:#e8bd48}
+.box{background:#1d2c36;padding:15px;margin:15px auto;border-radius:12px;max-width:650px}
+input,button{padding:12px;margin:6px;border-radius:7px;font-size:16px}
+input{width:90%;box-sizing:border-box}
+button{border:0;background:#e8bd48;font-weight:bold;cursor:pointer}
+.approve{background:#65c98a}
+.reject{background:#e36b6b}
+.booking{text-align:right;border:1px solid #52616b;padding:12px;margin:12px 0;border-radius:8px}
+#dashboard{display:none}
+#message{color:#e8bd48}
+</style>
+</head>
+<body>
+
+<h1>FLASH CAR CARE</h1>
+<h2>إدارة الحجوزات</h2>
+
+<div class="box" id="login">
+<h2>دخول الإدارة</h2>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="login()">تسجيل الدخول</button>
+</div>
+
+<p id="message"></p>
+
+<div class="box" id="dashboard">
+<button onclick="loadBookings()">تحديث الحجوزات</button>
+<button onclick="logout()">تسجيل الخروج</button>
+<div id="bookings"></div>
+</div>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://jsekidhcvipsbqrnxqhy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP';
+
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const message = document.getElementById('message');
+
+async function checkAdmin(){
+  const {data:{session}} = await db.auth.getSession();
+
+  if(!session){
+    document.getElementById('login').style.display='block';
+    document.getElementById('dashboard').style.display='none';
+    return;
+  }
+
+  const {data,error} = await db.rpc('is_flash_admin');
+
+  if(error || data !== true){
+    message.textContent='هذا الحساب ليس لديه صلاحية الإدارة';
+    await db.auth.signOut();
+    return;
+  }
+
+  document.getElementById('login').style.display='none';
+  document.getElementById('dashboard').style.display='block';
+  loadBookings();
+}
+
+window.login = async function(){
+  message.textContent='جاري تسجيل الدخول...';
+
+  const {error} = await db.auth.signInWithPassword({
+    email:document.getElementById('email').value.trim(),
+    password:document.getElementById('password').value
+  });
+
+  if(error){
+    message.textContent='خطأ في تسجيل الدخول: '+error.message;
+    return;
+  }
+
+  await checkAdmin();
+};
+
+window.logout = async function(){
+  await db.auth.signOut();
+  location.reload();
+};
+
+window.loadBookings = async function(){
+  const area=document.getElementById('bookings');
+  area.textContent='جاري تحميل الحجوزات...';
+
+  const {data,error} = await db
+    .from('bookings')
+    .select('*')
+    .order('created_at',{ascending:false});
+
+  if(error){
+    area.textContent='تعذر تحميل الحجوزات: '+error.message;
+    return;
+  }
+
+  if(!data.length){
+    area.textContent='لا توجد حجوزات حتى الآن';
+    return;
+  }
+
+  area.innerHTML='';
+
+  data.forEach(b=>{
+    const item=document.createElement('div');
+    item.className='booking';
+
+    const details=document.createElement('div');
+    details.textContent=
+      'الاسم: '+b.customer_name+
+      ' | الهاتف: '+b.phone+
+      ' | السيارة: '+b.car+
+      ' | المنطقة: '+b.area+
+      ' | الخدمة: '+b.service+
+      ' | التاريخ: '+b.booking_date+
+      ' | الوقت: '+b.booking_time+
+      ' | الملاحظات: '+(b.notes||'لا يوجد')+
+      ' | الحالة: '+b.status;
+
+    item.appendChild(details);
+
+    if(b.status==='pending'){
+      const approve=document.createElement('button');
+      approve.className='approve';
+      approve.textContent='موافقة';
+
+      approve.onclick=()=>updateBooking(b.id,'approved');
+
+      const reject=document.createElement('button');
+      reject.className='reject';
+      reject.textContent='رفض';
+
+      reject.onclick=()=>updateBooking(b.id,'rejected');
+
+      item.appendChild(approve);
+      item.appendChild(reject);
+    }
+
+    area.appendChild(item);
+  });
+};
+
+async function updateBooking(id,status){
+  const {data,error} = await db
+    .from('bookings')
+    .update({status})
+    .eq('id',id)
+    .eq('status','pending')
+    .select('id');
+
+  if(error){
+    message.textContent='فشل تحديث الحجز: '+error.message;
+    return;
+  }
+
+  if(!data || data.length===0){
+    message.textContent='لم يتغير الحجز. تحقق من صلاحيات الإدارة.';
+    return;
+  }
+
+  message.textContent='تم تحديث حالة الحجز بنجاح';
+  loadBookings();
+}
+
+checkAdmin();
+</script>
+</body>
+  </html>
