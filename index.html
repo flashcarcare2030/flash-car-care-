@@ -14,8 +14,9 @@ main{max-width:600px;margin:auto;padding:15px}
 label{display:block;text-align:right;margin:12px 0 6px}
 input,select,textarea{width:100%;padding:12px;box-sizing:border-box;border-radius:8px;font-size:16px}
 button{width:100%;padding:14px;margin-top:15px;background:#e8bd48;border:0;border-radius:8px;font-size:17px;font-weight:bold}
+button:disabled{opacity:.6}
 .price{color:#e8bd48}
-#result{margin-top:15px;color:#8ee0a8}
+#result{margin-top:15px;color:#8ee0a8;line-height:1.7}
 </style>
 </head>
 <body>
@@ -25,6 +26,7 @@ button{width:100%;padding:14px;margin-top:15px;background:#e8bd48;border:0;borde
 <p>نهتم بعربيتك كأنها عربيتنا 🚘</p>
 <p>غسيل متنقل - عناية كاملة بالسيارة</p>
 </header>
+
 <main>
 <section class="card">
 <h2>خدماتنا وأسعارنا</h2>
@@ -32,15 +34,19 @@ button{width:100%;padding:14px;margin-top:15px;background:#e8bd48;border:0;borde
 <p>غسيل خارجي: <span class="price">250 جنيه</span></p>
 <p>باقة السيارة الواحدة: <span class="price">600 جنيه</span></p>
 </section>
+
 <section class="card">
 <h2>احجز خدمتك الآن</h2>
 <form id="bookingForm">
 <label>الاسم</label>
 <input id="customer" required>
+
 <label>رقم الموبايل</label>
 <input id="phone" type="tel" required>
+
 <label>نوع السيارة</label>
 <input id="car" required>
+
 <label>المنطقة</label>
 <select id="area" required>
 <option value="">اختر المنطقة</option>
@@ -52,6 +58,7 @@ button{width:100%;padding:14px;margin-top:15px;background:#e8bd48;border:0;borde
 <option>مدينة نصر</option>
 <option>منطقة أخرى</option>
 </select>
+
 <label>الخدمة</label>
 <select id="service" required>
 <option value="">اختر الخدمة</option>
@@ -59,8 +66,10 @@ button{width:100%;padding:14px;margin-top:15px;background:#e8bd48;border:0;borde
 <option>غسيل خارجي - 250 جنيه</option>
 <option>باقة السيارة الواحدة - 600 جنيه</option>
 </select>
+
 <label>تاريخ الحجز</label>
 <input id="date" type="date" required>
+
 <label>الوقت المناسب</label>
 <select id="time" required>
 <option value="">اختر الوقت</option>
@@ -74,37 +83,72 @@ button{width:100%;padding:14px;margin-top:15px;background:#e8bd48;border:0;borde
 <option>4 عصراً</option>
 <option>5 مساءً</option>
 </select>
+
 <label>ملاحظات</label>
 <textarea id="notes"></textarea>
-<button type="submit">إرسال طلب الحجز</button>
+
+<button id="submitButton" type="submit">إرسال طلب الحجز</button>
 </form>
 <p id="result"></p>
 </section>
+
 <section class="card">
 <h2>تواصل معنا</h2>
 <p>واتساب: 01559232247</p>
 <p>الحجز لا يتأكد إلا بعد موافقة الإدارة.</p>
 </section>
 </main>
-<script>
-document.getElementById("bookingForm").addEventListener("submit",function(e){
-e.preventDefault();
-const booking={
-name:document.getElementById("customer").value,
-phone:document.getElementById("phone").value,
-car:document.getElementById("car").value,
-area:document.getElementById("area").value,
-service:document.getElementById("service").value,
-date:document.getElementById("date").value,
-time:document.getElementById("time").value,
-notes:document.getElementById("notes").value,
-status:"في انتظار موافقة الإدارة"
-};
-let bookings=JSON.parse(localStorage.getItem("flashBookings")||"[]");
-bookings.push(booking);
-localStorage.setItem("flashBookings",JSON.stringify(bookings));
-document.getElementById("result").textContent="تم استلام طلبك تجريبياً، وفي انتظار موافقة الإدارة.";
-this.reset();
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://jsekidhcvipsbqrnxqhy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP';
+
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const form = document.getElementById('bookingForm');
+const result = document.getElementById('result');
+const button = document.getElementById('submitButton');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  button.disabled = true;
+  button.textContent = 'جاري إرسال الطلب...';
+  result.textContent = '';
+
+  const booking = {
+    customer_name: document.getElementById('customer').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    car: document.getElementById('car').value.trim(),
+    area: document.getElementById('area').value,
+    service: document.getElementById('service').value,
+    booking_date: document.getElementById('date').value,
+    booking_time: document.getElementById('time').value,
+    notes: document.getElementById('notes').value.trim(),
+    status: 'pending'
+  };
+
+  try {
+    const { error } = await db
+      .from('bookings')
+      .insert([booking]);
+
+    if (error) throw error;
+
+    result.textContent =
+      'تم استلام طلبك بنجاح، وهو الآن في انتظار موافقة الإدارة. لن يتم تأكيد الحجز إلا بعد الموافقة.';
+    form.reset();
+
+  } catch (error) {
+    console.error('Booking error:', error);
+    result.textContent =
+      'حصلت مشكلة أثناء إرسال الطلب. حاول مرة أخرى أو تواصل معنا على واتساب.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'إرسال طلب الحجز';
+  }
 });
 </script>
 </body>
