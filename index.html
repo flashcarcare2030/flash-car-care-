@@ -4,6 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+  
+<meta name="theme-color" content="#000000">
 <title>Flash Car Care</title>
 <style>
 body{margin:0;background:#101820;color:white;font-family:Arial;text-align:center}
@@ -156,7 +159,7 @@ form.addEventListener('submit', async function(e) {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js")
+    navigator.serviceWorker.register("./service-worker.js")
       .then(() => console.log("Flash Car Care ready"))
       .catch(error => console.error(error));
   });
