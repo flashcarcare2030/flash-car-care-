@@ -4,12 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#080b0e">
+<link rel="manifest" href="./manifest.json">
 <title>Flash Car Care | فلاش كار كير</title>
 
 <style>
-:root {
+:root{
   --gold:#e8bd48;
   --black:#080b0e;
   --card:#171e24;
@@ -17,13 +17,16 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--black);color:white;
-  font-family:Arial,sans-serif;text-align:center
+  margin:0;
+  background:var(--black);
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
 }
 header{
   padding:25px 15px;
   background:linear-gradient(145deg,#202a32,#080b0e);
-  border-bottom:2px solid var(--gold)
+  border-bottom:2px solid var(--gold);
 }
 header h1{color:var(--gold);font-size:29px;margin:5px}
 header h2{margin:8px}
@@ -34,29 +37,42 @@ main{max-width:1050px;margin:auto;padding:15px}
 .section-title{color:var(--gold);font-size:24px}
 .section-desc{color:var(--muted);line-height:1.8}
 button{
-  cursor:pointer;border:0;border-radius:10px;padding:14px;
-  font-size:16px;font-weight:bold;background:var(--gold);
-  color:#111;width:100%;margin-top:10px
+  cursor:pointer;
+  border:0;
+  border-radius:10px;
+  padding:14px;
+  font-size:16px;
+  font-weight:bold;
+  background:var(--gold);
+  color:#111;
+  width:100%;
+  margin-top:10px;
 }
-button:disabled{opacity:.6}
+button:disabled{opacity:.6;cursor:not-allowed}
 button:hover{background:#f5d477}
 .hero{
   background:linear-gradient(145deg,#202a32,#12181d);
-  border:1px solid #665321;border-radius:18px;
-  padding:25px 18px;margin:22px auto;max-width:600px
+  border:1px solid #665321;
+  border-radius:18px;
+  padding:25px 18px;
+  margin:22px auto;
+  max-width:600px;
 }
 .hero h2{font-size:25px;margin:5px}
 .hero p{color:var(--muted);line-height:1.8}
-.main-book{
-  font-size:20px;padding:17px;background:var(--gold)
-}
+.main-book{font-size:20px;padding:17px}
 .home-options{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:12px;max-width:600px;margin:18px auto
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  max-width:600px;
+  margin:18px auto;
 }
 .option{
-  background:var(--card);border:1px solid #39434a;
-  border-radius:14px;padding:18px 12px
+  background:var(--card);
+  border:1px solid #39434a;
+  border-radius:14px;
+  padding:18px 12px;
 }
 .option .emoji{font-size:32px}
 .option h3{color:var(--gold);margin:8px 0}
@@ -64,49 +80,109 @@ button:hover{background:#f5d477}
 .cards{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:16px;margin:20px 0
+  gap:16px;
+  margin:20px 0;
 }
 .service-card,.package-card,.booking-card,.contact-card{
-  background:var(--card);border:1px solid #303b43;
-  border-radius:15px;overflow:hidden
+  background:var(--card);
+  border:1px solid #303b43;
+  border-radius:15px;
+  overflow:hidden;
 }
 .service-card,.package-card{display:flex;flex-direction:column}
 .service-card img,.package-card img{
-  width:100%;height:165px;object-fit:cover;background:#26323b
+  width:100%;
+  height:165px;
+  object-fit:cover;
+  background:#26323b;
 }
 .card-content{
-  padding:15px;display:flex;flex-direction:column;flex:1
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
 }
 .card-content h3{color:var(--gold);margin:5px}
 .card-content p{color:var(--muted);line-height:1.7;flex:1}
-.price{color:var(--gold);font-size:21px;font-weight:bold;margin:8px}
+.price{
+  color:var(--gold);
+  font-size:21px;
+  font-weight:bold;
+  margin:8px;
+}
 .back-button{
-  background:#303b43;color:white;max-width:210px;
-  margin:5px auto 18px
+  background:#303b43;
+  color:white;
+  max-width:210px;
+  margin:5px auto 18px;
 }
 .booking-card,.contact-card{
-  padding:20px;max-width:650px;margin:20px auto
+  padding:20px;
+  max-width:650px;
+  margin:20px auto;
 }
 label{
-  display:block;text-align:right;margin:14px 0 7px;
-  color:var(--gold);font-weight:bold
+  display:block;
+  text-align:right;
+  margin:14px 0 7px;
+  color:var(--gold);
+  font-weight:bold;
 }
 input,select,textarea{
-  width:100%;padding:13px;border:1px solid #46525c;
-  border-radius:8px;background:#f5f5f5;color:#111;
-  font-size:16px;font-family:Arial
+  width:100%;
+  padding:13px;
+  border:1px solid #46525c;
+  border-radius:8px;
+  background:#f5f5f5;
+  color:#111;
+  font-size:16px;
+  font-family:Arial;
 }
 textarea{min-height:85px}
-#result{color:#8ee0a8;line-height:1.8;margin-top:15px}
+#result{
+  color:#8ee0a8;
+  line-height:1.8;
+  margin-top:15px;
+}
 .contact-card p{color:var(--muted);line-height:1.8}
 .whatsapp{
-  display:inline-block;background:#20bd68;color:white;
-  text-decoration:none;padding:13px 22px;border-radius:9px;
-  font-weight:bold;margin-top:10px
+  display:inline-block;
+  background:#20bd68;
+  color:white;
+  text-decoration:none;
+  padding:13px 22px;
+  border-radius:9px;
+  font-weight:bold;
+  margin-top:10px;
+}
+.location-box{
+  background:#202a32;
+  border:1px solid #665321;
+  padding:15px;
+  border-radius:12px;
+  margin:15px 0;
+}
+.location-box p{
+  color:var(--muted);
+  line-height:1.8;
+}
+#locationResult{
+  color:var(--gold);
+  font-size:14px;
+}
+.map-link{
+  display:block;
+  color:var(--gold);
+  overflow-wrap:anywhere;
+  margin-top:12px;
+  line-height:1.7;
 }
 footer{
-  padding:22px;color:var(--muted);
-  border-top:1px solid #303b43;margin-top:30px;line-height:1.8
+  padding:22px;
+  color:var(--muted);
+  border-top:1px solid #303b43;
+  margin-top:30px;
+  line-height:1.8;
 }
 @media(max-width:480px){
   header h1{font-size:25px}
@@ -161,8 +237,11 @@ footer{
     <h2 class="section-title">محتاج تسألنا؟</h2>
     <p>تواصل معنا مباشرة عبر واتساب</p>
     <p dir="ltr">01559232247</p>
-    <a class="whatsapp" href="https://wa.me/201559232247"
-       target="_blank" rel="noopener">تواصل عبر واتساب</a>
+    <a class="whatsapp"
+       href="https://wa.me/201559232247"
+       target="_blank" rel="noopener">
+       تواصل عبر واتساب
+    </a>
   </div>
 </section>
 
@@ -173,6 +252,7 @@ footer{
   <p class="section-desc">اختار الخدمة المناسبة لعربيتك واضغط احجز الآن.</p>
 
   <div class="cards">
+
     <article class="service-card">
       <img src="https://images.unsplash.com/photo-1607860108855-64ac7a7f5f2a?auto=format&fit=crop&w=900&q=80" alt="غسيل داخلي">
       <div class="card-content">
@@ -232,17 +312,19 @@ footer{
         <button onclick="chooseService('تلميع يدوي - 750 جنيه')">احجز الخدمة</button>
       </div>
     </article>
+
   </div>
   <button onclick="openBooking()">📅 احجز خدمتك الآن</button>
 </section>
 
-<!-- الباقات -->
+<!-- الباقات الشهرية -->
 <section id="packages" class="hidden">
   <button class="back-button" onclick="showSection('home')">← الرئيسية</button>
   <h2 class="section-title">الباقات الشهرية</h2>
   <p class="section-desc">اختار الباقة المناسبة واستمتع بالعناية بعربيتك.</p>
 
   <div class="cards">
+
     <article class="package-card">
       <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="الباقة الفضية">
       <div class="card-content">
@@ -272,6 +354,7 @@ footer{
         <button onclick="chooseService('اشتراك الباقة البلاتينية - 1200 جنيه')">اشترك الآن</button>
       </div>
     </article>
+
   </div>
   <button onclick="openBooking()">📅 اشترك واحجز الآن</button>
 </section>
@@ -282,27 +365,66 @@ footer{
 
   <div class="booking-card">
     <h2 class="section-title">احجز خدمتك الآن</h2>
-    <p class="section-desc">باقي خطوة واحدة! اكتب بياناتك وحدد فترة الزيارة.</p>
+    <p class="section-desc">اكتب بياناتك وحدد فترة الزيارة وموقع السيارة.</p>
 
     <form id="bookingForm">
+
       <label for="customer">الاسم</label>
-      <input id="customer" required>
+      <input id="customer" type="text" required>
 
       <label for="phone">رقم الموبايل</label>
       <input id="phone" type="tel" required>
 
       <label for="car">نوع السيارة</label>
-      <input id="car" required>
+      <input id="car" type="text" required>
 
       <label for="area">المنطقة</label>
       <select id="area" required>
         <option value="">اختار منطقتك</option>
         <option>التجمع الخامس</option>
         <option>مدينتي</option>
+        <option>الشروق</option>
+        <option>العبور</option>
         <option>مصر الجديدة</option>
         <option>مدينة نصر</option>
         <option>منطقة أخرى</option>
       </select>
+
+      <!-- تحديد موقع العميل -->
+      <div class="location-box">
+        <label>📍 موقع السيارة على الخريطة</label>
+
+        <p>
+          اضغط على الزر واسمح للمتصفح بتحديد موقعك
+          حتى نقدر نوصل لعندك.
+        </p>
+
+        <button
+          type="button"
+          id="locationButton"
+          onclick="getCustomerLocation()">
+          📍 إرسال موقعي الحالي
+        </button>
+
+        <p id="locationResult" aria-live="polite">
+          لم يتم تحديد الموقع بعد.
+        </p>
+
+        <input
+          id="locationLink"
+          type="text"
+          placeholder="رابط موقعك سيظهر هنا"
+          readonly>
+
+        <a
+          id="openMapLink"
+          class="map-link hidden"
+          href="#"
+          target="_blank"
+          rel="noopener">
+          فتح موقعي على خرائط Google
+        </a>
+      </div>
 
       <label for="service">الخدمة أو الباقة</label>
       <select id="service" required>
@@ -333,9 +455,13 @@ footer{
       <label for="notes">ملاحظات إضافية (اختياري)</label>
       <textarea id="notes" placeholder="أي تفاصيل تحب نعرفها؟"></textarea>
 
-      <button id="submitButton" type="submit">تأكيد وإرسال طلب الحجز</button>
+      <button id="submitButton" type="submit">
+        تأكيد وإرسال طلب الحجز
+      </button>
+
     </form>
-    <p id="result"></p>
+
+    <p id="result" aria-live="polite"></p>
   </div>
 </section>
 
@@ -346,11 +472,16 @@ footer{
   نهتم بعربيتك كأنها عربيتنا
 </footer>
 
+<!-- وظائف التنقل والموقع -->
 <script>
+
 function showSection(sectionId){
   ['home','services','packages','booking'].forEach(id=>{
-    document.getElementById(id).classList.toggle('hidden',id!==sectionId);
+    document.getElementById(id).classList.toggle(
+      'hidden',id!==sectionId
+    );
   });
+
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -362,31 +493,126 @@ function chooseService(serviceName){
   document.getElementById('service').value=serviceName;
   showSection('booking');
 }
+
+// رابط موقع العميل
+window.customerLocationUrl = '';
+
+function getCustomerLocation(){
+
+  const message = document.getElementById('locationResult');
+  const field = document.getElementById('locationLink');
+  const button = document.getElementById('locationButton');
+  const mapLink = document.getElementById('openMapLink');
+
+  if(!navigator.geolocation){
+    message.textContent='المتصفح لا يدعم تحديد الموقع.';
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent='جاري تحديد موقعك...';
+  message.textContent='من فضلك انتظر، جاري تحديد موقعك.';
+
+  navigator.geolocation.getCurrentPosition(
+
+    function(position){
+
+      const lat=position.coords.latitude;
+      const lng=position.coords.longitude;
+
+      window.customerLocationUrl =
+        'https://www.google.com/maps?q='+lat+','+lng;
+
+      field.value=window.customerLocationUrl;
+      mapLink.href=window.customerLocationUrl;
+      mapLink.classList.remove('hidden');
+
+      message.textContent=
+        'تم تحديد موقعك بنجاح. سيتم إرساله مع طلب الحجز.';
+
+      button.disabled=false;
+      button.textContent='📍 تحديث موقعي';
+
+    },
+
+    function(error){
+
+      if(error.code===1){
+        message.textContent='يرجى السماح للمتصفح بالوصول إلى موقعك.';
+      }else if(error.code===2){
+        message.textContent='تأكد من تشغيل خدمة الموقع في الموبايل.';
+      }else if(error.code===3){
+        message.textContent='انتهت مهلة تحديد الموقع، حاول مرة أخرى.';
+      }else{
+        message.textContent='تعذر تحديد الموقع. حاول مرة أخرى.';
+      }
+
+      button.disabled=false;
+      button.textContent='📍 حاول تحديد موقعي مرة أخرى';
+
+    },
+
+    {
+      enableHighAccuracy:true,
+      timeout:20000,
+      maximumAge:0
+    }
+
+  );
+}
+
 </script>
 
+<!-- ربط قاعدة البيانات وإرسال الحجوزات -->
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = 'https://jsekidhcvipsbqrnxqhy.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP';
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL =
+'https://jsekidhcvipsbqrnxqhy.supabase.co';
 
-const form = document.getElementById('bookingForm');
-const result = document.getElementById('result');
-const button = document.getElementById('submitButton');
-const dateInput = document.getElementById('date');
+const SUPABASE_KEY =
+'sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP';
 
-const today = new Date();
-const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-  .toISOString().split('T')[0];
-dateInput.min = localDate;
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 
-form.addEventListener('submit', async function(e){
+const form=document.getElementById('bookingForm');
+const result=document.getElementById('result');
+const button=document.getElementById('submitButton');
+const dateInput=document.getElementById('date');
+
+// منع اختيار تاريخ سابق
+const today=new Date();
+
+const localDate=new Date(
+  today.getTime()-today.getTimezoneOffset()*60000
+).toISOString().split('T')[0];
+
+dateInput.min=localDate;
+
+// إرسال طلب الحجز
+form.addEventListener('submit',async function(e){
+
   e.preventDefault();
+
+  if(!form.reportValidity()) return;
+
   button.disabled=true;
   button.textContent='جاري إرسال الطلب...';
   result.textContent='';
+
+  const customerNotes=
+    document.getElementById('notes').value.trim();
+
+  const locationNotes=window.customerLocationUrl
+    ? 'موقع العميل: '+window.customerLocationUrl
+    : 'العميل لم يرسل موقعه';
+
+  const finalNotes=[
+    customerNotes,
+    locationNotes
+  ].filter(Boolean).join('\n');
 
   const booking={
     customer_name:document.getElementById('customer').value.trim(),
@@ -394,36 +620,72 @@ form.addEventListener('submit', async function(e){
     car:document.getElementById('car').value.trim(),
     area:document.getElementById('area').value,
     service:document.getElementById('service').value,
-    booking_date:document.getElementById('date').value,
+    booking_date:dateInput.value,
     booking_time:document.getElementById('time').value,
-    notes:document.getElementById('notes').value.trim(),
+    notes:finalNotes,
     status:'pending'
   };
 
   try{
-    const {error}=await db.from('bookings').insert([booking]);
+
+    const {error}=await db
+      .from('bookings')
+      .insert([booking]);
+
     if(error) throw error;
 
-    result.textContent='تم استلام طلبك بنجاح، وهو الآن في انتظار موافقة الإدارة. لن يتم تأكيد الحجز إلا بعد الموافقة.';
+    result.textContent=
+      'تم استلام طلبك بنجاح ❤️ وهو الآن في انتظار موافقة الإدارة. لن يتم تأكيد الحجز إلا بعد الموافقة.';
+
     form.reset();
+
+    window.customerLocationUrl='';
+
+    document.getElementById('locationLink').value='';
+
+    document.getElementById('locationResult').textContent=
+      'لم يتم تحديد الموقع بعد.';
+
+    document.getElementById('openMapLink').classList.add('hidden');
+
+    document.getElementById('locationButton').disabled=false;
+
+    document.getElementById('locationButton').textContent=
+      '📍 إرسال موقعي الحالي';
+
   }catch(error){
+
     console.error('Booking error:',error);
-    result.textContent='حصلت مشكلة أثناء إرسال الطلب. حاول مرة أخرى أو تواصل معنا على واتساب.';
+
+    result.textContent=
+      'حصلت مشكلة أثناء إرسال الطلب. حاول مرة أخرى أو تواصل معنا على واتساب.';
+
   }finally{
+
     button.disabled=false;
     button.textContent='تأكيد وإرسال طلب الحجز';
+
   }
+
 });
+
 </script>
 
+<!-- تشغيل التطبيق PWA -->
 <script>
-if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(()=>console.log("Flash Car Care ready"))
-      .catch(error=>console.error(error));
+
+if('serviceWorker' in navigator){
+
+  window.addEventListener('load',()=>{
+
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(()=>console.log('Flash Car Care ready'))
+      .catch(error=>console.error('Service Worker error:',error));
+
   });
+
 }
+
 </script>
 
 </body>
