@@ -1,1 +1,544 @@
-CREATE TABLE IF NOT EXISTS public.customers (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), customer_name text NOT NULL, phone text NOT NULL UNIQUE, car text, notes text, created_at timestamptz DEFAULT now()); ALTER TABLE public.customers ENABLE ROW LEVEL SECURITY; CREATE POLICY "Admin manages customers" ON public.customers FOR ALL TO authenticated USING (public.is_flash_admin()) WITH CHECK (public.is_flash_admin());
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>إدارة Flash Car Care</title>
+<style>
+:root{
+  --bg:#101010;
+  --panel:#1d1d1d;
+  --gold:#e8bd48;
+  --green:#65c98a;
+  --red:#e36b6b;
+  --text:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:15px;background:var(--bg);
+  color:var(--text);font-family:Arial,sans-serif;text-align:center;
+}
+h1,h2,h3{color:var(--gold)}
+.box{
+  background:var(--panel);padding:15px;margin:15px auto;
+  border-radius:12px;max-width:900px;
+}
+input,select,button,textarea{
+  padding:12px;margin:6px;border-radius:7px;font-size:15px;
+}
+input,select,textarea{
+  width:95%;background:#292929;color:white;border:1px solid #555;
+}
+button{
+  border:0;background:var(--gold);color:#111;
+  font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.5}
+.approve{background:var(--green)}
+.reject{background:var(--red)}
+.secondary{background:#555;color:white}
+.booking,.sub-card,.customer-card{
+  text-align:right;border:1px solid #555;padding:14px;
+  margin:12px 0;border-radius:9px;line-height:2;
+  overflow-wrap:anywhere;
+}
+#dashboard{display:none}
+#message{color:var(--gold);font-weight:bold}
+.tabs{
+  display:flex;gap:7px;justify-content:center;flex-wrap:wrap;
+}
+.tabs button{flex:1;min-width:110px}
+.section{display:none}
+.section.active{display:block}
+.stats{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+.stat{background:#292929;padding:12px;border-radius:9px}
+.stat strong{display:block;color:var(--gold);font-size:22px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:5px}
+.small{font-size:13px;color:#bbb}
+@media(min-width:600px){
+  .form-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<h1>FLASH CAR CARE</h1>
+<h2>لوحة الإدارة</h2>
+
+<div class="box" id="login">
+  <h2>دخول الإدارة</h2>
+  <input id="email" type="email" placeholder="البريد الإلكتروني">
+  <input id="password" type="password" placeholder="كلمة المرور">
+  <button onclick="login()">تسجيل الدخول</button>
+</div>
+
+<p id="message"></p>
+
+<div class="box" id="dashboard">
+  <div class="tabs">
+    <button onclick="showSection('bookingsSection')">الحجوزات</button>
+    <button onclick="showSection('subscriptionsSection')">الاشتراكات</button>
+    <button onclick="showSection('customersSection')">العملاء</button>
+    <button class="secondary" onclick="logout()">خروج</button>
+  </div>
+
+  <div id="bookingsSection" class="section active">
+    <h2>إدارة الحجوزات</h2>
+    <button onclick="loadBookings()">تحديث الحجوزات</button>
+    <div id="bookings">جاري التحميل...</div>
+  </div>
+
+  <div id="subscriptionsSection" class="section">
+    <h2>إدارة الاشتراكات الشهرية</h2>
+    <div class="stats">
+      <div class="stat">إجمالي المشتركين<strong id="totalSubs">0</strong></div>
+      <div class="stat">الاشتراكات النشطة<strong id="activeSubs">0</strong></div>
+    </div>
+
+    <h3>إضافة اشتراك جديد</h3>
+    <div class="form-grid">
+      <input id="subName" placeholder="اسم العميل">
+      <input id="subPhone" type="tel" placeholder="رقم الهاتف">
+      <select id="subPlan" onchange="updatePlan()">
+        <option value="فضية">الباقة الفضية - 600 جنيه</option>
+        <option value="ذهبية">الباقة الذهبية - 1000 جنيه</option>
+        <option value="بلاتينية">الباقة البلاتينية - 1200 جنيه</option>
+      </select>
+      <input id="subPrice" type="number" placeholder="السعر" readonly>
+      <input id="subTotal" type="number" placeholder="إجمالي الغسلات" readonly>
+      <input id="subRemaining" type="number" placeholder="الغسلات المتبقية">
+      <input id="subStart" type="date">
+      <input id="subEnd" type="date">
+    </div>
+    <textarea id="subNotes" placeholder="ملاحظات (اختياري)"></textarea>
+    <button onclick="addSubscription()">إضافة الاشتراك</button>
+    <hr style="border-color:#555;margin:25px 0">
+    <h3>قائمة المشتركين</h3>
+    <button onclick="loadSubscriptions()">تحديث الاشتراكات</button>
+    <div id="subscriptions">جاري التحميل...</div>
+  </div>
+
+  <div id="customersSection" class="section">
+    <h2>إدارة العملاء</h2>
+    <h3>إضافة عميل جديد</h3>
+    <div class="form-grid">
+      <input id="customerName" placeholder="اسم العميل">
+      <input id="customerPhone" type="tel" placeholder="رقم الهاتف">
+      <input id="customerCar" placeholder="نوع السيارة">
+    </div>
+    <textarea id="customerNotes" placeholder="ملاحظات عن العميل"></textarea>
+    <button onclick="addCustomer()">حفظ العميل</button>
+    <hr style="border-color:#555;margin:25px 0">
+    <h3>قائمة العملاء</h3>
+    <input id="customerSearch" placeholder="ابحث بالاسم أو رقم الهاتف" oninput="filterCustomers()">
+    <button onclick="loadCustomers()">تحديث العملاء</button>
+    <div id="customers">جاري تحميل العملاء...</div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL='https://jsekidhcvipsbqrnxqhy.supabase.co';
+const SUPABASE_KEY='sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP';
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+const message=document.getElementById('message');
+
+const plans={
+  'فضية':{price:600,washes:4},
+  'ذهبية':{price:1000,washes:3},
+  'بلاتينية':{price:1200,washes:4}
+};
+
+let allCustomers=[];
+
+function today(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function addMonth(date){
+  const d=new Date(date+'T12:00:00');
+  d.setMonth(d.getMonth()+1);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+window.showSection=function(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='bookingsSection')loadBookings();
+  if(id==='subscriptionsSection')loadSubscriptions();
+  if(id==='customersSection')loadCustomers();
+};
+
+async function checkAdmin(){
+  const {data:{session}}=await db.auth.getSession();
+  if(!session){
+    document.getElementById('login').style.display='block';
+    document.getElementById('dashboard').style.display='none';
+    return;
+  }
+  const {data,error}=await db.rpc('is_flash_admin');
+  if(error||data!==true){
+    message.textContent='هذا الحساب ليس لديه صلاحية الإدارة';
+    await db.auth.signOut();
+    return;
+  }
+  document.getElementById('login').style.display='none';
+  document.getElementById('dashboard').style.display='block';
+  loadBookings();
+  updatePlan();
+}
+
+window.login=async function(){
+  message.textContent='جاري تسجيل الدخول...';
+  const {error}=await db.auth.signInWithPassword({
+    email:document.getElementById('email').value.trim(),
+    password:document.getElementById('password').value
+  });
+  if(error){
+    message.textContent='خطأ في تسجيل الدخول: '+error.message;
+    return;
+  }
+  await checkAdmin();
+};
+
+window.logout=async function(){
+  await db.auth.signOut();
+  location.reload();
+};
+
+/* الحجوزات */
+window.loadBookings=async function(){
+  const area=document.getElementById('bookings');
+  area.textContent='جاري تحميل الحجوزات...';
+  const {data,error}=await db.from('bookings')
+    .select('*').order('created_at',{ascending:false});
+  if(error){
+    area.textContent='تعذر تحميل الحجوزات: '+error.message;
+    return;
+  }
+  if(!data.length){
+    area.textContent='لا توجد حجوزات حتى الآن';
+    return;
+  }
+  area.innerHTML='';
+  data.forEach(b=>{
+    const item=document.createElement('div');
+    item.className='booking';
+    const details=document.createElement('div');
+    details.textContent=
+      'الاسم: '+b.customer_name+
+      ' | الهاتف: '+b.phone+
+      ' | السيارة: '+b.car+
+      ' | المنطقة: '+b.area+
+      ' | الخدمة: '+b.service+
+      ' | التاريخ: '+b.booking_date+
+      ' | الوقت: '+b.booking_time+
+      ' | الملاحظات: '+(b.notes||'لا يوجد')+
+      ' | الحالة: '+b.status;
+    item.appendChild(details);
+    if(b.status==='pending'){
+      const approve=document.createElement('button');
+      approve.className='approve';
+      approve.textContent='موافقة';
+      approve.onclick=()=>updateBooking(b.id,'approved');
+      const reject=document.createElement('button');
+      reject.className='reject';
+      reject.textContent='رفض';
+      reject.onclick=()=>updateBooking(b.id,'rejected');
+      item.append(approve,reject);
+    }
+    area.appendChild(item);
+  });
+};
+
+async function updateBooking(id,status){
+  const {data,error}=await db.from('bookings')
+    .update({status}).eq('id',id).eq('status','pending').select('id');
+  if(error){
+    message.textContent='فشل تحديث الحجز: '+error.message;
+    return;
+  }
+  if(!data||!data.length){
+    message.textContent='لم يتغير الحجز. تحقق من صلاحيات الإدارة.';
+    return;
+  }
+  message.textContent='تم تحديث حالة الحجز بنجاح';
+  loadBookings();
+}
+
+/* الاشتراكات */
+window.updatePlan=function(){
+  const plan=document.getElementById('subPlan').value;
+  const details=plans[plan];
+  document.getElementById('subPrice').value=details.price;
+  document.getElementById('subTotal').value=details.washes;
+  document.getElementById('subRemaining').value=details.washes;
+  if(!document.getElementById('subStart').value)
+    document.getElementById('subStart').value=today();
+  if(!document.getElementById('subEnd').value)
+    document.getElementById('subEnd').value=addMonth(document.getElementById('subStart').value);
+};
+
+document.getElementById('subStart').addEventListener('change',()=>{
+  const start=document.getElementById('subStart').value;
+  if(start)document.getElementById('subEnd').value=addMonth(start);
+});
+
+window.addSubscription=async function(){
+  const name=document.getElementById('subName').value.trim();
+  const phone=document.getElementById('subPhone').value.trim();
+  const plan=document.getElementById('subPlan').value;
+  const remaining=Number(document.getElementById('subRemaining').value);
+  const start=document.getElementById('subStart').value;
+  const end=document.getElementById('subEnd').value;
+  const notes=document.getElementById('subNotes').value.trim();
+  const total=plans[plan].washes;
+
+  if(!name||!phone||!start||!end){
+    message.textContent='من فضلك أكمل بيانات العميل والاشتراك';
+    return;
+  }
+  if(remaining<0||remaining>total){
+    message.textContent='عدد الغسلات المتبقية غير صحيح';
+    return;
+  }
+  if(end<start){
+    message.textContent='تاريخ نهاية الاشتراك يجب أن يكون بعد البداية';
+    return;
+  }
+
+  message.textContent='جاري إضافة الاشتراك...';
+  const {error}=await db.from('subscriptions').insert([{
+    customer_name:name,phone:phone,plan_name:plan,
+    price:plans[plan].price,washes_total:total,
+    washes_remaining:remaining,start_date:start,
+    end_date:end,status:'active',notes:notes
+  }]);
+
+  if(error){
+    message.textContent='تعذر إضافة الاشتراك: '+error.message;
+    return;
+  }
+  message.textContent='تم إضافة الاشتراك بنجاح';
+  document.getElementById('subName').value='';
+  document.getElementById('subPhone').value='';
+  document.getElementById('subNotes').value='';
+  loadSubscriptions();
+};
+
+window.loadSubscriptions=async function(){
+  const area=document.getElementById('subscriptions');
+  area.textContent='جاري تحميل الاشتراكات...';
+  const {data,error}=await db.from('subscriptions')
+    .select('*').order('created_at',{ascending:false});
+  if(error){
+    area.textContent='تعذر تحميل الاشتراكات: '+error.message;
+    return;
+  }
+  document.getElementById('totalSubs').textContent=data.length;
+  const active=data.filter(s=>s.status==='active'&&s.end_date>=today());
+  document.getElementById('activeSubs').textContent=active.length;
+  if(!data.length){
+    area.textContent='لا توجد اشتراكات حتى الآن';
+    return;
+  }
+  area.innerHTML='';
+  data.forEach(s=>{
+    const item=document.createElement('div');
+    item.className='sub-card';
+    const details=document.createElement('div');
+    let status=s.status;
+    if(status==='active'&&s.end_date<today())status='expired';
+    details.textContent=
+      'العميل: '+s.customer_name+
+      ' | الهاتف: '+s.phone+
+      ' | الباقة: '+s.plan_name+
+      ' | السعر: '+s.price+' جنيه'+
+      ' | الغسلات: '+s.washes_remaining+'/'+s.washes_total+
+      ' | البداية: '+s.start_date+
+      ' | النهاية: '+s.end_date+
+      ' | الحالة: '+status+
+      ' | الملاحظات: '+(s.notes||'لا يوجد');
+    item.appendChild(details);
+
+    const remaining=document.createElement('input');
+    remaining.type='number';
+    remaining.min='0';
+    remaining.max=s.washes_total;
+    remaining.value=s.washes_remaining;
+    remaining.placeholder='الغسلات المتبقية';
+    item.appendChild(remaining);
+
+    const save=document.createElement('button');
+    save.textContent='حفظ الغسلات';
+    save.onclick=async()=>{
+      const value=Number(remaining.value);
+      if(value<0||value>s.washes_total){
+        message.textContent='عدد الغسلات غير صحيح';
+        return;
+      }
+      const {error}=await db.from('subscriptions')
+        .update({washes_remaining:value}).eq('id',s.id);
+      if(error){
+        message.textContent='تعذر تحديث الغسلات: '+error.message;
+        return;
+      }
+      message.textContent='تم تحديث الغسلات';
+      loadSubscriptions();
+    };
+    item.appendChild(save);
+
+    const pause=document.createElement('button');
+    pause.className='secondary';
+    pause.textContent=s.status==='paused'?'تفعيل الاشتراك':'إيقاف الاشتراك';
+    pause.onclick=()=>changeSubscriptionStatus(s.id,s.status==='paused'?'active':'paused');
+    item.appendChild(pause);
+
+    const renew=document.createElement('button');
+    renew.textContent='تجديد شهر';
+    renew.onclick=()=>renewSubscription(s);
+    item.appendChild(renew);
+    area.appendChild(item);
+  });
+};
+
+async function changeSubscriptionStatus(id,status){
+  const {error}=await db.from('subscriptions').update({status}).eq('id',id);
+  if(error){
+    message.textContent='تعذر تغيير حالة الاشتراك: '+error.message;
+    return;
+  }
+  message.textContent='تم تحديث حالة الاشتراك';
+  loadSubscriptions();
+}
+
+async function renewSubscription(s){
+  const newStart=today();
+  const total=plans[s.plan_name].washes;
+  const {error}=await db.from('subscriptions').update({
+    start_date:newStart,end_date:addMonth(newStart),
+    washes_remaining:total,status:'active'
+  }).eq('id',s.id);
+  if(error){
+    message.textContent='تعذر تجديد الاشتراك: '+error.message;
+    return;
+  }
+  message.textContent='تم تجديد الاشتراك لشهر جديد';
+  loadSubscriptions();
+}
+
+/* العملاء */
+window.addCustomer=async function(){
+  const name=document.getElementById('customerName').value.trim();
+  const phone=document.getElementById('customerPhone').value.trim();
+  const car=document.getElementById('customerCar').value.trim();
+  const notes=document.getElementById('customerNotes').value.trim();
+
+  if(!name||!phone){
+    message.textContent='اكتب اسم العميل ورقم الهاتف';
+    return;
+  }
+
+  message.textContent='جاري حفظ العميل...';
+  const {error}=await db.from('customers').insert([{
+    customer_name:name,phone:phone,car:car,notes:notes
+  }]);
+
+  if(error){
+    message.textContent=error.code==='23505'
+      ?'رقم الهاتف مسجل بالفعل'
+      :'تعذر حفظ العميل: '+error.message;
+    return;
+  }
+
+  message.textContent='تم حفظ العميل بنجاح';
+  document.getElementById('customerName').value='';
+  document.getElementById('customerPhone').value='';
+  document.getElementById('customerCar').value='';
+  document.getElementById('customerNotes').value='';
+  loadCustomers();
+};
+
+window.loadCustomers=async function(){
+  const area=document.getElementById('customers');
+  area.textContent='جاري تحميل العملاء...';
+  const {data,error}=await db.from('customers')
+    .select('*').order('created_at',{ascending:false});
+
+  if(error){
+    area.textContent='تعذر تحميل العملاء: '+error.message;
+    return;
+  }
+  allCustomers=data||[];
+  filterCustomers();
+};
+
+window.filterCustomers=function(){
+  const term=document.getElementById('customerSearch').value.trim().toLowerCase();
+  const area=document.getElementById('customers');
+  const filtered=allCustomers.filter(c=>
+    (c.customer_name||'').toLowerCase().includes(term)||
+    (c.phone||'').toLowerCase().includes(term)
+  );
+
+  if(!filtered.length){
+    area.textContent='لا يوجد عملاء مطابقون للبحث';
+    return;
+  }
+
+  area.innerHTML='';
+  filtered.forEach(c=>{
+    const item=document.createElement('div');
+    item.className='customer-card';
+
+    const details=document.createElement('div');
+    details.textContent=
+      'الاسم: '+c.customer_name+
+      ' | الهاتف: '+c.phone+
+      ' | السيارة: '+(c.car||'غير محدد')+
+      ' | الملاحظات: '+(c.notes||'لا يوجد');
+    item.appendChild(details);
+
+    const history=document.createElement('button');
+    history.textContent='عرض حجوزات العميل';
+    history.onclick=()=>showCustomerHistory(c);
+    item.appendChild(history);
+
+    area.appendChild(item);
+  });
+};
+
+async function showCustomerHistory(customer){
+  const {data,error}=await db.from('bookings')
+    .select('*').eq('phone',customer.phone)
+    .order('created_at',{ascending:false});
+
+  if(error){
+    message.textContent='تعذر تحميل سجل العميل: '+error.message;
+    return;
+  }
+
+  if(!data.length){
+    message.textContent='لا توجد حجوزات سابقة لهذا العميل';
+    return;
+  }
+
+  const history=data.map(b=>
+    'الخدمة: '+b.service+
+    ' - التاريخ: '+b.booking_date+
+    ' - الوقت: '+b.booking_time+
+    ' - الحالة: '+b.status
+  ).join('\n');
+
+  alert('سجل حجوزات '+customer.customer_name+'\n\n'+history);
+}
+
+checkAdmin();
+</script>
+</body>
+</html>
