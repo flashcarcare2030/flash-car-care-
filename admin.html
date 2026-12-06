@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -34,10 +35,11 @@ button{
   border:0;background:var(--gold);color:#111;
   font-weight:bold;cursor:pointer;
 }
-button:disabled{opacity:.5}
+button:disabled{opacity:.5;cursor:not-allowed}
 .approve{background:var(--green)}
 .reject{background:var(--red)}
 .secondary{background:#555;color:white}
+.complete{background:var(--green);color:#111}
 .booking,.sub-card,.customer-card{
   text-align:right;border:1px solid #555;padding:14px;
   margin:12px 0;border-radius:9px;line-height:2;
@@ -58,6 +60,13 @@ button:disabled{opacity:.5}
 .stat strong{display:block;color:var(--gold);font-size:22px}
 .form-grid{display:grid;grid-template-columns:1fr;gap:5px}
 .small{font-size:13px;color:#bbb}
+.booking-status{
+  color:var(--green);font-weight:bold;margin:8px 0;
+}
+.complete-controls{
+  border-top:1px solid #555;margin-top:12px;padding-top:10px;
+}
+.complete-controls select{width:95%}
 @media(min-width:600px){
   .form-grid{grid-template-columns:1fr 1fr}
 }
@@ -160,10 +169,15 @@ function today(){
   const d=new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
+
 function addMonth(date){
   const d=new Date(date+'T12:00:00');
   d.setMonth(d.getMonth()+1);
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function normalizePhone(phone){
+  return String(phone||'').replace(/\D/g,'');
 }
 
 window.showSection=function(id){
@@ -176,17 +190,21 @@ window.showSection=function(id){
 
 async function checkAdmin(){
   const {data:{session}}=await db.auth.getSession();
+
   if(!session){
     document.getElementById('login').style.display='block';
     document.getElementById('dashboard').style.display='none';
     return;
   }
+
   const {data,error}=await db.rpc('is_flash_admin');
+
   if(error||data!==true){
     message.textContent='هذا الحساب ليس لديه صلاحية الإدارة';
     await db.auth.signOut();
     return;
   }
+
   document.getElementById('login').style.display='none';
   document.getElementById('dashboard').style.display='block';
   loadBookings();
@@ -195,14 +213,17 @@ async function checkAdmin(){
 
 window.login=async function(){
   message.textContent='جاري تسجيل الدخول...';
+
   const {error}=await db.auth.signInWithPassword({
     email:document.getElementById('email').value.trim(),
     password:document.getElementById('password').value
   });
+
   if(error){
     message.textContent='خطأ في تسجيل الدخول: '+error.message;
     return;
   }
+
   await checkAdmin();
 };
 
@@ -211,24 +232,39 @@ window.logout=async function(){
   location.reload();
 };
 
-/* الحجوزات */
+/* الحجوزات وتنفيذ الغسلات */
 window.loadBookings=async function(){
   const area=document.getElementById('bookings');
   area.textContent='جاري تحميل الحجوزات...';
+
   const {data,error}=await db.from('bookings')
     .select('*').order('created_at',{ascending:false});
+
   if(error){
     area.textContent='تعذر تحميل الحجوزات: '+error.message;
     return;
   }
+
   if(!data.length){
     area.textContent='لا توجد حجوزات حتى الآن';
     return;
   }
+
+  const {data:subscriptions, error:subError}=await db.from('subscriptions')
+    .select('id,customer_name,phone,plan_name,washes_remaining,washes_total,start_date,end_date,status')
+    .order('created_at',{ascending:false});
+
+  if(subError){
+    area.textContent='تعذر تحميل الاشتراكات لاختيار اشتراك الحجز: '+subError.message;
+    return;
+  }
+
   area.innerHTML='';
+
   data.forEach(b=>{
     const item=document.createElement('div');
     item.className='booking';
+
     const details=document.createElement('div');
     details.textContent=
       'الاسم: '+b.customer_name+
@@ -240,33 +276,165 @@ window.loadBookings=async function(){
       ' | الوقت: '+b.booking_time+
       ' | الملاحظات: '+(b.notes||'لا يوجد')+
       ' | الحالة: '+b.status;
+
     item.appendChild(details);
+
     if(b.status==='pending'){
       const approve=document.createElement('button');
       approve.className='approve';
       approve.textContent='موافقة';
       approve.onclick=()=>updateBooking(b.id,'approved');
+
       const reject=document.createElement('button');
       reject.className='reject';
       reject.textContent='رفض';
       reject.onclick=()=>updateBooking(b.id,'rejected');
+
       item.append(approve,reject);
     }
+
+    if(b.service_completed){
+      const completed=document.createElement('div');
+      completed.className='booking-status';
+      completed.textContent=b.wash_deducted
+        ?'✓ تم تنفيذ الغسلة وخصم غسلة من الاشتراك'
+        :'✓ تم تنفيذ الحجز بدون خصم اشتراك';
+
+      item.appendChild(completed);
+    }else if(b.status==='approved'){
+      const controls=document.createElement('div');
+      controls.className='complete-controls';
+
+      const label=document.createElement('div');
+      label.textContent='حدد نوع الحجز قبل تسجيل التنفيذ:';
+      controls.appendChild(label);
+
+      const select=document.createElement('select');
+
+      const placeholder=document.createElement('option');
+      placeholder.value='choose';
+      placeholder.textContent='-- اختر نوع الحجز --';
+      select.appendChild(placeholder);
+
+      const regular=document.createElement('option');
+      regular.value='';
+      regular.textContent='حجز عادي - بدون خصم اشتراك';
+      select.appendChild(regular);
+
+      const matchingSubscriptions=(subscriptions||[]).filter(s=>
+        normalizePhone(s.phone)===normalizePhone(b.phone)
+      );
+
+      matchingSubscriptions.forEach(s=>{
+        const option=document.createElement('option');
+        option.value=s.id;
+        option.textContent=
+          s.customer_name+' - '+s.plan_name+
+          ' | المتبقي '+s.washes_remaining+'/'+s.washes_total+
+          ' | الحالة: '+s.status+
+          ' | النهاية: '+s.end_date;
+        select.appendChild(option);
+      });
+
+      if(!matchingSubscriptions.length){
+        const note=document.createElement('div');
+        note.className='small';
+        note.textContent='لا يوجد اشتراك مسجل بنفس رقم هاتف الحجز.';
+        controls.appendChild(note);
+      }
+
+      controls.appendChild(select);
+
+      const complete=document.createElement('button');
+      complete.className='complete';
+      complete.textContent='تم تنفيذ الغسلة';
+
+      complete.onclick=()=>{
+        if(select.value==='choose'){
+          message.textContent='من فضلك حدد نوع الحجز أولاً';
+          return;
+        }
+
+        const selectedSubscription=select.value||null;
+
+        if(selectedSubscription){
+          const selected=matchingSubscriptions.find(s=>s.id===selectedSubscription);
+
+          if(!selected){
+            message.textContent='الاشتراك المحدد غير مطابق لرقم هاتف الحجز';
+            return;
+          }
+
+          if(!confirm(
+            'سيتم خصم غسلة واحدة من اشتراك '+selected.customer_name+
+            '\nالباقة: '+selected.plan_name+
+            '\nالغسلات المتبقية حالياً: '+selected.washes_remaining+
+            '\nهل تؤكد تنفيذ الغسلة؟'
+          ))return;
+        }else{
+          if(!confirm('تأكيد تنفيذ الحجز بدون خصم أي غسلات من الاشتراكات؟'))return;
+        }
+
+        completeBooking(b.id,selectedSubscription,complete);
+      };
+
+      controls.appendChild(complete);
+      item.appendChild(controls);
+    }
+
     area.appendChild(item);
   });
 };
 
+async function completeBooking(bookingId,subscriptionId,button){
+  button.disabled=true;
+  button.textContent='جاري تسجيل التنفيذ...';
+  message.textContent='جاري تنفيذ العملية...';
+
+  const {data,error}=await db.rpc('complete_subscription_booking',{
+    p_booking_id:bookingId,
+    p_subscription_id:subscriptionId
+  });
+
+  button.disabled=false;
+  button.textContent='تم تنفيذ الغسلة';
+
+  if(error){
+    message.textContent='تعذر تسجيل التنفيذ: '+error.message;
+    return;
+  }
+
+  if(data&&data.success){
+    message.textContent=data.message||'تم تسجيل التنفيذ بنجاح';
+
+    if(data.already_completed){
+      message.textContent='هذا الحجز مسجل كمنفذ بالفعل، لم يتم خصم غسلة جديدة.';
+    }else if(data.deducted){
+      message.textContent=
+        'تم تنفيذ الغسلة بنجاح. الغسلات المتبقية: '+data.remaining;
+    }
+
+    await loadBookings();
+    await loadSubscriptions();
+  }else{
+    message.textContent='لم يتم تأكيد تنفيذ الحجز. حاول مرة أخرى.';
+  }
+}
+
 async function updateBooking(id,status){
   const {data,error}=await db.from('bookings')
     .update({status}).eq('id',id).eq('status','pending').select('id');
+
   if(error){
     message.textContent='فشل تحديث الحجز: '+error.message;
     return;
   }
+
   if(!data||!data.length){
     message.textContent='لم يتغير الحجز. تحقق من صلاحيات الإدارة.';
     return;
   }
+
   message.textContent='تم تحديث حالة الحجز بنجاح';
   loadBookings();
 }
@@ -275,11 +443,14 @@ async function updateBooking(id,status){
 window.updatePlan=function(){
   const plan=document.getElementById('subPlan').value;
   const details=plans[plan];
+
   document.getElementById('subPrice').value=details.price;
   document.getElementById('subTotal').value=details.washes;
   document.getElementById('subRemaining').value=details.washes;
+
   if(!document.getElementById('subStart').value)
     document.getElementById('subStart').value=today();
+
   if(!document.getElementById('subEnd').value)
     document.getElementById('subEnd').value=addMonth(document.getElementById('subStart').value);
 };
@@ -303,16 +474,19 @@ window.addSubscription=async function(){
     message.textContent='من فضلك أكمل بيانات العميل والاشتراك';
     return;
   }
+
   if(remaining<0||remaining>total){
     message.textContent='عدد الغسلات المتبقية غير صحيح';
     return;
   }
+
   if(end<start){
     message.textContent='تاريخ نهاية الاشتراك يجب أن يكون بعد البداية';
     return;
   }
 
   message.textContent='جاري إضافة الاشتراك...';
+
   const {error}=await db.from('subscriptions').insert([{
     customer_name:name,phone:phone,plan_name:plan,
     price:plans[plan].price,washes_total:total,
@@ -324,6 +498,7 @@ window.addSubscription=async function(){
     message.textContent='تعذر إضافة الاشتراك: '+error.message;
     return;
   }
+
   message.textContent='تم إضافة الاشتراك بنجاح';
   document.getElementById('subName').value='';
   document.getElementById('subPhone').value='';
@@ -334,26 +509,35 @@ window.addSubscription=async function(){
 window.loadSubscriptions=async function(){
   const area=document.getElementById('subscriptions');
   area.textContent='جاري تحميل الاشتراكات...';
+
   const {data,error}=await db.from('subscriptions')
     .select('*').order('created_at',{ascending:false});
+
   if(error){
     area.textContent='تعذر تحميل الاشتراكات: '+error.message;
     return;
   }
+
   document.getElementById('totalSubs').textContent=data.length;
+
   const active=data.filter(s=>s.status==='active'&&s.end_date>=today());
   document.getElementById('activeSubs').textContent=active.length;
+
   if(!data.length){
     area.textContent='لا توجد اشتراكات حتى الآن';
     return;
   }
+
   area.innerHTML='';
+
   data.forEach(s=>{
     const item=document.createElement('div');
     item.className='sub-card';
+
     const details=document.createElement('div');
     let status=s.status;
     if(status==='active'&&s.end_date<today())status='expired';
+
     details.textContent=
       'العميل: '+s.customer_name+
       ' | الهاتف: '+s.phone+
@@ -364,6 +548,7 @@ window.loadSubscriptions=async function(){
       ' | النهاية: '+s.end_date+
       ' | الحالة: '+status+
       ' | الملاحظات: '+(s.notes||'لا يوجد');
+
     item.appendChild(details);
 
     const remaining=document.createElement('input');
@@ -376,21 +561,27 @@ window.loadSubscriptions=async function(){
 
     const save=document.createElement('button');
     save.textContent='حفظ الغسلات';
+
     save.onclick=async()=>{
       const value=Number(remaining.value);
+
       if(value<0||value>s.washes_total){
         message.textContent='عدد الغسلات غير صحيح';
         return;
       }
+
       const {error}=await db.from('subscriptions')
         .update({washes_remaining:value}).eq('id',s.id);
+
       if(error){
         message.textContent='تعذر تحديث الغسلات: '+error.message;
         return;
       }
+
       message.textContent='تم تحديث الغسلات';
       loadSubscriptions();
     };
+
     item.appendChild(save);
 
     const pause=document.createElement('button');
@@ -403,16 +594,19 @@ window.loadSubscriptions=async function(){
     renew.textContent='تجديد شهر';
     renew.onclick=()=>renewSubscription(s);
     item.appendChild(renew);
+
     area.appendChild(item);
   });
 };
 
 async function changeSubscriptionStatus(id,status){
   const {error}=await db.from('subscriptions').update({status}).eq('id',id);
+
   if(error){
     message.textContent='تعذر تغيير حالة الاشتراك: '+error.message;
     return;
   }
+
   message.textContent='تم تحديث حالة الاشتراك';
   loadSubscriptions();
 }
@@ -420,14 +614,17 @@ async function changeSubscriptionStatus(id,status){
 async function renewSubscription(s){
   const newStart=today();
   const total=plans[s.plan_name].washes;
+
   const {error}=await db.from('subscriptions').update({
     start_date:newStart,end_date:addMonth(newStart),
     washes_remaining:total,status:'active'
   }).eq('id',s.id);
+
   if(error){
     message.textContent='تعذر تجديد الاشتراك: '+error.message;
     return;
   }
+
   message.textContent='تم تجديد الاشتراك لشهر جديد';
   loadSubscriptions();
 }
@@ -445,6 +642,7 @@ window.addCustomer=async function(){
   }
 
   message.textContent='جاري حفظ العميل...';
+
   const {error}=await db.from('customers').insert([{
     customer_name:name,phone:phone,car:car,notes:notes
   }]);
@@ -467,6 +665,7 @@ window.addCustomer=async function(){
 window.loadCustomers=async function(){
   const area=document.getElementById('customers');
   area.textContent='جاري تحميل العملاء...';
+
   const {data,error}=await db.from('customers')
     .select('*').order('created_at',{ascending:false});
 
@@ -474,6 +673,7 @@ window.loadCustomers=async function(){
     area.textContent='تعذر تحميل العملاء: '+error.message;
     return;
   }
+
   allCustomers=data||[];
   filterCustomers();
 };
@@ -481,6 +681,7 @@ window.loadCustomers=async function(){
 window.filterCustomers=function(){
   const term=document.getElementById('customerSearch').value.trim().toLowerCase();
   const area=document.getElementById('customers');
+
   const filtered=allCustomers.filter(c=>
     (c.customer_name||'').toLowerCase().includes(term)||
     (c.phone||'').toLowerCase().includes(term)
@@ -492,6 +693,7 @@ window.filterCustomers=function(){
   }
 
   area.innerHTML='';
+
   filtered.forEach(c=>{
     const item=document.createElement('div');
     item.className='customer-card';
@@ -502,6 +704,7 @@ window.filterCustomers=function(){
       ' | الهاتف: '+c.phone+
       ' | السيارة: '+(c.car||'غير محدد')+
       ' | الملاحظات: '+(c.notes||'لا يوجد');
+
     item.appendChild(details);
 
     const history=document.createElement('button');
@@ -532,7 +735,8 @@ async function showCustomerHistory(customer){
     'الخدمة: '+b.service+
     ' - التاريخ: '+b.booking_date+
     ' - الوقت: '+b.booking_time+
-    ' - الحالة: '+b.status
+    ' - الحالة: '+b.status+
+    (b.service_completed?' - تم التنفيذ':'')
   ).join('\n');
 
   alert('سجل حجوزات '+customer.customer_name+'\n\n'+history);
