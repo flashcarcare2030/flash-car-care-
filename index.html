@@ -5,102 +5,430 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="./manifest.json">
-  
 <meta name="theme-color" content="#000000">
-<title>Flash Car Care</title>
+<title>Flash Car Care | فلاش كار كير</title>
+
 <style>
-body{margin:0;background:#101820;color:white;font-family:Arial;text-align:center}
-header{background:#172630;padding:25px}
-h1,h2{color:#e8bd48}
-main{max-width:600px;margin:auto;padding:15px}
-.card{background:#1d2c36;padding:20px;margin:15px 0;border-radius:14px}
-label{display:block;text-align:right;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:12px;box-sizing:border-box;border-radius:8px;font-size:16px}
-button{width:100%;padding:14px;margin-top:15px;background:#e8bd48;border:0;border-radius:8px;font-size:17px;font-weight:bold}
-button:disabled{opacity:.6}
-.price{color:#e8bd48}
-#result{margin-top:15px;color:#8ee0a8;line-height:1.7}
+:root {
+  --gold: #e8bd48;
+  --black: #080b0e;
+  --card: #171e24;
+  --text: #ffffff;
+  --muted: #b8c0c7;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 38px 15px;
+  background: linear-gradient(145deg, #202a32, #080b0e);
+  border-bottom: 2px solid var(--gold);
+}
+
+header h1 {
+  color: var(--gold);
+  font-size: 32px;
+  letter-spacing: 2px;
+  margin: 5px;
+}
+
+header h2 {
+  color: white;
+  margin: 10px;
+}
+
+header p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.hero-tag {
+  color: var(--gold);
+  font-weight: bold;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 18px;
+}
+
+section { margin: 35px 0; }
+
+.section-title {
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.service-card,
+.package-card,
+.booking-card,
+.contact-card {
+  background: var(--card);
+  border: 1px solid #303b43;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.service-card,
+.package-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card img,
+.package-card img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  background: #26323b;
+}
+
+.card-content {
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-content h3 {
+  color: var(--gold);
+  margin: 5px 0 10px;
+  font-size: 20px;
+}
+
+.card-content p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 5px 0 12px;
+  flex: 1;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 21px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 16px;
+  font-weight: bold;
+  background: var(--gold);
+  color: #111;
+  width: 100%;
+  margin-top: 12px;
+}
+
+button:hover { background: #f5d477; }
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.booking-card,
+.contact-card {
+  padding: 22px;
+  max-width: 650px;
+  margin: auto;
+}
+
+label {
+  display: block;
+  text-align: right;
+  margin: 15px 0 7px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #46525c;
+  border-radius: 8px;
+  background: #f5f5f5;
+  color: #111;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#result {
+  margin-top: 16px;
+  color: #8ee0a8;
+  line-height: 1.8;
+}
+
+.contact-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.whatsapp {
+  display: inline-block;
+  background: #20bd68;
+  color: white;
+  text-decoration: none;
+  padding: 13px 25px;
+  border-radius: 9px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+footer {
+  padding: 22px;
+  color: var(--muted);
+  border-top: 1px solid #303b43;
+  margin-top: 35px;
+  line-height: 1.8;
+}
+
+@media(max-width:480px) {
+  header h1 { font-size: 27px; }
+  main { padding: 12px; }
+  .section-title { font-size: 22px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>FLASH CAR CARE</h1>
-<h2>فلاش كار كير</h2>
-<p>نهتم بعربيتك كأنها عربيتنا 🚘</p>
-<p>غسيل متنقل - عناية كاملة بالسيارة</p>
+  <h1>FLASH CAR CARE</h1>
+  <h2>فلاش كار كير</h2>
+  <p class="hero-tag">نهتم بعربيتك كأنها عربيتنا 🚘</p>
+  <p>غسيل متنقل - عناية كاملة بالسيارة</p>
 </header>
 
 <main>
-<section class="card">
-<h2>خدماتنا وأسعارنا</h2>
-<p>غسيل داخلي: <span class="price">250 جنيه</span></p>
-<p>غسيل خارجي: <span class="price">250 جنيه</span></p>
-<p>باقة السيارة الواحدة: <span class="price">600 جنيه</span></p>
+
+<section id="services">
+  <h2 class="section-title">خدماتنا وأسعارنا</h2>
+  <p class="section-desc">اختار الخدمة المناسبة لعربيتك، وإحنا نوصلك لحد عندك.</p>
+
+  <div class="cards">
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1607860108855-64ac7a7f5f2a?auto=format&fit=crop&w=900&q=80" alt="غسيل داخلي للسيارة">
+      <div class="card-content">
+        <h3>غسيل داخلي</h3>
+        <p>تنظيف مقصورة السيارة وإزالة الأتربة والأوساخ من الأسطح الداخلية.</p>
+        <div class="price">250 جنيه</div>
+        <button type="button" onclick="chooseService('غسيل داخلي - 250 جنيه')">احجز الآن</button>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="تنظيف السيارة من الخارج">
+      <div class="card-content">
+        <h3>غسيل خارجي</h3>
+        <p>تنظيف جسم السيارة الخارجي وإزالة الأتربة والأوساخ مع الاهتمام بالتفاصيل.</p>
+        <div class="price">250 جنيه</div>
+        <button type="button" onclick="chooseService('غسيل خارجي - 250 جنيه')">احجز الآن</button>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="غسيل داخلي وخارجي">
+      <div class="card-content">
+        <h3>غسيل داخلي وخارجي</h3>
+        <p>عناية متكاملة بالسيارة من الداخل والخارج في خدمة واحدة.</p>
+        <div class="price">350 جنيه</div>
+        <button type="button" onclick="chooseService('غسيل داخلي وخارجي - 350 جنيه')">احجز الآن</button>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1605515298946-d062f2e9da53?auto=format&fit=crop&w=900&q=80" alt="تنظيف عميق للسيارة">
+      <div class="card-content">
+        <h3>غسيل عميق</h3>
+        <p>تنظيف أعمق للكراسي والأرضيات والأبواب والفتحات والبقع الصعبة.</p>
+        <div class="price">600 جنيه</div>
+        <button type="button" onclick="chooseService('غسيل عميق - 600 جنيه')">احجز الآن</button>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="غسيل كيماوي للسيارة">
+      <div class="card-content">
+        <h3>غسيل كيماوي</h3>
+        <p>تنظيف متخصص باستخدام مواد مخصصة للعناية بأجزاء السيارة.</p>
+        <div class="price">900 جنيه</div>
+        <button type="button" onclick="chooseService('غسيل كيماوي - 900 جنيه')">احجز الآن</button>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="تلميع يدوي للسيارة">
+      <div class="card-content">
+        <h3>تلميع يدوي</h3>
+        <p>تلميع يدوي لسطح السيارة بعناية لتحسين المظهر واللمعان.</p>
+        <div class="price">750 جنيه</div>
+        <button type="button" onclick="chooseService('تلميع يدوي - 750 جنيه')">احجز الآن</button>
+      </div>
+    </article>
+
+  </div>
 </section>
 
-<section class="card">
-<h2>احجز خدمتك الآن</h2>
-<form id="bookingForm">
-<label>الاسم</label>
-<input id="customer" required>
+<section id="packages">
+  <h2 class="section-title">الباقات الشهرية</h2>
+  <p class="section-desc">اشترك في باقة شهرية واستمتع بالعناية بعربيتك بشكل منتظم.</p>
 
-<label>رقم الموبايل</label>
-<input id="phone" type="tel" required>
+  <div class="cards">
 
-<label>نوع السيارة</label>
-<input id="car" required>
+    <article class="package-card">
+      <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="الباقة الفضية">
+      <div class="card-content">
+        <h3>الباقة الفضية</h3>
+        <p>4 غسلات خارجية خلال الشهر.</p>
+        <div class="price">600 جنيه</div>
+        <button type="button" onclick="chooseService('اشتراك الباقة الفضية - 600 جنيه')">اشترك الآن</button>
+      </div>
+    </article>
 
-<label>المنطقة</label>
-<select id="area" required>
-<option value="">اختر المنطقة</option>
-<option>التجمع الخامس</option>
-<option>مدينتي</option>
-<option>الشروق</option>
-<option>العبور</option>
-<option>مصر الجديدة</option>
-<option>مدينة نصر</option>
-<option>منطقة أخرى</option>
-</select>
+    <article class="package-card">
+      <img src="https://images.unsplash.com/photo-1607860108855-64ac7a7f5f2a?auto=format&fit=crop&w=900&q=80" alt="الباقة الذهبية">
+      <div class="card-content">
+        <h3>الباقة الذهبية</h3>
+        <p>3 غسلات داخلية وخارجية خلال الشهر.</p>
+        <div class="price">1,000 جنيه</div>
+        <button type="button" onclick="chooseService('اشتراك الباقة الذهبية - 1000 جنيه')">اشترك الآن</button>
+      </div>
+    </article>
 
-<label>الخدمة</label>
-<select id="service" required>
-<option value="">اختر الخدمة</option>
-<option>غسيل داخلي - 250 جنيه</option>
-<option>غسيل خارجي - 250 جنيه</option>
-<option>باقة السيارة الواحدة - 600 جنيه</option>
-</select>
+    <article class="package-card">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="الباقة البلاتينية">
+      <div class="card-content">
+        <h3>الباقة البلاتينية</h3>
+        <p>4 غسلات داخلية وخارجية خلال الشهر.</p>
+        <div class="price">1,200 جنيه</div>
+        <button type="button" onclick="chooseService('اشتراك الباقة البلاتينية - 1200 جنيه')">اشترك الآن</button>
+      </div>
+    </article>
 
-<label>تاريخ الحجز</label>
-<input id="date" type="date" required>
-
-<label>الوقت المناسب</label>
-<select id="time" required>
-<option value="">اختر الوقت</option>
-<option>9 صباحاً</option>
-<option>10 صباحاً</option>
-<option>11 صباحاً</option>
-<option>12 ظهراً</option>
-<option>1 ظهراً</option>
-<option>2 ظهراً</option>
-<option>3 عصراً</option>
-<option>4 عصراً</option>
-<option>5 مساءً</option>
-</select>
-
-<label>ملاحظات</label>
-<textarea id="notes"></textarea>
-
-<button id="submitButton" type="submit">إرسال طلب الحجز</button>
-</form>
-<p id="result"></p>
+  </div>
 </section>
 
-<section class="card">
-<h2>تواصل معنا</h2>
-<p>واتساب: 01559232247</p>
-<p>الحجز لا يتأكد إلا بعد موافقة الإدارة.</p>
+<section id="booking">
+  <div class="booking-card">
+    <h2 class="section-title">احجز خدمتك الآن</h2>
+    <p class="section-desc">املأ بياناتك وحدد الفترة المناسبة لزيارتك.</p>
+
+    <form id="bookingForm">
+
+      <label for="customer">الاسم</label>
+      <input id="customer" required>
+
+      <label for="phone">رقم الموبايل</label>
+      <input id="phone" type="tel" required>
+
+      <label for="car">نوع السيارة</label>
+      <input id="car" required>
+
+      <label for="area">المنطقة</label>
+      <select id="area" required>
+        <option value="">اختر المنطقة</option>
+        <option>التجمع الخامس</option>
+        <option>مدينتي</option>
+        <option>مصر الجديدة</option>
+        <option>مدينة نصر</option>
+        <option>منطقة أخرى</option>
+      </select>
+
+      <label for="service">الخدمة أو الباقة</label>
+      <select id="service" required>
+        <option value="">اختر الخدمة</option>
+        <option>غسيل داخلي - 250 جنيه</option>
+        <option>غسيل خارجي - 250 جنيه</option>
+        <option>غسيل داخلي وخارجي - 350 جنيه</option>
+        <option>غسيل عميق - 600 جنيه</option>
+        <option>غسيل كيماوي - 900 جنيه</option>
+        <option>تلميع يدوي - 750 جنيه</option>
+        <option>اشتراك الباقة الفضية - 600 جنيه</option>
+        <option>اشتراك الباقة الذهبية - 1000 جنيه</option>
+        <option>اشتراك الباقة البلاتينية - 1200 جنيه</option>
+      </select>
+
+      <label for="date">تاريخ الحجز</label>
+      <input id="date" type="date" required>
+
+      <label for="time">فترة الوصول المناسبة</label>
+      <select id="time" required>
+        <option value="">اختر فترة الوصول</option>
+        <option value="9 صباحاً - 11 صباحاً">من 9 صباحاً إلى 11 صباحاً</option>
+        <option value="11 صباحاً - 1 ظهراً">من 11 صباحاً إلى 1 ظهراً</option>
+        <option value="1 ظهراً - 3 عصراً">من 1 ظهراً إلى 3 عصراً</option>
+        <option value="3 عصراً - 5 مساءً">من 3 عصراً إلى 5 مساءً</option>
+      </select>
+
+      <label for="notes">ملاحظات إضافية</label>
+      <textarea id="notes" placeholder="اكتب أي تفاصيل تحب نعرفها قبل الزيارة"></textarea>
+
+      <button id="submitButton" type="submit">إرسال طلب الحجز</button>
+    </form>
+
+    <p id="result"></p>
+  </div>
 </section>
+
+<section>
+  <div class="contact-card">
+    <h2 class="section-title">تواصل معنا</h2>
+    <p>للاستفسار أو التواصل المباشر عبر واتساب</p>
+    <p dir="ltr">01559232247</p>
+    <a class="whatsapp" href="https://wa.me/201559232247" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+    <p>الحجز لا يتأكد إلا بعد موافقة الإدارة.</p>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  FLASH CAR CARE 🚘
+  <br>
+  نهتم بعربيتك كأنها عربيتنا
+</footer>
+
+<script>
+function chooseService(serviceName) {
+  const serviceSelect = document.getElementById('service');
+  serviceSelect.value = serviceName;
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -113,6 +441,13 @@ const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 const form = document.getElementById('bookingForm');
 const result = document.getElementById('result');
 const button = document.getElementById('submitButton');
+
+// منع اختيار تاريخ سابق
+const dateInput = document.getElementById('date');
+const today = new Date();
+const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split('T')[0];
+dateInput.min = localDate;
 
 form.addEventListener('submit', async function(e) {
   e.preventDefault();
@@ -142,6 +477,7 @@ form.addEventListener('submit', async function(e) {
 
     result.textContent =
       'تم استلام طلبك بنجاح، وهو الآن في انتظار موافقة الإدارة. لن يتم تأكيد الحجز إلا بعد الموافقة.';
+
     form.reset();
 
   } catch (error) {
@@ -155,7 +491,6 @@ form.addEventListener('submit', async function(e) {
 });
 </script>
 
-
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -164,5 +499,7 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.error(error));
   });
 }
-</script></body>
+</script>
+
+</body>
 </html>
