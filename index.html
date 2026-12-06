@@ -42,10 +42,7 @@ header h1 {
   margin: 5px;
 }
 
-header h2 {
-  color: white;
-  margin: 10px;
-}
+header h2 { margin: 10px; }
 
 header p {
   color: var(--muted);
@@ -63,7 +60,7 @@ main {
   padding: 18px;
 }
 
-section { margin: 35px 0; }
+section { margin: 30px 0; }
 
 .section-title {
   color: var(--gold);
@@ -75,6 +72,39 @@ section { margin: 35px 0; }
   color: var(--muted);
   line-height: 1.8;
   margin-bottom: 22px;
+}
+
+.hidden { display: none !important; }
+
+.home-menu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: 550px;
+  margin: 35px auto;
+}
+
+.menu-card {
+  background: linear-gradient(145deg, #202a32, #12181d);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  padding: 25px 18px;
+}
+
+.menu-card h3 {
+  color: var(--gold);
+  font-size: 23px;
+  margin: 5px 0 10px;
+}
+
+.menu-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.menu-icon {
+  font-size: 38px;
+  margin-bottom: 8px;
 }
 
 .cards {
@@ -149,9 +179,11 @@ button {
 
 button:hover { background: #f5d477; }
 
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
+.back-button {
+  background: #303b43;
+  color: white;
+  max-width: 220px;
+  margin: 0 auto 20px;
 }
 
 .booking-card,
@@ -234,7 +266,57 @@ footer {
 
 <main>
 
-<section id="services">
+<!-- الصفحة الرئيسية -->
+<section id="home">
+  <h2 class="section-title">أهلاً بيك في فلاش كار كير</h2>
+  <p class="section-desc">اختار اللي يناسبك وشوف خدماتنا وباقاتنا بسهولة.</p>
+
+  <div class="home-menu">
+
+    <div class="menu-card">
+      <div class="menu-icon">🚘</div>
+      <h3>خدماتنا</h3>
+      <p>شوف جميع خدمات الغسيل والتنظيف والتلميع وأسعارها.</p>
+      <button type="button" onclick="showSection('services')">
+        عرض الخدمات
+      </button>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-icon">⭐</div>
+      <h3>الباقات الشهرية</h3>
+      <p>اختار باقتك الشهرية الفضية أو الذهبية أو البلاتينية.</p>
+      <button type="button" onclick="showSection('packages')">
+        عرض الباقات
+      </button>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-icon">📅</div>
+      <h3>احجز خدمتك</h3>
+      <p>احجز موعدك وحدد الفترة المناسبة لزيارتك.</p>
+      <button type="button" onclick="showSection('booking')">
+        احجز الآن
+      </button>
+    </div>
+
+  </div>
+
+  <div class="contact-card">
+    <h2 class="section-title">تواصل معنا</h2>
+    <p>للاستفسار أو التواصل المباشر عبر واتساب</p>
+    <p dir="ltr">01559232247</p>
+    <a class="whatsapp" href="https://wa.me/201559232247"
+       target="_blank" rel="noopener">تواصل عبر واتساب</a>
+  </div>
+</section>
+
+<!-- الخدمات -->
+<section id="services" class="hidden">
+  <button class="back-button" type="button" onclick="showSection('home')">
+    ← العودة للرئيسية
+  </button>
+
   <h2 class="section-title">خدماتنا وأسعارنا</h2>
   <p class="section-desc">اختار الخدمة المناسبة لعربيتك، وإحنا نوصلك لحد عندك.</p>
 
@@ -251,7 +333,7 @@ footer {
     </article>
 
     <article class="service-card">
-      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="تنظيف السيارة من الخارج">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="غسيل خارجي">
       <div class="card-content">
         <h3>غسيل خارجي</h3>
         <p>تنظيف جسم السيارة الخارجي وإزالة الأتربة والأوساخ مع الاهتمام بالتفاصيل.</p>
@@ -271,7 +353,7 @@ footer {
     </article>
 
     <article class="service-card">
-      <img src="https://images.unsplash.com/photo-1605515298946-d062f2e9da53?auto=format&fit=crop&w=900&q=80" alt="تنظيف عميق للسيارة">
+      <img src="https://images.unsplash.com/photo-1605515298946-d062f2e9da53?auto=format&fit=crop&w=900&q=80" alt="غسيل عميق">
       <div class="card-content">
         <h3>غسيل عميق</h3>
         <p>تنظيف أعمق للكراسي والأرضيات والأبواب والفتحات والبقع الصعبة.</p>
@@ -281,7 +363,7 @@ footer {
     </article>
 
     <article class="service-card">
-      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="غسيل كيماوي للسيارة">
+      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="غسيل كيماوي">
       <div class="card-content">
         <h3>غسيل كيماوي</h3>
         <p>تنظيف متخصص باستخدام مواد مخصصة للعناية بأجزاء السيارة.</p>
@@ -291,7 +373,7 @@ footer {
     </article>
 
     <article class="service-card">
-      <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="تلميع يدوي للسيارة">
+      <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="تلميع يدوي">
       <div class="card-content">
         <h3>تلميع يدوي</h3>
         <p>تلميع يدوي لسطح السيارة بعناية لتحسين المظهر واللمعان.</p>
@@ -303,7 +385,12 @@ footer {
   </div>
 </section>
 
-<section id="packages">
+<!-- الباقات الشهرية -->
+<section id="packages" class="hidden">
+  <button class="back-button" type="button" onclick="showSection('home')">
+    ← العودة للرئيسية
+  </button>
+
   <h2 class="section-title">الباقات الشهرية</h2>
   <p class="section-desc">اشترك في باقة شهرية واستمتع بالعناية بعربيتك بشكل منتظم.</p>
 
@@ -342,7 +429,12 @@ footer {
   </div>
 </section>
 
-<section id="booking">
+<!-- الحجز -->
+<section id="booking" class="hidden">
+  <button class="back-button" type="button" onclick="showSection('home')">
+    ← العودة للرئيسية
+  </button>
+
   <div class="booking-card">
     <h2 class="section-title">احجز خدمتك الآن</h2>
     <p class="section-desc">املأ بياناتك وحدد الفترة المناسبة لزيارتك.</p>
@@ -404,16 +496,6 @@ footer {
   </div>
 </section>
 
-<section>
-  <div class="contact-card">
-    <h2 class="section-title">تواصل معنا</h2>
-    <p>للاستفسار أو التواصل المباشر عبر واتساب</p>
-    <p dir="ltr">01559232247</p>
-    <a class="whatsapp" href="https://wa.me/201559232247" target="_blank" rel="noopener">تواصل عبر واتساب</a>
-    <p>الحجز لا يتأكد إلا بعد موافقة الإدارة.</p>
-  </div>
-</section>
-
 </main>
 
 <footer>
@@ -423,10 +505,20 @@ footer {
 </footer>
 
 <script>
+function showSection(sectionId) {
+  const sections = ['home', 'services', 'packages', 'booking'];
+
+  sections.forEach(id => {
+    document.getElementById(id).classList.toggle('hidden', id !== sectionId);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function chooseService(serviceName) {
   const serviceSelect = document.getElementById('service');
   serviceSelect.value = serviceName;
-  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  showSection('booking');
 }
 </script>
 
@@ -442,7 +534,6 @@ const form = document.getElementById('bookingForm');
 const result = document.getElementById('result');
 const button = document.getElementById('submitButton');
 
-// منع اختيار تاريخ سابق
 const dateInput = document.getElementById('date');
 const today = new Date();
 const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
