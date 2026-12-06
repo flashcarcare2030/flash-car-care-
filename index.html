@@ -185,6 +185,9 @@ header{
  isolation:isolate;
 }
 #packages .section-title{margin-bottom:38px}
+#packages .cards{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+}
 .package-card{height:100%}
 .package-card .card-body{padding:24px 20px}
 .package-card ul{
@@ -358,6 +361,7 @@ footer{
  .nav-links{display:none}
  .hero{min-height:490px}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #packages .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
  .features{grid-template-columns:1fr 1fr}
  .booking-wrap{grid-template-columns:1fr}
 }
@@ -366,11 +370,16 @@ footer{
 @media(max-width:560px){
  section{padding:45px 0}
 
- /* Keep service and package cards side by side */
- #services .cards,
- #packages .cards{
+ /* Services remain two cards per row */
+ #services .cards{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
+ }
+
+ /* Three monthly packages stay side by side */
+ #packages .cards{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
  }
 
  #services{padding-bottom:65px}
@@ -387,8 +396,23 @@ footer{
  .tag{font-size:9px;padding:4px 7px;top:8px;right:8px}
  .card .choose{font-size:12px;padding:10px 7px;margin-top:10px}
 
- .package-card .card-body{padding:15px 12px}
- .package-card ul{padding-right:17px;font-size:11px;line-height:1.9}
+ /* Compact package content for the three-column mobile layout */
+ #packages .package-card .card-body{padding:12px 7px}
+ #packages .package-card h3{font-size:12px;line-height:1.5}
+ #packages .package-card p{font-size:10px;line-height:1.5}
+ #packages .package-card ul{
+  padding-right:13px;
+  font-size:9px;
+  line-height:1.8;
+ }
+ #packages .package-card .price{font-size:13px;line-height:1.5}
+ #packages .package-card .price small{font-size:9px}
+ #packages .package-card .choose{
+  font-size:10px;
+  padding:9px 3px;
+  white-space:normal;
+  line-height:1.4;
+ }
 
  .features{grid-template-columns:1fr 1fr}
  .gallery{grid-template-columns:1fr}
@@ -514,7 +538,7 @@ footer{
   </div>
 
   <p class="hint" style="text-align:center;margin-top:18px">
-   الأسعار المعروضة للسيدان. أسعار SUV والدفع الرباعي يتم تأكيدها حسب حجم السيارة وحالتها قبل الحجز النهائي.
+   الأسعار المعروضة للسيدان. تضاف 35 جنيه على سعر الخدمة لسيارات SUV والدفع الرباعي.
   </p>
  </div>
 </section>
@@ -669,7 +693,7 @@ footer{
       </div>
 
       <div class="field full">
-       <label>إضافات اختيارية — يتم تأكيد سعرها قبل التنفيذ</label>
+       <label>إضافات اختيارية — تضاف 35 جنيه على سعر الخدمة لسيارات SUV</label>
        <div class="choice-row addon-list">
         <label class="choice"><input type="checkbox" name="addon" value="عناية بالجنوط"> عناية بالجنوط</label>
         <label class="choice"><input type="checkbox" name="addon" value="عناية بالإطارات"> عناية بالإطارات</label>
@@ -683,8 +707,6 @@ footer{
         <option value="">اختار منطقتك</option>
         <option>التجمع الخامس</option>
         <option>مدينتي</option>
-        <option>الشروق</option>
-        <option>العبور</option>
         <option>مصر الجديدة</option>
         <option>مدينة نصر</option>
         <option>منطقة أخرى</option>
@@ -731,7 +753,7 @@ footer{
       <span>السعر المبدئي للخدمة</span>
       <strong id="priceDisplay">—</strong>
      </div>
-     <p class="hint">السعر المعروض للسيدان. أسعار SUV والإضافات يتم تأكيدها معاك قبل تنفيذ الخدمة.</p>
+     <p class="hint">السعر المعروض للسيدان، وتضاف 35 جنيه على السعر لسيارات SUV. أسعار الإضافات الاختيارية يتم تأكيدها معاك قبل تنفيذ الخدمة.</p>
 
      <button type="submit" class="btn btn-gold" id="submitBtn" style="width:100%;margin-top:15px">إرسال طلب الحجز</button>
      <a href="#" id="whatsappLink" class="btn btn-outline" target="_blank" rel="noopener" style="width:100%;margin-top:10px">إرسال تفاصيل الطلب على واتساب</a>
@@ -747,7 +769,7 @@ footer{
     <p>4. هنتواصل معاك لتأكيد الموعد والتفاصيل.</p>
     <hr style="border-color:var(--line);margin:20px 0">
     <h3 class="gold">مناطق التغطية</h3>
-    <p>التجمع الخامس — مدينتي — الشروق — العبور — مصر الجديدة — مدينة نصر.</p>
+    <p>التجمع الخامس — مدينتي — مصر الجديدة — مدينة نصر.</p>
     <hr style="border-color:var(--line);margin:20px 0">
     <h3 class="gold">تواصل مباشر</h3>
     <p>واتساب: 01559232247</p>
@@ -809,6 +831,7 @@ footer{
 const SUPABASE_URL = "https://jsekidhcvipsbqrnxqhy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP";
 const WHATSAPP_NUMBER = "201559232247";
+const SUV_EXTRA = 35;
 
 const prices = {
  "غسيل خارجي":250,
@@ -842,16 +865,21 @@ function currentPrice(){
  const size = $("carSize").value;
 
  if(!service || !prices[service]) return null;
- if(size === "SUV / دفع رباعي") return null;
 
- return prices[service];
+ const basePrice = prices[service];
+
+ if(size === "SUV / دفع رباعي"){
+  return basePrice + SUV_EXTRA;
+ }
+
+ return basePrice;
 }
 
 function updatePrice(){
  const amount = currentPrice();
 
  $("priceDisplay").textContent =
-  amount === null ? "يتم التأكيد" : amount + " جنيه";
+  amount === null ? "—" : amount + " جنيه";
 
  updateWhatsappLink();
 }
@@ -876,8 +904,8 @@ function bookingDetails(){
   notes:$("notes").value.trim(),
   location:customerLocationUrl,
   price:amount === null
-   ? "يتم تأكيد السعر حسب حجم السيارة"
-   : amount + " جنيه"
+   ? "يتم تحديد السعر بعد اختيار الخدمة وحجم السيارة"
+   : amount + " جنيه" + (size === "SUV / دفع رباعي" ? " (شامل زيادة SUV بقيمة 35 جنيه)" : "")
  };
 }
 
