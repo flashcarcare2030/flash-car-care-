@@ -5,155 +5,552 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101010">
-<title>إدارة Flash Car Care</title>
+<title>FLASH CAR CARE - لوحة الإدارة</title>
+
 <style>
 :root{
   --bg:#101010;
-  --panel:#1d1d1d;
+  --panel:#1b1b1b;
+  --panel2:#242424;
   --gold:#e8bd48;
-  --green:#65c98a;
-  --red:#e36b6b;
+  --gold2:#f5d477;
+  --green:#35bd72;
+  --red:#e45c5c;
   --text:#fff;
+  --muted:#aaa;
 }
+
 *{box-sizing:border-box}
+
 body{
-  margin:0;padding:15px;background:var(--bg);
-  color:var(--text);font-family:Arial,sans-serif;text-align:center;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
-h1,h2,h3{color:var(--gold)}
-.box{
-  background:var(--panel);padding:15px;margin:15px auto;
-  border-radius:12px;max-width:900px;
-}
-input,select,button,textarea{
-  padding:12px;margin:6px;border-radius:7px;font-size:15px;
-}
-input,select,textarea{
-  width:95%;background:#292929;color:white;border:1px solid #555;
-}
+
+button,input,select,textarea{font-family:inherit}
+
 button{
-  border:0;background:var(--gold);color:#111;
-  font-weight:bold;cursor:pointer;
+  cursor:pointer;
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  font-weight:bold;
+  background:var(--gold);
+  color:#111;
+  transition:.2s;
 }
+
+button:hover{filter:brightness(1.12)}
 button:disabled{opacity:.5;cursor:not-allowed}
-.approve{background:var(--green)}
-.reject{background:var(--red)}
-.secondary{background:#555;color:white}
-.complete{background:var(--green);color:#111}
-.booking,.sub-card,.customer-card{
-  text-align:right;border:1px solid #555;padding:14px;
-  margin:12px 0;border-radius:9px;line-height:2;
-  overflow-wrap:anywhere;
+
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  margin:6px 0;
+  border-radius:8px;
+  background:#292929;
+  color:white;
+  border:1px solid #484848;
+  font-size:15px;
 }
+
+textarea{min-height:85px}
+
+h1,h2,h3{color:var(--gold)}
+hr{border:0;border-top:1px solid #444;margin:25px 0}
+
+#login{
+  max-width:420px;
+  margin:100px auto;
+  padding:30px;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid #4b4025;
+  border-radius:15px;
+}
+
 #dashboard{display:none}
-#message{color:var(--gold);font-weight:bold}
-.tabs{
-  display:flex;gap:7px;justify-content:center;flex-wrap:wrap;
+
+.layout{
+  display:flex;
+  min-height:100vh;
 }
-.tabs button{flex:1;min-width:110px}
+
+/* القائمة الجانبية */
+
+.sidebar{
+  width:235px;
+  flex-shrink:0;
+  background:#171717;
+  border-left:1px solid #40351c;
+  padding:22px 15px;
+  display:flex;
+  flex-direction:column;
+}
+
+.logo{
+  text-align:center;
+  padding:15px 5px 28px;
+  border-bottom:1px solid #393020;
+  margin-bottom:20px;
+}
+
+.logo-car{
+  font-size:38px;
+  color:var(--gold);
+}
+
+.logo h2{
+  margin:5px 0;
+  font-size:24px;
+  letter-spacing:2px;
+}
+
+.logo p{
+  color:#aaa;
+  font-size:11px;
+  margin:5px;
+}
+
+.admin-info{
+  text-align:center;
+  padding:12px;
+  background:#222;
+  border-radius:10px;
+  margin-bottom:20px;
+  line-height:1.8;
+}
+
+.online{
+  color:#65c98a;
+  font-size:12px;
+}
+
+.nav-btn{
+  width:100%;
+  background:transparent;
+  color:#ddd;
+  text-align:right;
+  margin:5px 0;
+  padding:14px;
+  font-size:15px;
+  border-radius:9px;
+}
+
+.nav-btn.active{
+  background:linear-gradient(110deg,#f5d477,#c68b19);
+  color:#111;
+}
+
+.nav-btn:hover{background:#302817;color:var(--gold)}
+.nav-btn.active:hover{color:#111}
+
+.logout-btn{
+  margin-top:auto;
+  background:#492323;
+  color:#ffaaaa;
+  width:100%;
+}
+
+.sidebar-footer{
+  text-align:center;
+  color:#777;
+  font-size:11px;
+  margin-top:20px;
+}
+
+/* المحتوى */
+
+.main{
+  flex:1;
+  min-width:0;
+  padding:25px;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:15px 20px;
+  background:var(--panel);
+  border:1px solid #383027;
+  border-radius:12px;
+  margin-bottom:25px;
+}
+
+.topbar h2{margin:0}
+
+.welcome{
+  background:linear-gradient(110deg,#30230d,#1c1c1c);
+  border:1px solid #80621f;
+  padding:25px;
+  border-radius:13px;
+  margin-bottom:22px;
+}
+
+.welcome h2{margin:0 0 10px}
+.welcome p{color:#ccc;margin:0}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+  margin-bottom:25px;
+}
+
+.stat{
+  background:var(--panel);
+  border:1px solid #49402c;
+  border-radius:12px;
+  padding:20px 12px;
+  text-align:center;
+}
+
+.stat-icon{
+  font-size:25px;
+  margin-bottom:8px;
+}
+
+.stat strong{
+  display:block;
+  color:var(--gold);
+  font-size:27px;
+  margin-top:10px;
+}
+
+.stat span{color:#bbb;font-size:13px}
+
+.box{
+  background:var(--panel);
+  border:1px solid #403725;
+  padding:20px;
+  border-radius:12px;
+  margin:15px 0;
+}
+
+.box h3{margin-top:0}
+
 .section{display:none}
 .section.active{display:block}
-.stats{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
 }
-.stat{background:#292929;padding:12px;border-radius:9px}
-.stat strong{display:block;color:var(--gold);font-size:22px}
-.form-grid{display:grid;grid-template-columns:1fr;gap:5px}
-.small{font-size:13px;color:#bbb}
+
+.booking,.sub-card,.customer-card{
+  text-align:right;
+  background:#222;
+  border:1px solid #49402c;
+  padding:15px;
+  margin:12px 0;
+  border-radius:10px;
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+
+.booking button,.sub-card button,.customer-card button{
+  margin:5px 3px;
+}
+
+.approve,.complete{background:var(--green);color:#08170d}
+.reject{background:var(--red);color:white}
+.secondary{background:#555;color:white}
+
 .booking-status{
-  color:var(--green);font-weight:bold;margin:8px 0;
+  color:var(--green);
+  font-weight:bold;
+  margin:8px 0;
 }
+
 .complete-controls{
-  border-top:1px solid #555;margin-top:12px;padding-top:10px;
+  border-top:1px solid #555;
+  margin-top:12px;
+  padding-top:10px;
 }
-.complete-controls select{width:95%}
-@media(min-width:600px){
-  .form-grid{grid-template-columns:1fr 1fr}
+
+.complete-controls select{width:100%}
+
+.small{font-size:12px;color:#bbb}
+
+#message{
+  color:var(--gold);
+  font-weight:bold;
+  text-align:center;
+  margin:12px;
+  line-height:1.8;
+}
+
+.latest-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.latest-item{
+  padding:13px;
+  border-bottom:1px solid #383838;
+  line-height:1.9;
+  text-align:right;
+}
+
+.status-pending{color:#ffc34d}
+.status-approved{color:#65c98a}
+.status-rejected{color:#ed7777}
+
+@media(max-width:850px){
+  .sidebar{width:190px}
+  .main{padding:15px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:600px){
+  .layout{display:block}
+  .sidebar{
+    width:100%;
+    padding:12px;
+    border-left:0;
+    border-bottom:1px solid #40351c;
+  }
+  .logo{padding:5px;margin-bottom:8px}
+  .logo-car{font-size:25px}
+  .logo h2{font-size:19px}
+  .logo p{display:none}
+  .admin-info{margin-bottom:8px}
+  .nav-btn{
+    display:inline-block;
+    width:auto;
+    margin:3px;
+    padding:10px 12px;
+    font-size:13px;
+  }
+  .logout-btn{margin-top:8px}
+  .sidebar-footer{display:none}
+  .main{padding:12px}
+  .topbar{padding:13px}
+  .stats{gap:8px}
+  .stat{padding:13px 5px}
+  .stat strong{font-size:23px}
+  .form-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
-<h1>FLASH CAR CARE</h1>
-<h2>لوحة الإدارة</h2>
+<div id="login">
+  <div class="logo">
+    <div class="logo-car">🚘</div>
+    <h2>FLASH CAR CARE</h2>
+    <p>PREMIUM CAR CARE SERVICE</p>
+  </div>
 
-<div class="box" id="login">
   <h2>دخول الإدارة</h2>
   <input id="email" type="email" placeholder="البريد الإلكتروني">
   <input id="password" type="password" placeholder="كلمة المرور">
-  <button onclick="login()">تسجيل الدخول</button>
+  <button onclick="login()" style="width:100%">تسجيل الدخول</button>
 </div>
 
 <p id="message"></p>
 
-<div class="box" id="dashboard">
-  <div class="tabs">
-    <button onclick="showSection('bookingsSection')">الحجوزات</button>
-    <button onclick="showSection('subscriptionsSection')">الاشتراكات</button>
-    <button onclick="showSection('customersSection')">العملاء</button>
-    <button class="secondary" onclick="logout()">خروج</button>
+<div id="dashboard">
+
+<div class="layout">
+
+<aside class="sidebar">
+
+  <div class="logo">
+    <div class="logo-car">🚘</div>
+    <h2>FLASH</h2>
+    <h2>CAR CARE</h2>
+    <p>PREMIUM CAR CARE SERVICE</p>
   </div>
 
-  <div id="bookingsSection" class="section active">
-    <h2>إدارة الحجوزات</h2>
-    <button onclick="loadBookings()">تحديث الحجوزات</button>
-    <div id="bookings">جاري التحميل...</div>
+  <div class="admin-info">
+    <strong>مدير النظام</strong>
+    <div class="online">● متصل الآن</div>
   </div>
+
+  <button class="nav-btn active" onclick="showSection('homeSection',this)">🏠 الرئيسية</button>
+  <button class="nav-btn" onclick="showSection('bookingsSection',this)">📅 الحجوزات</button>
+  <button class="nav-btn" onclick="showSection('subscriptionsSection',this)">👑 الاشتراكات</button>
+  <button class="nav-btn" onclick="showSection('customersSection',this)">👥 العملاء</button>
+
+  <button class="logout-btn" onclick="logout()">↪ خروج</button>
+
+  <div class="sidebar-footer">FLASH CAR CARE © 2026</div>
+
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <h2>لوحة الإدارة</h2>
+    <span style="color:#65c98a">● النظام يعمل</span>
+  </div>
+
+  <!-- الرئيسية -->
+
+  <div id="homeSection" class="section active">
+
+    <div class="welcome">
+      <h2>مرحباً بك في لوحة الإدارة</h2>
+      <p>إدارة احترافية لخدمة عملائك... وخدمة أفضل لسيارتهم 🚘</p>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <div class="stat-icon">📅</div>
+        <span>إجمالي الحجوزات</span>
+        <strong id="totalBookings">0</strong>
+      </div>
+
+      <div class="stat">
+        <div class="stat-icon">👑</div>
+        <span>الاشتراكات</span>
+        <strong id="homeSubs">0</strong>
+      </div>
+
+      <div class="stat">
+        <div class="stat-icon">👥</div>
+        <span>العملاء</span>
+        <strong id="homeCustomers">0</strong>
+      </div>
+
+      <div class="stat">
+        <div class="stat-icon">✓</div>
+        <span>الحجوزات المنفذة</span>
+        <strong id="completedBookings">0</strong>
+      </div>
+
+    </div>
+
+    <div class="box">
+      <div class="latest-title">
+        <h3>أحدث الحجوزات</h3>
+        <button onclick="showSection('bookingsSection',document.querySelectorAll('.nav-btn')[1])">عرض الكل</button>
+      </div>
+      <div id="latestBookings">جاري تحميل البيانات...</div>
+    </div>
+
+    <div class="box">
+      <h3>روابط الإدارة السريعة</h3>
+      <button onclick="showSection('bookingsSection',document.querySelectorAll('.nav-btn')[1])">إدارة الحجوزات</button>
+      <button onclick="showSection('subscriptionsSection',document.querySelectorAll('.nav-btn')[2])">إدارة الاشتراكات</button>
+      <button onclick="showSection('customersSection',document.querySelectorAll('.nav-btn')[3])">إدارة العملاء</button>
+    </div>
+
+  </div>
+
+  <!-- الحجوزات -->
+
+  <div id="bookingsSection" class="section">
+    <div class="box">
+      <h2>إدارة الحجوزات</h2>
+      <button onclick="loadBookings()">تحديث الحجوزات</button>
+      <div id="bookings">جاري التحميل...</div>
+    </div>
+  </div>
+
+  <!-- الاشتراكات -->
 
   <div id="subscriptionsSection" class="section">
-    <h2>إدارة الاشتراكات الشهرية</h2>
-    <div class="stats">
-      <div class="stat">إجمالي المشتركين<strong id="totalSubs">0</strong></div>
-      <div class="stat">الاشتراكات النشطة<strong id="activeSubs">0</strong></div>
+
+    <div class="box">
+      <h2>إدارة الاشتراكات الشهرية</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <span>إجمالي المشتركين</span>
+          <strong id="totalSubs">0</strong>
+        </div>
+        <div class="stat">
+          <span>الاشتراكات النشطة</span>
+          <strong id="activeSubs">0</strong>
+        </div>
+      </div>
+
+      <h3>إضافة اشتراك جديد</h3>
+
+      <div class="form-grid">
+        <input id="subName" placeholder="اسم العميل">
+        <input id="subPhone" type="tel" placeholder="رقم الهاتف">
+
+        <select id="subPlan" onchange="updatePlan()">
+          <option value="فضية">الباقة الفضية - 600 جنيه</option>
+          <option value="ذهبية">الباقة الذهبية - 1000 جنيه</option>
+          <option value="بلاتينية">الباقة البلاتينية - 1200 جنيه</option>
+        </select>
+
+        <input id="subPrice" type="number" placeholder="السعر" readonly>
+        <input id="subTotal" type="number" placeholder="إجمالي الغسلات" readonly>
+        <input id="subRemaining" type="number" placeholder="الغسلات المتبقية">
+        <input id="subStart" type="date">
+        <input id="subEnd" type="date">
+      </div>
+
+      <textarea id="subNotes" placeholder="ملاحظات (اختياري)"></textarea>
+      <button onclick="addSubscription()">إضافة الاشتراك</button>
+
+      <hr>
+
+      <h3>قائمة المشتركين</h3>
+      <button onclick="loadSubscriptions()">تحديث الاشتراكات</button>
+      <div id="subscriptions">جاري التحميل...</div>
     </div>
 
-    <h3>إضافة اشتراك جديد</h3>
-    <div class="form-grid">
-      <input id="subName" placeholder="اسم العميل">
-      <input id="subPhone" type="tel" placeholder="رقم الهاتف">
-      <select id="subPlan" onchange="updatePlan()">
-        <option value="فضية">الباقة الفضية - 600 جنيه</option>
-        <option value="ذهبية">الباقة الذهبية - 1000 جنيه</option>
-        <option value="بلاتينية">الباقة البلاتينية - 1200 جنيه</option>
-      </select>
-      <input id="subPrice" type="number" placeholder="السعر" readonly>
-      <input id="subTotal" type="number" placeholder="إجمالي الغسلات" readonly>
-      <input id="subRemaining" type="number" placeholder="الغسلات المتبقية">
-      <input id="subStart" type="date">
-      <input id="subEnd" type="date">
-    </div>
-    <textarea id="subNotes" placeholder="ملاحظات (اختياري)"></textarea>
-    <button onclick="addSubscription()">إضافة الاشتراك</button>
-    <hr style="border-color:#555;margin:25px 0">
-    <h3>قائمة المشتركين</h3>
-    <button onclick="loadSubscriptions()">تحديث الاشتراكات</button>
-    <div id="subscriptions">جاري التحميل...</div>
   </div>
+
+  <!-- العملاء -->
 
   <div id="customersSection" class="section">
-    <h2>إدارة العملاء</h2>
-    <h3>إضافة عميل جديد</h3>
-    <div class="form-grid">
-      <input id="customerName" placeholder="اسم العميل">
-      <input id="customerPhone" type="tel" placeholder="رقم الهاتف">
-      <input id="customerCar" placeholder="نوع السيارة">
+
+    <div class="box">
+      <h2>إدارة العملاء</h2>
+
+      <h3>إضافة عميل جديد</h3>
+
+      <div class="form-grid">
+        <input id="customerName" placeholder="اسم العميل">
+        <input id="customerPhone" type="tel" placeholder="رقم الهاتف">
+        <input id="customerCar" placeholder="نوع السيارة">
+      </div>
+
+      <textarea id="customerNotes" placeholder="ملاحظات عن العميل"></textarea>
+      <button onclick="addCustomer()">حفظ العميل</button>
+
+      <hr>
+
+      <h3>قائمة العملاء</h3>
+
+      <input id="customerSearch" placeholder="ابحث بالاسم أو رقم الهاتف" oninput="filterCustomers()">
+      <button onclick="loadCustomers()">تحديث العملاء</button>
+
+      <div id="customers">جاري تحميل العملاء...</div>
     </div>
-    <textarea id="customerNotes" placeholder="ملاحظات عن العميل"></textarea>
-    <button onclick="addCustomer()">حفظ العميل</button>
-    <hr style="border-color:#555;margin:25px 0">
-    <h3>قائمة العملاء</h3>
-    <input id="customerSearch" placeholder="ابحث بالاسم أو رقم الهاتف" oninput="filterCustomers()">
-    <button onclick="loadCustomers()">تحديث العملاء</button>
-    <div id="customers">جاري تحميل العملاء...</div>
+
   </div>
+
+</main>
+</div>
 </div>
 
 <script type="module">
+
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL='https://jsekidhcvipsbqrnxqhy.supabase.co';
 const SUPABASE_KEY='sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP';
+
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 const message=document.getElementById('message');
 
@@ -180,13 +577,35 @@ function normalizePhone(phone){
   return String(phone||'').replace(/\D/g,'');
 }
 
-window.showSection=function(id){
+/* التنقل بين الأقسام */
+
+window.showSection=function(id,button){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+
+  if(button && button.classList.contains('nav-btn')){
+    button.classList.add('active');
+  }else{
+    const index={
+      homeSection:0,
+      bookingsSection:1,
+      subscriptionsSection:2,
+      customersSection:3
+    }[id];
+
+    const nav=document.querySelectorAll('.nav-btn');
+    if(index!==undefined)nav[index].classList.add('active');
+  }
+
+  if(id==='homeSection')loadDashboard();
   if(id==='bookingsSection')loadBookings();
   if(id==='subscriptionsSection')loadSubscriptions();
   if(id==='customersSection')loadCustomers();
 };
+
+/* تسجيل الدخول */
 
 async function checkAdmin(){
   const {data:{session}}=await db.auth.getSession();
@@ -207,7 +626,8 @@ async function checkAdmin(){
 
   document.getElementById('login').style.display='none';
   document.getElementById('dashboard').style.display='block';
-  loadBookings();
+
+  loadDashboard();
   updatePlan();
 }
 
@@ -232,8 +652,80 @@ window.logout=async function(){
   location.reload();
 };
 
+/* إحصائيات الرئيسية */
+
+async function loadDashboard(){
+
+  const [bookingsResult,subsResult,customersResult]=await Promise.all([
+
+    db.from('bookings').select('*').order('created_at',{ascending:false}),
+
+    db.from('subscriptions').select('id,status,end_date'),
+
+    db.from('customers').select('id')
+
+  ]);
+
+  if(bookingsResult.error){
+    message.textContent='تعذر تحميل إحصائيات الحجوزات';
+    return;
+  }
+
+  if(subsResult.error){
+    message.textContent='تعذر تحميل إحصائيات الاشتراكات';
+    return;
+  }
+
+  if(customersResult.error){
+    message.textContent='تعذر تحميل إحصائيات العملاء';
+    return;
+  }
+
+  const bookings=bookingsResult.data||[];
+  const subs=subsResult.data||[];
+  const customers=customersResult.data||[];
+
+  document.getElementById('totalBookings').textContent=bookings.length;
+
+  document.getElementById('homeSubs').textContent=subs.length;
+
+  document.getElementById('homeCustomers').textContent=customers.length;
+
+  document.getElementById('completedBookings').textContent=
+    bookings.filter(b=>b.service_completed).length;
+
+  const latest=document.getElementById('latestBookings');
+  latest.innerHTML='';
+
+  if(!bookings.length){
+    latest.textContent='لا توجد حجوزات حتى الآن';
+    return;
+  }
+
+  bookings.slice(0,5).forEach(b=>{
+
+    const item=document.createElement('div');
+    item.className='latest-item';
+
+    const details=document.createElement('div');
+
+    details.textContent=
+      '🚘 '+b.customer_name+
+      ' | '+b.phone+
+      ' | '+b.service+
+      ' | '+b.booking_date+
+      ' | الحالة: '+b.status;
+
+    item.appendChild(details);
+
+    latest.appendChild(item);
+  });
+}
+
 /* الحجوزات وتنفيذ الغسلات */
+
 window.loadBookings=async function(){
+
   const area=document.getElementById('bookings');
   area.textContent='جاري تحميل الحجوزات...';
 
@@ -247,10 +739,11 @@ window.loadBookings=async function(){
 
   if(!data.length){
     area.textContent='لا توجد حجوزات حتى الآن';
+    loadDashboard();
     return;
   }
 
-  const {data:subscriptions, error:subError}=await db.from('subscriptions')
+  const {data:subscriptions,error:subError}=await db.from('subscriptions')
     .select('id,customer_name,phone,plan_name,washes_remaining,washes_total,start_date,end_date,status')
     .order('created_at',{ascending:false});
 
@@ -262,10 +755,12 @@ window.loadBookings=async function(){
   area.innerHTML='';
 
   data.forEach(b=>{
+
     const item=document.createElement('div');
     item.className='booking';
 
     const details=document.createElement('div');
+
     details.textContent=
       'الاسم: '+b.customer_name+
       ' | الهاتف: '+b.phone+
@@ -280,6 +775,7 @@ window.loadBookings=async function(){
     item.appendChild(details);
 
     if(b.status==='pending'){
+
       const approve=document.createElement('button');
       approve.className='approve';
       approve.textContent='موافقة';
@@ -294,14 +790,18 @@ window.loadBookings=async function(){
     }
 
     if(b.service_completed){
+
       const completed=document.createElement('div');
       completed.className='booking-status';
+
       completed.textContent=b.wash_deducted
         ?'✓ تم تنفيذ الغسلة وخصم غسلة من الاشتراك'
         :'✓ تم تنفيذ الحجز بدون خصم اشتراك';
 
       item.appendChild(completed);
+
     }else if(b.status==='approved'){
+
       const controls=document.createElement('div');
       controls.className='complete-controls';
 
@@ -326,13 +826,16 @@ window.loadBookings=async function(){
       );
 
       matchingSubscriptions.forEach(s=>{
+
         const option=document.createElement('option');
         option.value=s.id;
+
         option.textContent=
           s.customer_name+' - '+s.plan_name+
           ' | المتبقي '+s.washes_remaining+'/'+s.washes_total+
           ' | الحالة: '+s.status+
           ' | النهاية: '+s.end_date;
+
         select.appendChild(option);
       });
 
@@ -350,6 +853,7 @@ window.loadBookings=async function(){
       complete.textContent='تم تنفيذ الغسلة';
 
       complete.onclick=()=>{
+
         if(select.value==='choose'){
           message.textContent='من فضلك حدد نوع الحجز أولاً';
           return;
@@ -358,6 +862,7 @@ window.loadBookings=async function(){
         const selectedSubscription=select.value||null;
 
         if(selectedSubscription){
+
           const selected=matchingSubscriptions.find(s=>s.id===selectedSubscription);
 
           if(!selected){
@@ -371,7 +876,9 @@ window.loadBookings=async function(){
             '\nالغسلات المتبقية حالياً: '+selected.washes_remaining+
             '\nهل تؤكد تنفيذ الغسلة؟'
           ))return;
+
         }else{
+
           if(!confirm('تأكيد تنفيذ الحجز بدون خصم أي غسلات من الاشتراكات؟'))return;
         }
 
@@ -384,9 +891,12 @@ window.loadBookings=async function(){
 
     area.appendChild(item);
   });
+
+  loadDashboard();
 };
 
 async function completeBooking(bookingId,subscriptionId,button){
+
   button.disabled=true;
   button.textContent='جاري تسجيل التنفيذ...';
   message.textContent='جاري تنفيذ العملية...';
@@ -405,6 +915,7 @@ async function completeBooking(bookingId,subscriptionId,button){
   }
 
   if(data&&data.success){
+
     message.textContent=data.message||'تم تسجيل التنفيذ بنجاح';
 
     if(data.already_completed){
@@ -416,12 +927,15 @@ async function completeBooking(bookingId,subscriptionId,button){
 
     await loadBookings();
     await loadSubscriptions();
+    await loadDashboard();
+
   }else{
     message.textContent='لم يتم تأكيد تنفيذ الحجز. حاول مرة أخرى.';
   }
 }
 
 async function updateBooking(id,status){
+
   const {data,error}=await db.from('bookings')
     .update({status}).eq('id',id).eq('status','pending').select('id');
 
@@ -436,11 +950,15 @@ async function updateBooking(id,status){
   }
 
   message.textContent='تم تحديث حالة الحجز بنجاح';
+
   loadBookings();
+  loadDashboard();
 }
 
 /* الاشتراكات */
+
 window.updatePlan=function(){
+
   const plan=document.getElementById('subPlan').value;
   const details=plans[plan];
 
@@ -452,15 +970,20 @@ window.updatePlan=function(){
     document.getElementById('subStart').value=today();
 
   if(!document.getElementById('subEnd').value)
-    document.getElementById('subEnd').value=addMonth(document.getElementById('subStart').value);
+    document.getElementById('subEnd').value=
+      addMonth(document.getElementById('subStart').value);
 };
 
 document.getElementById('subStart').addEventListener('change',()=>{
+
   const start=document.getElementById('subStart').value;
-  if(start)document.getElementById('subEnd').value=addMonth(start);
+
+  if(start)
+    document.getElementById('subEnd').value=addMonth(start);
 });
 
 window.addSubscription=async function(){
+
   const name=document.getElementById('subName').value.trim();
   const phone=document.getElementById('subPhone').value.trim();
   const plan=document.getElementById('subPlan').value;
@@ -488,10 +1011,16 @@ window.addSubscription=async function(){
   message.textContent='جاري إضافة الاشتراك...';
 
   const {error}=await db.from('subscriptions').insert([{
-    customer_name:name,phone:phone,plan_name:plan,
-    price:plans[plan].price,washes_total:total,
-    washes_remaining:remaining,start_date:start,
-    end_date:end,status:'active',notes:notes
+    customer_name:name,
+    phone:phone,
+    plan_name:plan,
+    price:plans[plan].price,
+    washes_total:total,
+    washes_remaining:remaining,
+    start_date:start,
+    end_date:end,
+    status:'active',
+    notes:notes
   }]);
 
   if(error){
@@ -500,13 +1029,17 @@ window.addSubscription=async function(){
   }
 
   message.textContent='تم إضافة الاشتراك بنجاح';
+
   document.getElementById('subName').value='';
   document.getElementById('subPhone').value='';
   document.getElementById('subNotes').value='';
+
   loadSubscriptions();
+  loadDashboard();
 };
 
 window.loadSubscriptions=async function(){
+
   const area=document.getElementById('subscriptions');
   area.textContent='جاري تحميل الاشتراكات...';
 
@@ -520,21 +1053,27 @@ window.loadSubscriptions=async function(){
 
   document.getElementById('totalSubs').textContent=data.length;
 
-  const active=data.filter(s=>s.status==='active'&&s.end_date>=today());
+  const active=data.filter(s=>
+    s.status==='active'&&s.end_date>=today()
+  );
+
   document.getElementById('activeSubs').textContent=active.length;
 
   if(!data.length){
     area.textContent='لا توجد اشتراكات حتى الآن';
+    loadDashboard();
     return;
   }
 
   area.innerHTML='';
 
   data.forEach(s=>{
+
     const item=document.createElement('div');
     item.className='sub-card';
 
     const details=document.createElement('div');
+
     let status=s.status;
     if(status==='active'&&s.end_date<today())status='expired';
 
@@ -557,12 +1096,14 @@ window.loadSubscriptions=async function(){
     remaining.max=s.washes_total;
     remaining.value=s.washes_remaining;
     remaining.placeholder='الغسلات المتبقية';
+
     item.appendChild(remaining);
 
     const save=document.createElement('button');
     save.textContent='حفظ الغسلات';
 
     save.onclick=async()=>{
+
       const value=Number(remaining.value);
 
       if(value<0||value>s.washes_total){
@@ -587,20 +1128,29 @@ window.loadSubscriptions=async function(){
     const pause=document.createElement('button');
     pause.className='secondary';
     pause.textContent=s.status==='paused'?'تفعيل الاشتراك':'إيقاف الاشتراك';
-    pause.onclick=()=>changeSubscriptionStatus(s.id,s.status==='paused'?'active':'paused');
+
+    pause.onclick=()=>changeSubscriptionStatus(
+      s.id,s.status==='paused'?'active':'paused'
+    );
+
     item.appendChild(pause);
 
     const renew=document.createElement('button');
     renew.textContent='تجديد شهر';
     renew.onclick=()=>renewSubscription(s);
+
     item.appendChild(renew);
 
     area.appendChild(item);
   });
+
+  loadDashboard();
 };
 
 async function changeSubscriptionStatus(id,status){
-  const {error}=await db.from('subscriptions').update({status}).eq('id',id);
+
+  const {error}=await db.from('subscriptions')
+    .update({status}).eq('id',id);
 
   if(error){
     message.textContent='تعذر تغيير حالة الاشتراك: '+error.message;
@@ -608,16 +1158,26 @@ async function changeSubscriptionStatus(id,status){
   }
 
   message.textContent='تم تحديث حالة الاشتراك';
+
   loadSubscriptions();
+  loadDashboard();
 }
 
 async function renewSubscription(s){
+
   const newStart=today();
   const total=plans[s.plan_name].washes;
 
+  if(!total){
+    message.textContent='تعذر تحديد عدد غسلات هذه الباقة';
+    return;
+  }
+
   const {error}=await db.from('subscriptions').update({
-    start_date:newStart,end_date:addMonth(newStart),
-    washes_remaining:total,status:'active'
+    start_date:newStart,
+    end_date:addMonth(newStart),
+    washes_remaining:total,
+    status:'active'
   }).eq('id',s.id);
 
   if(error){
@@ -626,11 +1186,15 @@ async function renewSubscription(s){
   }
 
   message.textContent='تم تجديد الاشتراك لشهر جديد';
+
   loadSubscriptions();
+  loadDashboard();
 }
 
 /* العملاء */
+
 window.addCustomer=async function(){
+
   const name=document.getElementById('customerName').value.trim();
   const phone=document.getElementById('customerPhone').value.trim();
   const car=document.getElementById('customerCar').value.trim();
@@ -644,7 +1208,10 @@ window.addCustomer=async function(){
   message.textContent='جاري حفظ العميل...';
 
   const {error}=await db.from('customers').insert([{
-    customer_name:name,phone:phone,car:car,notes:notes
+    customer_name:name,
+    phone:phone,
+    car:car,
+    notes:notes
   }]);
 
   if(error){
@@ -655,14 +1222,18 @@ window.addCustomer=async function(){
   }
 
   message.textContent='تم حفظ العميل بنجاح';
+
   document.getElementById('customerName').value='';
   document.getElementById('customerPhone').value='';
   document.getElementById('customerCar').value='';
   document.getElementById('customerNotes').value='';
+
   loadCustomers();
+  loadDashboard();
 };
 
 window.loadCustomers=async function(){
+
   const area=document.getElementById('customers');
   area.textContent='جاري تحميل العملاء...';
 
@@ -679,6 +1250,7 @@ window.loadCustomers=async function(){
 };
 
 window.filterCustomers=function(){
+
   const term=document.getElementById('customerSearch').value.trim().toLowerCase();
   const area=document.getElementById('customers');
 
@@ -695,10 +1267,12 @@ window.filterCustomers=function(){
   area.innerHTML='';
 
   filtered.forEach(c=>{
+
     const item=document.createElement('div');
     item.className='customer-card';
 
     const details=document.createElement('div');
+
     details.textContent=
       'الاسم: '+c.customer_name+
       ' | الهاتف: '+c.phone+
@@ -710,13 +1284,14 @@ window.filterCustomers=function(){
     const history=document.createElement('button');
     history.textContent='عرض حجوزات العميل';
     history.onclick=()=>showCustomerHistory(c);
-    item.appendChild(history);
 
+    item.appendChild(history);
     area.appendChild(item);
   });
 };
 
 async function showCustomerHistory(customer){
+
   const {data,error}=await db.from('bookings')
     .select('*').eq('phone',customer.phone)
     .order('created_at',{ascending:false});
@@ -742,7 +1317,10 @@ async function showCustomerHistory(customer){
   alert('سجل حجوزات '+customer.customer_name+'\n\n'+history);
 }
 
+/* تشغيل النظام */
+
 checkAdmin();
+
 </script>
 </body>
 </html>
