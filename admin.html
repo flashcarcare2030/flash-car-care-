@@ -92,6 +92,7 @@ th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--line)}th{c
  <button data-view="bookings">الحجوزات</button>
  <button data-view="customers">العملاء</button>
  <button data-view="subscriptions">الاشتراكات والغسلات</button>
+ <button data-view="employees">إدارة فريق العمل</button>
  <button data-view="services">الخدمات والأسعار</button>
  <button data-view="expenses">المصروفات</button>
  <button data-view="reports">التقارير</button>
@@ -143,6 +144,21 @@ th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--line)}th{c
  </div>
 </section>
 
+<section class="view" id="employees">
+ <div class="panel">
+  <div class="panel-head"><h3>إدارة فريق العمل والعمولات</h3><button class="btn gold" onclick="openEmployee()">＋ إضافة موظف</button></div>
+  <div class="grid">
+   <div class="stat"><label>عدد الموظفين</label><strong id="eCount">0</strong></div>
+   <div class="stat"><label>الموظفون النشطون</label><strong id="eActive">0</strong></div>
+   <div class="stat"><label>غسلات منفذة للفريق</label><strong id="eDone">0</strong></div>
+   <div class="stat"><label>إجمالي العمولات المستحقة</label><strong id="eCommission">0 ج.م</strong></div>
+  </div>
+  <div class="notice">العمولة تُحسب تلقائيًا من نوع الخدمة عند تحويل الحجز إلى «تم التنفيذ» فقط. تغيير الموظف أو حالة الحجز يعيد الحساب تلقائيًا، ولا يكرر العمولة.</div>
+  <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>الموظف</th><th>الهاتف</th><th>الحالة</th><th>حجوزات مسندة</th><th>غسلات منفذة</th><th>العمولات المستحقة</th><th>الإجراءات</th></tr></thead><tbody id="employeeRows"></tbody></table></div>
+  <div class="panel"><h3>جدول العمولات المعتمد</h3><div class="table-wrap"><table><thead><tr><th>الخدمة</th><th>العمولة</th></tr></thead><tbody id="commissionRows"></tbody></table></div></div>
+ </div>
+</section>
+
 <section class="view" id="services">
  <div class="panel"><div class="panel-head"><h3>الخدمات والأسعار الاسترشادية</h3><span class="muted" style="font-size:10px">تعديل محلي للمعاينة</span></div>
   <div class="service-grid" id="serviceGrid"></div>
@@ -183,7 +199,7 @@ th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--line)}th{c
     <button class="btn" onclick="updateMessagePreview()">إعادة تجهيز النص</button>
    </div>
   </div>
-  <div class="notice">ملحوظة: زر واتساب بيفتح المحادثة والنص جاهز. لازم تضغط إرسال من داخل واتساب بنفسك. لازم يكون للعميل رقم مسجل في الحجوزات أو الاشتراكات.</div>
+  <div class="notice">ملحوظة: زر واتساب بيفتح المحادثة والنص جاهز. لازم تضغط إرسال من داخل واتساب بنفسك.</div>
  </div>
 </section>
 
@@ -196,8 +212,17 @@ th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--line)}th{c
  <div class="form-group"><label>المنطقة</label><select class="field" name="area"><option>التجمع الخامس</option><option>التجمع الأول</option><option>مدينتي</option><option>مدينة نصر</option><option>مصر الجديدة</option><option>شيراتون</option><option>الشروق</option><option>العبور</option></select></div>
  <div class="form-group"><label>نوع السيارة</label><select class="field" name="car"><option>سيدان</option><option>SUV / دفع رباعي</option><option>أخرى</option></select></div>
  <div class="form-group"><label>الخدمة</label><select class="field" name="service" id="bookingService"></select></div><div class="form-group"><label>السعر بالجنيه</label><input class="field" type="number" name="price" min="0" required></div>
+ <div class="form-group"><label>الموظف المسؤول</label><select class="field" name="employeeId" id="bookingEmployee"><option value="">بدون تعيين</option></select></div>
  <div class="form-group"><label>التاريخ</label><input class="field" type="date" name="date" required></div><div class="form-group"><label>الوقت</label><input class="field" type="time" name="time" required></div>
  </div><div class="form-group" style="margin-top:10px"><label>ملاحظات</label><textarea class="field" name="notes" rows="2" style="width:100%"></textarea></div><button class="btn gold" style="width:100%;margin-top:12px">حفظ الحجز</button></form>
+</div></div>
+
+<div class="modal" id="employeeModal"><div class="modal-box"><div class="modal-head"><h3 id="employeeModalTitle">إضافة موظف جديد</h3><button class="close" onclick="closeModal('employeeModal')">×</button></div>
+<form id="employeeForm"><input type="hidden" name="id"><div class="form-grid">
+ <div class="form-group"><label>اسم الموظف</label><input class="field" name="name" required></div>
+ <div class="form-group"><label>رقم الهاتف</label><input class="field" name="phone" inputmode="tel"></div>
+ <div class="form-group"><label>حالة الموظف</label><select class="field" name="status"><option value="نشط">نشط</option><option value="إجازة">إجازة</option></select></div>
+ </div><p class="hint">العمولات ثابتة حسب الخدمة ومحددة في جدول العمولات داخل صفحة الفريق.</p><button class="btn gold" style="width:100%;margin-top:12px">حفظ الموظف</button></form>
 </div></div>
 
 <div class="modal" id="expenseModal"><div class="modal-box"><div class="modal-head"><h3>إضافة مصروف</h3><button class="close" onclick="closeModal('expenseModal')">×</button></div>
@@ -215,16 +240,23 @@ th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--line)}th{c
 </div></div>
 
 <script>
-const BOOK_KEY='flash_car_care_bookings_v1',EXP_KEY='fcc_preview_expenses_v1',PRICE_KEY='fcc_preview_prices_v1',SUB_KEY='fcc_preview_subscriptions_v1';
+const BOOK_KEY='flash_car_care_bookings_v1',EXP_KEY='fcc_preview_expenses_v1',PRICE_KEY='fcc_preview_prices_v1',SUB_KEY='fcc_preview_subscriptions_v1',EMP_KEY='fcc_preview_employees_v1';
 const defaults=[['غسيل داخلي',250],['غسيل خارجي',250],['غسيل داخلي وخارجي',350],['غسيل عميق',600],['تنظيف كيماوي',900],['تلميع يدوي',750]];
-let bookings=load(BOOK_KEY,[]),expenses=load(EXP_KEY,[]),subscriptions=load(SUB_KEY,[]),prices=load(PRICE_KEY,Object.fromEntries(defaults));
+const commissions={'غسيل داخلي':100,'غسيل خارجي':100,'غسيل داخلي وخارجي':130,'غسيل عميق':180,'تنظيف كيماوي':300,'تلميع يدوي':350};
+let bookings=load(BOOK_KEY,[]),expenses=load(EXP_KEY,[]),subscriptions=load(SUB_KEY,[]),employees=load(EMP_KEY,[]),prices=load(PRICE_KEY,Object.fromEntries(defaults));
 
 function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return v??fallback}catch(e){return fallback}}
 const money=n=>(Number(n)||0).toLocaleString('ar-EG')+' ج.م';
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function normPhone(p){let n=String(p||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('0'))n='2'+n;else if(n.startsWith('1')&&n.length===10)n='20'+n;return n}
-function saveAll(){localStorage.setItem(BOOK_KEY,JSON.stringify(bookings));localStorage.setItem(EXP_KEY,JSON.stringify(expenses));localStorage.setItem(PRICE_KEY,JSON.stringify(prices));localStorage.setItem(SUB_KEY,JSON.stringify(subscriptions))}
+function saveAll(){
+ localStorage.setItem(BOOK_KEY,JSON.stringify(bookings));
+ localStorage.setItem(EXP_KEY,JSON.stringify(expenses));
+ localStorage.setItem(PRICE_KEY,JSON.stringify(prices));
+ localStorage.setItem(SUB_KEY,JSON.stringify(subscriptions));
+ localStorage.setItem(EMP_KEY,JSON.stringify(employees));
+}
 document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 
@@ -234,11 +266,16 @@ function showView(id){
  if(id==='customers')renderCustomers();
  if(id==='services')renderServices();
  if(id==='subscriptions')renderSubscriptions();
+ if(id==='employees')renderEmployees();
  if(id==='expenses'||id==='reports')renderFinance();
  if(id==='messages')renderMessageCustomers();
 }
-function persist(){saveAll();render();renderMessageCustomers()}
-function openBooking(){document.getElementById('bookingModal').classList.add('show');document.querySelector('#bookingForm [name=date]').value=today()}
+function persist(){saveAll();render();renderMessageCustomers();renderEmployees()}
+function openBooking(){
+ updateEmployeeSelect();
+ document.getElementById('bookingModal').classList.add('show');
+ document.querySelector('#bookingForm [name=date]').value=today();
+}
 function openExpense(){document.getElementById('expenseModal').classList.add('show');document.querySelector('#expenseForm [name=date]').value=today()}
 function openSubscription(){document.getElementById('subscriptionModal').classList.add('show');document.querySelector('#subscriptionForm [name=start]').value=today()}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
@@ -251,9 +288,15 @@ document.getElementById('subPlan').addEventListener('change',e=>{
  document.getElementById('subTotal').value=p[0];document.getElementById('subPrice').value=p[1]
 });
 
+function updateEmployeeSelect(selected=''){
+ const select=document.getElementById('bookingEmployee');
+ if(!select)return;
+ select.innerHTML='<option value="">بدون تعيين</option>'+employees.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}${e.status==='إجازة'?' (إجازة)':''}</option>`).join('');
+ select.value=selected||'';
+}
 document.getElementById('bookingForm').addEventListener('submit',e=>{
  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
- bookings.unshift({id:Date.now(),name:d.name,phone:d.phone,area:d.area,car:d.car,pkg:d.service,price:Number(d.price),time:`${d.date} ${d.time}`,notes:d.notes,status:'بانتظار التأكيد'});
+ bookings.unshift({id:Date.now(),name:d.name,phone:d.phone,area:d.area,car:d.car,pkg:d.service,price:Number(d.price),time:`${d.date} ${d.time}`,notes:d.notes,status:'بانتظار التأكيد',employeeId:d.employeeId||''});
  persist();e.target.reset();closeModal('bookingModal')
 });
 document.getElementById('expenseForm').addEventListener('submit',e=>{
@@ -269,13 +312,77 @@ document.getElementById('subscriptionForm').addEventListener('submit',e=>{
  saveAll();e.target.reset();closeModal('subscriptionModal');renderSubscriptions();renderMessageCustomers();alert('تم حفظ الاشتراك في نسخة المعاينة')
 });
 
+/* إدارة الموظفين */
+function openEmployee(id=''){
+ const form=document.getElementById('employeeForm');form.reset();
+ document.getElementById('employeeModalTitle').textContent=id?'تعديل بيانات الموظف':'إضافة موظف جديد';
+ if(id){
+  const emp=employees.find(x=>String(x.id)===String(id));if(!emp)return;
+  form.elements.id.value=emp.id;form.elements.name.value=emp.name||'';
+  form.elements.phone.value=emp.phone||'';form.elements.status.value=emp.status||'نشط';
+ }
+ document.getElementById('employeeModal').classList.add('show');
+}
+document.getElementById('employeeForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+ if(d.id){
+  employees=employees.map(emp=>String(emp.id)===String(d.id)?{...emp,name:d.name,phone:d.phone,status:d.status}:emp);
+ }else{
+  employees.push({id:'emp_'+Date.now(),name:d.name,phone:d.phone,status:d.status});
+ }
+ saveAll();e.target.reset();closeModal('employeeModal');renderEmployees();render();
+});
+function employeeName(id){
+ const e=employees.find(x=>String(x.id)===String(id));
+ return e?e.name:'بدون تعيين';
+}
+function bookingCommission(b){
+ if(b.status!=='تم التنفيذ'||!b.employeeId)return 0;
+ const service=b.pkg||b.service||'';
+ return Number(commissions[service]||0);
+}
+function employeeStats(id){
+ const assigned=bookings.filter(b=>String(b.employeeId||'')===String(id));
+ const done=assigned.filter(b=>b.status==='تم التنفيذ');
+ return {assigned:assigned.length,done:done.length,commission:done.reduce((sum,b)=>sum+bookingCommission(b),0)};
+}
+function renderEmployees(){
+ const rows=document.getElementById('employeeRows');if(!rows)return;
+ const totalDone=bookings.filter(b=>b.status==='تم التنفيذ'&&b.employeeId).length;
+ const totalCommission=bookings.reduce((sum,b)=>sum+bookingCommission(b),0);
+ document.getElementById('eCount').textContent=employees.length;
+ document.getElementById('eActive').textContent=employees.filter(e=>e.status==='نشط').length;
+ document.getElementById('eDone').textContent=totalDone;
+ document.getElementById('eCommission').textContent=money(totalCommission);
+ rows.innerHTML=employees.map(e=>{
+  const s=employeeStats(e.id);
+  return `<tr><td><b>${esc(e.name)}</b></td><td>${esc(e.phone||'—')}</td><td>${esc(e.status||'نشط')}</td><td>${s.assigned}</td><td>${s.done}</td><td style="color:var(--gold2)">${money(s.commission)}</td><td><button class="btn small" onclick="openEmployee('${esc(e.id)}')">تعديل</button> <button class="btn red small" onclick="deleteEmployee('${esc(e.id)}')">حذف</button></td></tr>`
+ }).join('')||'<tr><td colspan="7" class="muted">لم تتم إضافة موظفين بعد</td></tr>';
+ document.getElementById('commissionRows').innerHTML=Object.entries(commissions).map(([name,value])=>`<tr><td>${esc(name)}</td><td>${money(value)}</td></tr>`).join('');
+ updateEmployeeSelect();
+}
+function deleteEmployee(id){
+ const assigned=bookings.filter(b=>String(b.employeeId||'')===String(id));
+ if(assigned.length){
+  alert('لا يمكن حذف الموظف لأن هناك '+assigned.length+' حجز مرتبط به. غيّر تعيين هذه الحجوزات أولاً.');
+  return;
+ }
+ if(!confirm('تأكيد حذف الموظف؟'))return;
+ employees=employees.filter(e=>String(e.id)!==String(id));saveAll();renderEmployees();
+}
+function assignEmployee(bookingId,employeeId){
+ bookings=bookings.map(b=>String(b.id)===String(bookingId)?{...b,employeeId:employeeId||''}:b);
+ saveAll();render();renderEmployees();
+}
 function setStatus(id,status){bookings=bookings.map(b=>String(b.id)===String(id)?{...b,status}:b);persist()}
 function removeBooking(id){if(confirm('تأكيد حذف الحجز من بيانات المعاينة؟')){bookings=bookings.filter(b=>String(b.id)!==String(id));persist()}}
 
 function bookingCard(b){
  const ph=normPhone(b.phone),msg=encodeURIComponent(`أهلاً ${b.name}، مع حضرتك فلاش كار كير بخصوص ${b.pkg} في ${b.area}.`);
  const washButton=b.status==='تم التنفيذ'?`<button class="btn gold small" onclick="sendWashWhatsApp('${String(b.id)}')">تأكيد الغسلة واتساب</button>`:'';
- return `<article class="booking"><div class="booking-top"><div><strong>${esc(b.name)}</strong><div class="muted" style="font-size:10px">${esc(b.phone)}</div></div><span class="tag">${esc(b.area)}</span></div><div class="details">السيارة: <b>${esc(b.car)}</b><br>الخدمة: <b>${esc(b.pkg)}</b><br>الموعد: <b>${esc(b.time)}</b><br>السعر: <b style="color:var(--gold2)">${money(b.price)}</b>${b.notes?'<br>ملاحظات: '+esc(b.notes):''}</div><div class="booking-foot"><select class="status" onchange="setStatus('${String(b.id)}',this.value)">${['بانتظار التأكيد','مؤكد','تم التنفيذ','ملغي'].map(s=>`<option ${b.status===s?'selected':''}>${s}</option>`).join('')}</select><div class="actions">${washButton}<a class="btn green small" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${msg}">واتساب الحجز</a><button class="btn red small" onclick="removeBooking('${String(b.id)}')">حذف</button></div></div></article>`
+ const empOptions='<option value="">بدون تعيين</option>'+employees.map(e=>`<option value="${esc(e.id)}" ${String(b.employeeId||'')===String(e.id)?'selected':''}>${esc(e.name)}</option>`).join('');
+ const commission=bookingCommission(b);
+ return `<article class="booking"><div class="booking-top"><div><strong>${esc(b.name)}</strong><div class="muted" style="font-size:10px">${esc(b.phone)}</div></div><span class="tag">${esc(b.area)}</span></div><div class="details">السيارة: <b>${esc(b.car)}</b><br>الخدمة: <b>${esc(b.pkg)}</b><br>الموعد: <b>${esc(b.time)}</b><br>السعر: <b style="color:var(--gold2)">${money(b.price)}</b><br>الموظف: <b>${esc(employeeName(b.employeeId))}</b>${b.status==='تم التنفيذ'&&b.employeeId?`<br>عمولة الموظف: <b style="color:var(--gold2)">${money(commission)}</b>`:''}${b.notes?'<br>ملاحظات: '+esc(b.notes):''}</div><div style="margin-top:9px"><label class="hint">تعيين / تغيير الموظف</label><select class="field" style="width:100%" onchange="assignEmployee('${String(b.id)}',this.value)">${empOptions}</select></div><div class="booking-foot"><select class="status" onchange="setStatus('${String(b.id)}',this.value)">${['بانتظار التأكيد','مؤكد','تم التنفيذ','ملغي'].map(s=>`<option ${b.status===s?'selected':''}>${s}</option>`).join('')}</select><div class="actions">${washButton}<a class="btn green small" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${msg}">واتساب الحجز</a><button class="btn red small" onclick="removeBooking('${String(b.id)}')">حذف</button></div></div></article>`
 }
 function findSubscription(phone){const p=normPhone(phone);return subscriptions.find(s=>normPhone(s.phone)===p&&s.status==='نشط')}
 function sendWashWhatsApp(id){
@@ -327,10 +434,13 @@ function renderFinance(){
  document.getElementById('statusSummary').textContent=['بانتظار التأكيد','مؤكد','تم التنفيذ','ملغي'].map(s=>`${s}: ${bookings.filter(b=>b.status===s).length}`).join('　|　');renderStats()
 }
 function deleteExpense(id){if(confirm('حذف المصروف؟')){expenses=expenses.filter(e=>e.id!==id);saveAll();renderFinance()}}
-function exportData(){const blob=new Blob([JSON.stringify({bookings,expenses,prices,subscriptions},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='flash-car-care-preview-data.json';a.click();URL.revokeObjectURL(a.href)}
+function exportData(){
+ const blob=new Blob([JSON.stringify({bookings,expenses,prices,subscriptions,employees,commissions},null,2)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='flash-car-care-preview-data.json';a.click();URL.revokeObjectURL(a.href)
+}
 document.getElementById('subFilter').addEventListener('change',renderSubscriptions);
 
-/* مركز رسائل واتساب */
+/* مركز رسائل واتساب - 15 رسالة */
 const messageTemplates=[
  {name:'1 - ترحيب بالعميل',text:'أهلاً أستاذ {name} 🌹\nمع حضرتك فريق Flash Car Care لخدمات العناية بالسيارات 🚘\nبنتواصل مع حضرتك بخصوص طلب {service} في {area}.\nيسعدنا نخدم حضرتك ونكون عند حسن ظنك ❤️'},
  {name:'2 - تأكيد استلام الحجز',text:'أستاذ {name}، بنأكد لحضرتك إن طلب {service} في {area} وصلنا بنجاح 🚘\nموعد الحجز: {time}\nشكرًا لثقتك في Flash Car Care ❤️'},
@@ -379,20 +489,14 @@ function updateMessagePreview(){
  const service=latest?.pkg||'خدمات العناية بالسيارة';
  const areaName=latest?.area||'';
  const time=latest?.time||'يتم التنسيق مع حضرتك';
- const message=template.text
-  .replaceAll('{name}',customer.name||'عميلنا العزيز')
-  .replaceAll('{service}',service)
-  .replaceAll('{area}',areaName||'المنطقة المحددة')
-  .replaceAll('{time}',time);
- area.value=message;
+ area.value=template.text.replaceAll('{name}',customer.name||'عميلنا العزيز').replaceAll('{service}',service).replaceAll('{area}',areaName||'المنطقة المحددة').replaceAll('{time}',time);
  info.textContent=`العميل: ${customer.name} | رقم واتساب: ${customer.phone} | الرسالة: ${template.name}`;
 }
 function sendPreparedMessage(){
  const customer=getSelectedCustomer(),message=document.getElementById('messageText').value.trim();
  if(!customer)return alert('اختار العميل الأول.');
  if(!message)return alert('اكتب نص الرسالة الأول.');
- const phone=normPhone(customer.phone);
- if(!phone)return alert('رقم الهاتف غير صحيح.');
+ const phone=normPhone(customer.phone);if(!phone)return alert('رقم الهاتف غير صحيح.');
  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener');
 }
 function copyPreparedMessage(){
@@ -406,11 +510,11 @@ function copyPreparedMessage(){
  }
 }
 
-document.getElementById('subFilter').addEventListener('change',renderSubscriptions);
 render();
 renderFinance();
 renderSubscriptions();
 renderMessageCustomers();
+renderEmployees();
 </script>
 </body>
 </html>
