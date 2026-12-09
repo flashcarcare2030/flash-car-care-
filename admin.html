@@ -35,8 +35,6 @@ button{cursor:pointer}
 .nav button.active{background:var(--gold);color:#17130a}
 .view{display:none}
 .view.active{display:block}
-
-/* الشاشة الرئيسية: 3 مربعات بجانب بعض */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .stat{background:linear-gradient(145deg,#1a1c20,#121417);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}
 .stat label{display:block;color:var(--muted);font-size:11px}
@@ -83,7 +81,6 @@ td{color:#d9dce1}
 .footer{text-align:center;color:#747b85;font-size:10px;padding:25px 0 0}
 #login{max-width:430px;margin:50px auto}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-
 @media(max-width:800px){
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .service-grid{grid-template-columns:repeat(2,1fr)}
@@ -470,7 +467,6 @@ let rev=done.reduce((n,b)=>n+revenueFor(b),0);
 let com=done.reduce((n,b)=>n+commissionFor(b),0);
 let exp=expenses.reduce((n,e)=>n+Number(e.amount||0),0);
 let customers=new Set(bookings.map(b=>normPhone(b.phone))).size;
-
 $('sTotal').textContent=bookings.length;
 $('sPending').textContent=bookings.filter(b=>b.status==='pending'&&!isDone(b)).length;
 $('sDone').textContent=done.length;
@@ -499,8 +495,11 @@ return `<article class="booking">
 <option value="approved" ${b.status==='approved'?'selected':''}>مؤكد</option>
 <option value="rejected" ${b.status==='rejected'?'selected':''}>ملغي / مرفوض</option>
 </select>
-<div class="actions">${!isDone(b)?`<button class="btn gold small" onclick="completeBooking('${b.id}')">تم التنفيذ</button>`:''}
-<a class="btn green small" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${msg}">واتساب</a></div>
+<div class="actions">
+${!isDone(b)?`<button class="btn gold small" onclick="completeBooking('${b.id}')">تم التنفيذ</button>`:''}
+<a class="btn green small" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${msg}">واتساب</a>
+<button class="btn red small" onclick="deleteBooking('${b.id}')">حذف الأوردر</button>
+</div>
 </div></article>`;
 }
 
@@ -520,17 +519,30 @@ return;
 }
 if(!confirm(`تحذير: سيتم حذف جميع الحجوزات وعددها ${bookings.length} نهائياً. هل تريد المتابعة؟`))return;
 if(!confirm('تأكيد أخير: هل أنت متأكد من حذف كل الحجوزات؟'))return;
-
 toast('جاري حذف الحجوزات...');
 const {error}=await db.from('bookings').delete().not('id','is',null);
-
 if(error){
-toast('تعذر الحذف. قد تحتاج صلاحية DELETE للمسؤول في قاعدة البيانات: '+error.message);
+toast('تعذر الحذف. تأكد من صلاحية DELETE للمسؤول: '+error.message);
 return;
 }
 bookings=[];
 renderAll();
 toast('تم حذف جميع الحجوزات بنجاح');
+};
+
+/* حذف حجز واحد */
+window.deleteBooking=async(id)=>{
+const b=bookings.find(x=>x.id===id);
+if(!b)return;
+if(!confirm(`هل أنت متأكد من حذف حجز العميل ${b.customer_name}؟\nسيتم حذف الحجز نهائياً.`))return;
+toast('جاري حذف الحجز...');
+const {error}=await db.from('bookings').delete().eq('id',id);
+if(error){
+toast('تعذر حذف الحجز: '+error.message);
+return;
+}
+await loadAll();
+toast('تم حذف الحجز بنجاح');
 };
 
 window.changeBookingStatus=async(id,status)=>{
