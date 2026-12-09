@@ -20,216 +20,134 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,s
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.container{width:min(1100px,92%);margin:auto}
+.container{width:min(1100px,94%);margin:auto}
 .gold{color:var(--gold2)}
-section{padding:70px 0;position:relative;clear:both}
+section{padding:65px 0;clear:both}
 .section-title{text-align:center;margin-bottom:30px}
 .section-title h2{font-size:28px;margin:0 0 8px}
-.section-title p{color:var(--muted);margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-weight:bold;transition:.2s}
+.section-title p,.hint{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font-weight:bold;transition:.2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130a}
 .btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
-
-/* Header */
 header{position:sticky;top:0;z-index:20;background:#101010ed;border-bottom:1px solid #292929;backdrop-filter:blur(12px)}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:22px;font-weight:900;color:var(--gold2)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:21px;font-weight:900;color:var(--gold2)}
 .logo small{display:block;font-size:10px;color:#ddd;letter-spacing:2px}
-.nav-links{display:flex;gap:18px;color:#ddd;font-size:13px}
+.nav-links{display:flex;gap:16px;color:#ddd;font-size:13px}
 .nav-links a:hover{color:var(--gold2)}
-
-/* Hero - الواجهة الرئيسية */
-.hero{
- min-height:calc(100svh - 70px);
- display:flex;
- align-items:center;
- background:
- linear-gradient(90deg,#101010 5%,#101010df 50%,#10101055),
- url("https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1800&q=85") center/cover;
-}
+.hero{min-height:calc(100svh - 68px);display:flex;align-items:center;background:linear-gradient(90deg,#101010 5%,#101010df 50%,#10101055),url("https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1800&q=85") center/cover}
 .hero-content{max-width:620px;padding:30px 0}
 .hero-tag{display:inline-block;border:1px solid #80652c;color:var(--gold2);padding:5px 12px;border-radius:30px;font-size:12px}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:13px 0}
-.hero p{color:#ddd;font-size:15px;margin:10px 0}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.3;margin:13px 0}
+.hero p{color:#ddd;font-size:15px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
-.hero-actions .btn{padding:11px 17px}
 .hero-points{display:flex;flex-wrap:wrap;gap:14px;margin-top:17px;font-size:12px}
 .hero-points span:before{content:"✓";color:var(--gold2);margin-left:7px}
-
-/* Cards */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;min-width:0}
-.card img{width:100%;height:180px;object-fit:cover;display:block}
-.card-body{padding:18px}
-.card h3{margin:0 0 7px;font-size:19px}
-.card p{margin:0;color:var(--muted);font-size:14px}
-.price{font-size:21px;color:var(--gold2);font-weight:bold;margin-top:13px}
-.price small{font-size:12px;color:var(--muted);font-weight:normal}
-
-/* Badges */
-.tag{
- position:absolute;top:12px;left:12px;right:auto;
- background:var(--gold);color:#17130a;
- padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;
- z-index:2;
-}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;position:relative;min-width:0}
+.card img{width:100%;height:175px;object-fit:cover;display:block}
+.card-body{padding:17px}
+.card h3{margin:0 0 7px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.price{font-size:20px;color:var(--gold2);font-weight:bold;margin-top:12px}
+.price small{font-size:11px;color:var(--muted);font-weight:normal}
+.tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#17130a;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:bold}
 .vip{background:#765619;color:#fff}
-.card .choose{margin-top:15px;width:100%}
-
-/* Packages */
-#packages{padding-top:65px;isolation:isolate}
-#packages .section-title{margin-bottom:38px}
+.choose{margin-top:13px;width:100%}
 .package-card{height:100%}
-.package-card .card-body{padding:24px 20px}
-.package-card ul{padding-right:22px;color:#ddd;line-height:2}
-
-/* Features */
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feature{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center}
-.feature .symbol{font-size:30px;color:var(--gold2)}
-.feature h3{margin:8px 0}
-.feature p{color:var(--muted);font-size:14px;margin:0}
-
-/* Gallery */
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.gallery img{width:100%;height:190px;object-fit:cover;display:block}
-.gallery figcaption{padding:12px;color:var(--gold2);text-align:center}
-
-/* Booking */
-.booking-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start}
-.form-card,.info-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.package-card .card-body{padding:22px 17px}
+.package-card ul{padding-right:20px;color:#ddd;line-height:2;font-size:13px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center}
+.feature .symbol{font-size:29px;color:var(--gold2)}
+.feature h3{margin:7px 0}
+.feature p{color:var(--muted);font-size:13px;margin:0}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.gallery img{width:100%;height:185px;object-fit:cover;display:block}
+.gallery figcaption{padding:10px;color:var(--gold2);text-align:center}
+.booking-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:start}
+.form-card,.info-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:21px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1/-1}
 label{font-size:13px;color:#eee}
-input,select,textarea{width:100%;background:#111;color:#fff;border:1px solid #444;border-radius:10px;padding:12px;outline:none}
+input,select,textarea{width:100%;background:#111;color:#fff;border:1px solid #444;border-radius:10px;padding:11px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 textarea{min-height:85px;resize:vertical}
-.hint{font-size:12px;color:var(--muted)}
 .choice-row{display:flex;flex-wrap:wrap;gap:9px}
-.choice{display:flex;align-items:center;gap:7px;background:#111;border:1px solid #444;padding:9px 12px;border-radius:10px;font-size:13px}
+.choice{display:flex;align-items:center;gap:7px;background:#111;border:1px solid #444;padding:9px 11px;border-radius:10px;font-size:12px}
 .choice input{width:auto;accent-color:var(--gold)}
-.location-box{background:#111;border:1px dashed #82672d;border-radius:12px;padding:15px}
+.location-box{background:#111;border:1px dashed #82672d;border-radius:12px;padding:14px}
 .location-status{font-size:13px;color:var(--muted);margin:8px 0}
-.total-box{margin:16px 0;padding:14px;background:#111;border:1px solid #514323;border-radius:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.total-box{margin:15px 0;padding:13px;background:#111;border:1px solid #514323;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .total-box strong{font-size:20px;color:var(--gold2)}
-.addon-list{display:grid;gap:8px}
-
-/* FAQ and footer */
-.faq-list{max-width:800px;margin:auto;display:grid;gap:10px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}
-summary{cursor:pointer;font-weight:bold;color:var(--gold2)}
-details p{color:var(--muted);font-size:14px;margin-bottom:0}
-footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted)}
-
-/* WhatsApp */
-.whatsapp-float{
- position:fixed;left:18px;bottom:18px;z-index:30;
- width:62px;height:62px;display:flex;align-items:center;justify-content:center;
- background:linear-gradient(145deg,#2be477,#16a85a);color:#fff;border-radius:50%;
- box-shadow:0 5px 22px #0009,0 0 0 4px #20bd6922;transition:transform .2s,box-shadow .2s;
-}
-.whatsapp-float:hover{transform:scale(1.09);box-shadow:0 7px 25px #000a,0 0 0 6px #20bd6930}
-.whatsapp-float svg{width:34px;height:34px;fill:currentColor}
-.whatsapp-float:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
 .notice{padding:12px;border-radius:10px;margin-top:12px;font-size:13px;display:none}
 .notice.ok{display:block;background:#123522;color:#a9f0c7}
 .notice.err{display:block;background:#421b1b;color:#ffc2c2}
-
-/* Tablet */
+.customer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.customer-tile{background:linear-gradient(145deg,#242424,#171717);border:1px solid #514323;border-radius:15px;padding:19px;text-align:center}
+.customer-tile .symbol{font-size:27px}
+.customer-tile h3{font-size:16px;margin:7px 0}
+.customer-tile p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.customer-tile a{width:100%}
+.faq-list{max-width:800px;margin:auto;display:grid;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+summary{cursor:pointer;font-weight:bold;color:var(--gold2)}
+details p{color:var(--muted);font-size:13px;margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted)}
+.whatsapp-float{position:fixed;left:17px;bottom:17px;z-index:30;width:58px;height:58px;display:flex;align-items:center;justify-content:center;background:#20bd69;color:#fff;border-radius:50%;box-shadow:0 5px 22px #0009}
+.whatsapp-float svg{width:32px;height:32px;fill:currentColor}
+.music-btn{position:fixed;right:15px;bottom:17px;z-index:30;background:#242424;color:var(--gold2);border:1px solid var(--gold);border-radius:30px;padding:10px 14px;font-size:12px;font-weight:bold;box-shadow:0 4px 16px #0008}
+.music-btn.playing{background:var(--gold);color:#17130a}
 @media(max-width:800px){
  .nav-links{display:none}
- .hero{min-height:calc(100svh - 62px)}
- .nav{height:62px}
- .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
- .features{grid-template-columns:repeat(3,minmax(0,1fr))}
  .booking-wrap{grid-template-columns:1fr}
 }
-
-/* Mobile */
 @media(max-width:560px){
- section{padding:45px 0}
- .container{width:94%}
-
- /* الخدمات: ثلاثة كروت جنب بعض */
- #services .cards{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:7px;
- }
- #services{padding-bottom:45px}
- #packages{padding-top:40px}
- #packages .section-title{margin-bottom:24px}
-
- /* تصغير كروت الخدمات */
- #services .card{border-radius:11px}
- #services .card img{height:85px}
+ section{padding:43px 0}
+ .nav{height:62px}
+ .logo{font-size:18px}
+ .hero{min-height:calc(100svh - 62px);background-position:60% center}
+ .hero-content{padding:18px 0}
+ .hero h1{font-size:clamp(25px,7vw,32px)}
+ .hero p{font-size:12px}
+ .hero-actions .btn{font-size:11px;padding:9px 12px}
+ .hero-points{font-size:10px;gap:9px}
+ #services .cards,#packages .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #services .card,#packages .card{border-radius:10px}
+ #services .card img{height:80px}
  #services .card-body{padding:7px}
- #services .card h3{font-size:11px;line-height:1.5;margin-bottom:4px}
- #services .card p{font-size:9px;line-height:1.5}
- #services .price{font-size:12px;margin-top:6px}
- #services .price small{font-size:8px}
- #services .tag{font-size:7px;padding:2px 5px;top:5px;left:5px}
- #services .card .choose{font-size:9px;padding:7px 2px;margin-top:7px;border-radius:7px}
-
- /* الباقات الشهرية */
- #packages .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- #packages .card{border-radius:11px}
- .package-card .card-body{padding:13px 6px 9px}
- .package-card h3{font-size:11px;line-height:1.5;margin-bottom:5px}
- .package-card p{font-size:9px;line-height:1.5}
- .package-card ul{padding-right:12px;font-size:8px;line-height:1.8;margin:7px 0}
- .package-card .price{font-size:11px;margin-top:7px}
+ #services .card h3{font-size:10px;line-height:1.5}
+ #services .card p{font-size:8px;line-height:1.5}
+ #services .price{font-size:11px;margin-top:5px}
+ #services .price small{font-size:7px}
+ #services .tag,#packages .tag{font-size:7px;padding:2px 4px;top:4px;left:4px}
+ #services .choose,#packages .choose{font-size:8px;padding:6px 2px;margin-top:6px;border-radius:6px}
+ .package-card .card-body{padding:12px 5px 8px}
+ .package-card h3{font-size:10px}
+ .package-card p{font-size:8px}
+ .package-card ul{font-size:7px;padding-right:11px;line-height:1.8;margin:6px 0}
+ .package-card .price{font-size:10px;margin-top:6px}
  .package-card .price small{font-size:7px}
- .package-card .choose{font-size:9px;padding:7px 2px;margin-top:8px;border-radius:7px}
-
- /* تصغير شارات الباقات */
- #packages .package-card .tag{
-  font-size:7px;
-  line-height:1.3;
-  padding:2px 5px;
-  top:5px;
-  left:5px;
-  border-radius:10px;
- }
-
- .features{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .feature{padding:12px 7px}
- .feature .symbol{font-size:24px}
- .feature h3{font-size:12px}
- .feature p{font-size:10px;line-height:1.6}
- .gallery{grid-template-columns:1fr 1fr;gap:9px}
- .gallery img{height:115px}
- .gallery figcaption{font-size:11px;padding:8px}
+ .features{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .feature{padding:11px 6px}
+ .feature .symbol{font-size:22px}
+ .feature h3{font-size:11px}
+ .feature p{font-size:9px}
+ .gallery{gap:8px}
+ .gallery img{height:110px}
+ .gallery figcaption{font-size:10px;padding:7px}
  .form-grid{grid-template-columns:1fr}
  .field.full{grid-column:auto}
-
- /* الواجهة الرئيسية على الموبايل */
- .hero{
-  min-height:calc(100svh - 62px);
-  background-position:60% center;
- }
- .hero-content{padding:20px 0;max-width:100%}
- .hero-tag{font-size:10px;padding:4px 9px}
- .hero h1{font-size:clamp(25px,7vw,32px);line-height:1.35;margin:10px 0}
- .hero p{font-size:12px;line-height:1.8;margin:8px 0}
- .hero-actions{gap:8px;margin-top:13px}
- .hero-actions .btn{font-size:11px;padding:9px 12px}
- .hero-points{gap:9px;margin-top:13px;font-size:10px}
-
- .logo{font-size:19px}
- .whatsapp-float{width:56px;height:56px;left:14px;bottom:14px}
- .whatsapp-float svg{width:30px;height:30px}
-}
-
-/* شاشات الموبايل القصيرة */
-@media(max-height:700px) and (max-width:560px){
- .hero-content{padding:10px 0}
- .hero h1{font-size:25px;margin:7px 0}
- .hero p{font-size:11px;margin:5px 0}
- .hero-actions{margin-top:9px}
- .hero-points{margin-top:9px}
+ .customer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .customer-tile{padding:13px 8px}
+ .customer-tile h3{font-size:12px}
+ .customer-tile p{font-size:10px}
+ .customer-tile .btn{font-size:10px;padding:8px 4px}
+ .whatsapp-float{width:52px;height:52px;left:12px;bottom:12px}
+ .music-btn{right:10px;bottom:12px;padding:9px 11px}
 }
 </style>
 </head>
@@ -241,6 +159,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
   <nav class="nav-links">
    <a href="#services">الخدمات</a>
    <a href="#packages">الباقات</a>
+   <a href="#customer">خدمات العميل</a>
    <a href="#why">مميزاتنا</a>
    <a href="#booking">احجز الآن</a>
   </nav>
@@ -275,71 +194,58 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
   <div class="cards">
    <article class="card">
     <span class="tag">خدمة يومية</span>
-    <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80" alt="غسيل خارجي للسيارة">
+    <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80" alt="غسيل خارجي">
     <div class="card-body">
-     <h3>غسيل خارجي</h3>
-     <p>تنظيف الهيكل الخارجي والعناية بمظهر السيارة.</p>
+     <h3>غسيل خارجي</h3><p>تنظيف الهيكل الخارجي والعناية بمظهر السيارة.</p>
      <div class="price">250 جنيه <small>للسيدان</small></div>
      <button class="btn btn-outline choose" data-service="غسيل خارجي">اختار الخدمة</button>
     </div>
    </article>
-
    <article class="card">
     <span class="tag">الأكثر طلبًا</span>
-    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="تنظيف السيارة من الداخل والخارج">
+    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="غسيل داخلي وخارجي">
     <div class="card-body">
-     <h3>غسيل داخلي وخارجي</h3>
-     <p>تنظيف شامل للمقصورة والهيكل الخارجي.</p>
+     <h3>غسيل داخلي وخارجي</h3><p>تنظيف شامل للمقصورة والهيكل الخارجي.</p>
      <div class="price">350 جنيه <small>للسيدان</small></div>
      <button class="btn btn-outline choose" data-service="غسيل داخلي وخارجي">اختار الخدمة</button>
     </div>
    </article>
-
    <article class="card">
-    <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80" alt="تنظيف داخلي للسيارة">
+    <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80" alt="غسيل داخلي">
     <div class="card-body">
-     <h3>غسيل داخلي</h3>
-     <p>تنظيف المقصورة والتابلوه والأبواب والأرضيات.</p>
+     <h3>غسيل داخلي</h3><p>تنظيف المقصورة والتابلوه والأبواب والأرضيات.</p>
      <div class="price">250 جنيه <small>للسيدان</small></div>
      <button class="btn btn-outline choose" data-service="غسيل داخلي">اختار الخدمة</button>
     </div>
    </article>
-
    <article class="card">
     <span class="tag vip">عناية خاصة</span>
-    <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=900&q=80" alt="تنظيف عميق للسيارة">
+    <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=900&q=80" alt="غسيل عميق">
     <div class="card-body">
-     <h3>غسيل عميق</h3>
-     <p>عناية أعمق بالمقاعد والأرضيات والأبواب والبقع.</p>
+     <h3>غسيل عميق</h3><p>عناية أعمق بالمقاعد والأرضيات والأبواب والبقع.</p>
      <div class="price">600 جنيه <small>للسيدان</small></div>
      <button class="btn btn-outline choose" data-service="غسيل عميق">اختار الخدمة</button>
     </div>
    </article>
-
    <article class="card">
-    <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="عناية كيميائية بالسيارة">
+    <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="غسيل كيماوي">
     <div class="card-body">
-     <h3>غسيل كيماوي</h3>
-     <p>تنظيف متخصص باستخدام منتجات مخصصة للعناية الداخلية.</p>
+     <h3>غسيل كيماوي</h3><p>تنظيف متخصص باستخدام منتجات مخصصة للعناية الداخلية.</p>
      <div class="price">900 جنيه <small>للسيدان</small></div>
      <button class="btn btn-outline choose" data-service="غسيل كيماوي">اختار الخدمة</button>
     </div>
    </article>
-
    <article class="card">
     <span class="tag vip">لمسة فخامة</span>
-    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="تلميع السيارة">
+    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="تلميع يدوي">
     <div class="card-body">
-     <h3>تلميع يدوي</h3>
-     <p>عناية يدوية لتحسين مظهر السيارة ولمساتها.</p>
+     <h3>تلميع يدوي</h3><p>عناية يدوية لتحسين مظهر السيارة ولمساتها.</p>
      <div class="price">750 جنيه <small>للسيدان</small></div>
      <button class="btn btn-outline choose" data-service="تلميع يدوي">اختار الخدمة</button>
     </div>
    </article>
   </div>
-  <p class="hint" style="text-align:center;margin-top:18px">
-   الأسعار المعروضة للسيدان. يضاف 35 جنيهًا على سعر الخدمة لسيارات SUV والدفع الرباعي.
-  </p>
+  <p class="hint" style="text-align:center;margin-top:17px">الأسعار للسيدان. يضاف 35 جنيهًا لسيارات SUV والدفع الرباعي.</p>
  </div>
 </section>
 
@@ -352,36 +258,73 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
   <div class="cards">
    <article class="card package-card">
     <div class="card-body">
-     <h3>الباقة الفضية</h3>
-     <p>للعناية المنتظمة بالمظهر الخارجي</p>
+     <h3>الباقة الفضية</h3><p>للعناية المنتظمة بالمظهر الخارجي</p>
      <ul><li>4 غسلات خارجية خلال الشهر</li><li>تنظيم مواعيد الزيارات</li></ul>
      <div class="price">600 جنيه <small>/ شهريًا</small></div>
      <button class="btn btn-outline choose" data-service="الباقة الفضية الشهرية">اشترك الآن</button>
     </div>
    </article>
-
    <article class="card package-card">
     <span class="tag">اختيار مميز</span>
     <div class="card-body">
-     <h3>الباقة الذهبية</h3>
-     <p>عناية داخلية وخارجية منتظمة</p>
+     <h3>الباقة الذهبية</h3><p>عناية داخلية وخارجية منتظمة</p>
      <ul><li>3 غسلات داخلية وخارجية</li><li>مواعيد منظمة طوال الشهر</li></ul>
      <div class="price">1000 جنيه <small>/ شهريًا</small></div>
      <button class="btn btn-outline choose" data-service="الباقة الذهبية الشهرية">اشترك الآن</button>
     </div>
    </article>
-
    <article class="card package-card">
     <span class="tag vip">VIP</span>
     <div class="card-body">
-     <h3>الباقة البلاتينية</h3>
-     <p>للي عايز اهتمام متكرر بعربيته</p>
+     <h3>الباقة البلاتينية</h3><p>للي عايز اهتمام متكرر بعربيته</p>
      <ul><li>4 غسلات داخلية وخارجية</li><li>عناية منتظمة بالسيارة</li></ul>
      <div class="price">1200 جنيه <small>/ شهريًا</small></div>
      <button class="btn btn-outline choose" data-service="الباقة البلاتينية الشهرية">اشترك الآن</button>
     </div>
    </article>
   </div>
+ </div>
+</section>
+
+<section id="customer">
+ <div class="container">
+  <div class="section-title">
+   <h2>خدمات <span class="gold">العميل</span></h2>
+   <p>كل اللي تحتاجه في مكان واحد، من غير تسجيل حساب أو كلمة مرور</p>
+  </div>
+  <div class="customer-grid">
+   <div class="customer-tile">
+    <div class="symbol">📅</div><h3>متابعة الحجز</h3>
+    <p>استفسر عن حالة طلبك وموعد الخدمة.</p>
+    <a class="btn btn-outline" href="https://wa.me/201559232247?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%20%D8%B7%D9%84%D8%A8%20%D8%AD%D8%AC%D8%B2%D9%8A" target="_blank" rel="noopener">تابع طلبك</a>
+   </div>
+   <div class="customer-tile">
+    <div class="symbol">⭐</div><h3>اشتراكاتي</h3>
+    <p>اسأل عن رصيد الغسلات وتجديد الاشتراك.</p>
+    <a class="btn btn-outline" href="https://wa.me/201559232247?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D9%8A" target="_blank" rel="noopener">استفسر عن اشتراكك</a>
+   </div>
+   <div class="customer-tile">
+    <div class="symbol">🧾</div><h3>سجل الخدمات</h3>
+    <p>اطلب تفاصيل الخدمات السابقة والفواتير.</p>
+    <a class="btn btn-outline" href="https://wa.me/201559232247?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B3%D8%AC%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%8A" target="_blank" rel="noopener">اطلب سجلك</a>
+   </div>
+   <div class="customer-tile">
+    <div class="symbol">🎁</div><h3>العروض والمكافآت</h3>
+    <p>اسأل عن العروض الحالية ومكافآت العملاء.</p>
+    <a class="btn btn-outline" href="https://wa.me/201559232247?text=%D9%85%D8%A7%20%D9%87%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D9%88%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F" target="_blank" rel="noopener">اكتشف العروض</a>
+   </div>
+   <div class="customer-tile">
+    <div class="symbol">💬</div><h3>الشكاوى والمقترحات</h3>
+    <p>رأيك يهمنا وهدفنا نكون أفضل دائمًا.</p>
+    <a class="btn btn-outline" href="https://wa.me/201559232247?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%A3%D9%88%20%D8%B4%D9%83%D9%88%D9%89" target="_blank" rel="noopener">راسلنا</a>
+   </div>
+   <div class="customer-tile">
+    <div class="symbol">⭐</div><h3>تقييم الخدمة</h3>
+    <p>ساعدنا نعرف رأيك بعد تنفيذ الخدمة.</p>
+    <a class="btn btn-outline" href="https://wa.me/201559232247?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%81%D9%84%D8%A7%D8%B4%20%D9%83%D8%A7%D8%B1%20%D9%83%D9%8A%D8%B1" target="_blank" rel="noopener">قيّم تجربتك</a>
+   </div>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:17px">لخصوصيتك، تفاصيل حجوزاتك واشتراكاتك لا تظهر للآخرين. تواصل معنا للتحقق من بياناتك ومساعدتك.</p>
  </div>
 </section>
 
@@ -406,14 +349,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
    <p>صور توضيحية للخدمات — سيتم استبدالها بصور شغل فلاش الحقيقية</p>
   </div>
   <div class="gallery">
-   <figure>
-    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="تنظيف سيارة">
-    <figcaption>تنظيف وعناية بالمقصورة</figcaption>
-   </figure>
-   <figure>
-    <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80" alt="غسيل سيارة">
-    <figcaption>عناية بالهيكل الخارجي</figcaption>
-   </figure>
+   <figure><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="تنظيف سيارة"><figcaption>تنظيف وعناية بالمقصورة</figcaption></figure>
+   <figure><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80" alt="غسيل سيارة"><figcaption>عناية بالهيكل الخارجي</figcaption></figure>
   </div>
  </div>
 </section>
@@ -424,34 +361,17 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
    <h2>احجز خدمتك <span class="gold">دلوقتي</span></h2>
    <p>املأ البيانات وهنراجع طلبك ونتواصل معاك لتأكيد الموعد</p>
   </div>
-
   <div class="booking-wrap">
    <div class="form-card">
     <form id="bookingForm">
      <div class="form-grid">
-      <div class="field">
-       <label for="customerName">الاسم بالكامل *</label>
-       <input id="customerName" required placeholder="اكتب اسمك">
+      <div class="field"><label for="customerName">الاسم بالكامل *</label><input id="customerName" required placeholder="اكتب اسمك"></div>
+      <div class="field"><label for="phone">رقم الموبايل / واتساب *</label><input id="phone" type="tel" required placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="car">نوع العربية *</label><input id="car" required placeholder="مثال: تويوتا كورولا"></div>
+      <div class="field"><label for="carSize">حجم العربية *</label>
+       <select id="carSize" required><option value="">اختار الحجم</option><option value="سيدان / هاتشباك">سيدان / هاتشباك</option><option value="SUV / دفع رباعي">SUV / دفع رباعي</option></select>
       </div>
-      <div class="field">
-       <label for="phone">رقم الموبايل / واتساب *</label>
-       <input id="phone" type="tel" required placeholder="01xxxxxxxxx">
-      </div>
-      <div class="field">
-       <label for="car">نوع العربية *</label>
-       <input id="car" required placeholder="مثال: تويوتا كورولا">
-      </div>
-      <div class="field">
-       <label for="carSize">حجم العربية *</label>
-       <select id="carSize" required>
-        <option value="">اختار الحجم</option>
-        <option value="سيدان / هاتشباك">سيدان / هاتشباك</option>
-        <option value="SUV / دفع رباعي">SUV / دفع رباعي</option>
-       </select>
-      </div>
-
-      <div class="field full">
-       <label for="service">الخدمة أو الباقة المطلوبة *</label>
+      <div class="field full"><label for="service">الخدمة أو الباقة المطلوبة *</label>
        <select id="service" required>
         <option value="">اختار الخدمة</option>
         <option value="غسيل خارجي">غسيل خارجي</option>
@@ -465,81 +385,44 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
         <option value="الباقة البلاتينية الشهرية">الباقة البلاتينية الشهرية</option>
        </select>
       </div>
-
       <div class="field full">
-       <div class="choice-row addon-list">
+       <div class="choice-row">
         <label class="choice"><input type="checkbox" name="addon" value="عناية بالجنوط"> عناية بالجنوط</label>
         <label class="choice"><input type="checkbox" name="addon" value="عناية بالإطارات"> عناية بالإطارات</label>
         <label class="choice"><input type="checkbox" name="addon" value="تنظيف إضافي للتابلوه والفيبر"> تنظيف إضافي للتابلوه والفيبر</label>
        </div>
       </div>
-
-      <div class="field">
-       <label for="area">المنطقة *</label>
-       <select id="area" required>
-        <option value="">اختار منطقتك</option>
-        <option>التجمع الخامس</option>
-        <option>مدينتي</option>
-        <option>مصر الجديدة</option>
-        <option>مدينة نصر</option>
-        <option>منطقة أخرى</option>
-       </select>
+      <div class="field"><label for="area">المنطقة *</label>
+       <select id="area" required><option value="">اختار منطقتك</option><option>التجمع الخامس</option><option>مدينتي</option><option>مصر الجديدة</option><option>مدينة نصر</option><option>منطقة أخرى</option></select>
       </div>
-      <div class="field">
-       <label for="compound">اسم الكمبوند / الشارع والعنوان</label>
-       <input id="compound" placeholder="اكتب اسم الكمبوند أو العنوان">
+      <div class="field"><label for="compound">اسم الكمبوند / الشارع والعنوان</label><input id="compound" placeholder="اكتب اسم الكمبوند أو العنوان"></div>
+      <div class="field"><label for="date">تاريخ الحجز *</label><input id="date" type="date" required></div>
+      <div class="field"><label for="time">الفترة المناسبة *</label>
+       <select id="time" required><option value="">اختار الفترة</option><option>9 صباحًا - 11 صباحًا</option><option>11 صباحًا - 1 ظهرًا</option><option>1 ظهرًا - 3 عصرًا</option><option>3 عصرًا - 5 مساءً</option></select>
       </div>
-      <div class="field">
-       <label for="date">تاريخ الحجز *</label>
-       <input id="date" type="date" required>
-      </div>
-      <div class="field">
-       <label for="time">الفترة المناسبة *</label>
-       <select id="time" required>
-        <option value="">اختار الفترة</option>
-        <option>9 صباحًا - 11 صباحًا</option>
-        <option>11 صباحًا - 1 ظهرًا</option>
-        <option>1 ظهرًا - 3 عصرًا</option>
-        <option>3 عصرًا - 5 مساءً</option>
-       </select>
-      </div>
-      <div class="field full">
-       <label>موقع السيارة على الخريطة</label>
+      <div class="field full"><label>موقع السيارة على الخريطة</label>
        <div class="location-box">
         <button type="button" class="btn btn-outline" id="locationBtn">📍 إرسال موقعي الحالي</button>
         <p class="location-status" id="locationStatus">اضغط للسماح بمشاركة موقع السيارة بدقة.</p>
         <a id="mapLink" href="#" target="_blank" rel="noopener" style="display:none;color:var(--gold2)">فتح الموقع على الخريطة</a>
        </div>
       </div>
-      <div class="field full">
-       <label for="notes">ملاحظات إضافية</label>
-       <textarea id="notes" placeholder="أي تفاصيل تحب نعرفها عن عربيتك أو مكانك"></textarea>
-      </div>
+      <div class="field full"><label for="notes">ملاحظات إضافية</label><textarea id="notes" placeholder="أي تفاصيل تحب نعرفها عن عربيتك أو مكانك"></textarea></div>
      </div>
-
-     <div class="total-box">
-      <span>السعر المبدئي للخدمة</span>
-      <strong id="priceDisplay">—</strong>
-     </div>
+     <div class="total-box"><span>السعر المبدئي للخدمة</span><strong id="priceDisplay">—</strong></div>
      <p class="hint">يضاف 35 جنيهًا على سعر الخدمة لسيارات SUV والدفع الرباعي. والإضافات يتم تأكيدها معاك قبل التنفيذ.</p>
-     <button type="submit" class="btn btn-gold" id="submitBtn" style="width:100%;margin-top:15px">إرسال طلب الحجز</button>
+     <button type="submit" class="btn btn-gold" id="submitBtn" style="width:100%;margin-top:14px">إرسال طلب الحجز</button>
      <a href="#" id="whatsappLink" class="btn btn-outline" target="_blank" rel="noopener" style="width:100%;margin-top:10px">إرسال تفاصيل الطلب على واتساب</a>
      <div id="formMessage" class="notice"></div>
     </form>
    </div>
-
    <aside class="info-card">
     <h3 class="gold">خطوات الحجز</h3>
-    <p>1. اختار الخدمة المناسبة.</p>
-    <p>2. اكتب بياناتك ومكانك.</p>
-    <p>3. ابعت طلب الحجز.</p>
-    <p>4. هنتواصل معاك لتأكيد الموعد والتفاصيل.</p>
+    <p>1. اختار الخدمة المناسبة.</p><p>2. اكتب بياناتك ومكانك.</p><p>3. ابعت طلب الحجز.</p><p>4. هنتواصل معاك لتأكيد الموعد والتفاصيل.</p>
     <hr style="border-color:var(--line);margin:20px 0">
-    <h3 class="gold">مناطق التغطية</h3>
-    <p>التجمع الخامس — مدينتي — مصر الجديدة — مدينة نصر.</p>
+    <h3 class="gold">مناطق التغطية</h3><p>التجمع الخامس — مدينتي — مصر الجديدة — مدينة نصر.</p>
     <hr style="border-color:var(--line);margin:20px 0">
-    <h3 class="gold">تواصل مباشر</h3>
-    <p>واتساب: 01559232247</p>
+    <h3 class="gold">تواصل مباشر</h3><p>واتساب: 01559232247</p>
     <a class="btn btn-gold" href="https://wa.me/201559232247" target="_blank" rel="noopener">كلمنا على واتساب</a>
    </aside>
   </div>
@@ -548,15 +431,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 
 <section id="faq">
  <div class="container">
-  <div class="section-title">
-   <h2>أسئلة <span class="gold">بتهمك</span></h2>
-   <p>إجابات سريعة قبل ما تحجز</p>
-  </div>
+  <div class="section-title"><h2>أسئلة <span class="gold">بتهمك</span></h2><p>إجابات سريعة قبل ما تحجز</p></div>
   <div class="faq-list">
    <details><summary>مدة الغسيل بتكون قد إيه؟</summary><p>المدة بتختلف حسب نوع الخدمة وحالة السيارة وحجمها، وهنوضح لك الوقت المتوقع عند تأكيد الحجز.</p></details>
    <details><summary>هل لازم أنزل أو أسلم مفتاح العربية؟</summary><p>هننسق معاك طريقة تنفيذ الخدمة في مكان السيارة، ومش هنحتاج أي إجراء إلا بعد موافقتك.</p></details>
    <details><summary>إيه طرق الدفع المتاحة؟</summary><p>يتم تأكيد طريقة الدفع المتاحة معاك عند تأكيد الحجز.</p></details>
    <details><summary>هل الحجز بيتأكد بمجرد إرسال الطلب؟</summary><p>إرسال الطلب معناه تسجيل طلبك، والحجز النهائي بيتأكد بعد التواصل معاك والاتفاق على الموعد.</p></details>
+   <details><summary>هل لازم أعمل حساب عشان أحجز؟</summary><p>لا، تقدر تدخل الصفحة وتحجز مباشرة من غير تسجيل أو كلمة مرور.</p></details>
   </div>
  </div>
 </section>
@@ -570,18 +451,17 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
  </div>
 </footer>
 
+<button class="music-btn" id="musicBtn" type="button">♫ تشغيل الموسيقى</button>
+
 <a class="whatsapp-float" href="https://wa.me/201559232247" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب" title="واتساب مباشر">
- <svg viewBox="0 0 32 32" aria-hidden="true">
-  <path d="M16.04 3C8.9 3 3.1 8.78 3.1 15.9c0 2.27.6 4.48 1.75 6.43L3 29l6.84-1.79a12.9 12.9 0 0 0 6.2 1.58h.01C23.18 28.79 29 23 29 15.9 29 8.78 23.18 3 16.04 3zm0 23.65h-.01c-1.93 0-3.82-.52-5.47-1.5l-.39-.23-4.06 1.06 1.08-3.95-.25-.4a10.65 10.65 0 0 1-1.64-5.73c0-5.93 4.83-10.75 10.76-10.75 2.87 0 5.56 1.12 7.59 3.15a10.67 10.67 0 0 1 3.15 7.6c0 5.92-4.83 10.75-10.76 10.75zm5.9-8.05c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.53 1.81.68.76.24 1.45.21 2 .13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/>
- </svg>
+ <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.9 3 3.1 8.78 3.1 15.9c0 2.27.6 4.48 1.75 6.43L3 29l6.84-1.79a12.9 12.9 0 0 0 6.2 1.58h.01C23.18 28.79 29 23 29 15.9 29 8.78 23.18 3 16.04 3zm0 23.65h-.01c-1.93 0-3.82-.52-5.47-1.5l-.39-.23-4.06 1.06 1.08-3.95-.25-.4a10.65 10.65 0 0 1-1.64-5.73c0-5.93 4.83-10.75 10.76-10.75 2.87 0 5.56 1.12 7.59 3.15a10.67 10.67 0 0 1 3.15 7.6c0 5.92-4.83 10.75-10.76 10.75zm5.9-8.05c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.53 1.81.68.76.24 1.45.21 2 .13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
 </a>
 
 <script>
-const SUPABASE_URL = "https://jsekidhcvipsbqrnxqhy.supabase.co";
-const SUPABASE_KEY = "sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP";
-const WHATSAPP_NUMBER = "201559232247";
-
-const prices = {
+const SUPABASE_URL="https://jsekidhcvipsbqrnxqhy.supabase.co";
+const SUPABASE_KEY="sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP";
+const WHATSAPP_NUMBER="201559232247";
+const prices={
  "غسيل خارجي":250,
  "غسيل داخلي":250,
  "غسيل داخلي وخارجي":350,
@@ -592,61 +472,40 @@ const prices = {
  "الباقة الذهبية الشهرية":1000,
  "الباقة البلاتينية الشهرية":1200
 };
-
-const $ = id => document.getElementById(id);
-let customerLocationUrl = "";
-
-const dateInput = $("date");
-const today = new Date();
-const localToday = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().split("T")[0];
-dateInput.min = localToday;
+const $=id=>document.getElementById(id);
+let customerLocationUrl="";
+const dateInput=$("date");
+const today=new Date();
+const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split("T")[0];
+dateInput.min=localToday;
 
 function selectedAddons(){
- return [...document.querySelectorAll('input[name="addon"]:checked')].map(el => el.value);
+ return [...document.querySelectorAll('input[name="addon"]:checked')].map(el=>el.value);
 }
-
 function currentPrice(){
- const service = $("service").value;
- const size = $("carSize").value;
- if(!service || !prices[service]) return null;
-
- const basePrice = prices[service];
-
- if(size === "SUV / دفع رباعي"){
-  return basePrice + 35;
- }
- return basePrice;
+ const service=$("service").value;
+ const size=$("carSize").value;
+ if(!service||!prices[service])return null;
+ return prices[service]+(size==="SUV / دفع رباعي"?35:0);
 }
-
-function updatePrice(){
- const amount = currentPrice();
- $("priceDisplay").textContent = amount === null ? "—" : amount + " جنيه";
- updateWhatsappLink();
-}
-
 function bookingDetails(){
- const service = $("service").value;
- const size = $("carSize").value;
- const amount = currentPrice();
- const addons = selectedAddons();
-
+ const amount=currentPrice();
  return {
   name:$("customerName").value.trim(),
   phone:$("phone").value.trim(),
   car:$("car").value.trim(),
-  size,
-  service,
+  size:$("carSize").value,
+  service:$("service").value,
   area:$("area").value,
   compound:$("compound").value.trim(),
   date:$("date").value,
   time:$("time").value,
-  addons,
+  addons:selectedAddons(),
   notes:$("notes").value.trim(),
   location:customerLocationUrl,
-  price:amount === null ? "لم يتم تحديد السعر" : amount + " جنيه"
+  price:amount===null?"لم يتم تحديد السعر":amount+" جنيه"
  };
 }
-
 function makeWhatsappMessage(d){
  return [
   "طلب حجز جديد - Flash Car Care 🚘",
@@ -656,108 +515,78 @@ function makeWhatsappMessage(d){
   "حجم السيارة: "+d.size,
   "الخدمة / الباقة: "+d.service,
   "السعر المبدئي: "+d.price,
-  "الإضافات: "+(d.addons.join("، ") || "لا يوجد"),
+  "الإضافات: "+(d.addons.join("، ")||"لا يوجد"),
   "المنطقة: "+d.area,
-  "العنوان / الكمبوند: "+(d.compound || "لم يحدد"),
+  "العنوان / الكمبوند: "+(d.compound||"لم يحدد"),
   "التاريخ: "+d.date,
   "الفترة: "+d.time,
-  "موقع السيارة: "+(d.location || "لم يتم إرساله"),
-  "ملاحظات: "+(d.notes || "لا يوجد"),
+  "موقع السيارة: "+(d.location||"لم يتم إرساله"),
+  "ملاحظات: "+(d.notes||"لا يوجد"),
   "برجاء تأكيد الحجز والموعد."
  ].join("\n");
 }
-
 function updateWhatsappLink(){
- const d = bookingDetails();
- $("whatsappLink").href = "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(makeWhatsappMessage(d));
+ const d=bookingDetails();
+ $("whatsappLink").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(makeWhatsappMessage(d));
+}
+function updatePrice(){
+ const amount=currentPrice();
+ $("priceDisplay").textContent=amount===null?"—":amount+" جنيه";
+ updateWhatsappLink();
 }
 
 document.querySelectorAll(".choose").forEach(button=>{
  button.addEventListener("click",()=>{
-  $("service").value = button.dataset.service;
+  $("service").value=button.dataset.service;
   updatePrice();
   $("booking").scrollIntoView({behavior:"smooth"});
  });
 });
-
-[
- "service","carSize","customerName","phone","car",
- "area","compound","date","time","notes"
-].forEach(id=>{
+["service","carSize","customerName","phone","car","area","compound","date","time","notes"].forEach(id=>{
  $(id).addEventListener("input",updatePrice);
  $(id).addEventListener("change",updatePrice);
 });
-
-document.querySelectorAll('input[name="addon"]').forEach(el=>{
- el.addEventListener("change",updateWhatsappLink);
-});
+document.querySelectorAll('input[name="addon"]').forEach(el=>el.addEventListener("change",updateWhatsappLink));
 
 $("locationBtn").addEventListener("click",()=>{
- const status = $("locationStatus");
-
- if(!navigator.geolocation){
-  status.textContent = "المتصفح لا يدعم تحديد الموقع.";
-  return;
- }
-
- status.textContent = "جاري تحديد موقعك...";
-
+ const status=$("locationStatus");
+ if(!navigator.geolocation){status.textContent="المتصفح لا يدعم تحديد الموقع.";return;}
+ status.textContent="جاري تحديد موقعك...";
  navigator.geolocation.getCurrentPosition(position=>{
-  const lat = position.coords.latitude;
-  const lng = position.coords.longitude;
-  customerLocationUrl = "https://www.google.com/maps?q="+lat+","+lng;
-  status.textContent = "تم تحديد الموقع بنجاح ✓";
-  $("mapLink").href = customerLocationUrl;
-  $("mapLink").style.display = "inline-block";
+  const lat=position.coords.latitude,lng=position.coords.longitude;
+  customerLocationUrl="https://www.google.com/maps?q="+lat+","+lng;
+  status.textContent="تم تحديد الموقع بنجاح ✓";
+  $("mapLink").href=customerLocationUrl;
+  $("mapLink").style.display="inline-block";
   updateWhatsappLink();
- },error=>{
-  status.textContent = "لم نتمكن من تحديد الموقع. تأكد من تفعيل GPS والسماح للموقع بالوصول لموقعك.";
- },{
-  enableHighAccuracy:true,
-  timeout:15000,
-  maximumAge:0
- });
+ },()=>{
+  status.textContent="لم نتمكن من تحديد الموقع. تأكد من تفعيل GPS والسماح للموقع بالوصول لموقعك.";
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 });
 
 $("bookingForm").addEventListener("submit",async event=>{
  event.preventDefault();
-
- const message = $("formMessage");
- const submit = $("submitBtn");
- const d = bookingDetails();
-
- if(!d.name || !d.phone || !d.car || !d.size || !d.service || !d.area || !d.date || !d.time){
-  message.className = "notice err";
-  message.textContent = "من فضلك أكمل البيانات المطلوبة.";
-  return;
+ const message=$("formMessage"),submit=$("submitBtn"),d=bookingDetails();
+ if(!d.name||!d.phone||!d.car||!d.size||!d.service||!d.area||!d.date||!d.time){
+  message.className="notice err";message.textContent="من فضلك أكمل البيانات المطلوبة.";return;
  }
-
  if(!/^[0-9+\s-]{8,20}$/.test(d.phone)){
-  message.className = "notice err";
-  message.textContent = "من فضلك اكتب رقم هاتف صحيح.";
-  return;
+  message.className="notice err";message.textContent="من فضلك اكتب رقم هاتف صحيح.";return;
  }
-
- if(d.date < localToday){
-  message.className = "notice err";
-  message.textContent = "اختار تاريخًا صحيحًا للحجز.";
-  return;
+ if(d.date<localToday){
+  message.className="notice err";message.textContent="اختار تاريخًا صحيحًا للحجز.";return;
  }
-
- const extraNotes = [
+ const extraNotes=[
   "حجم السيارة: "+d.size,
-  "الكمبوند / العنوان: "+(d.compound || "لم يحدد"),
-  "الإضافات: "+(d.addons.join("، ") || "لا يوجد"),
+  "الكمبوند / العنوان: "+(d.compound||"لم يحدد"),
+  "الإضافات: "+(d.addons.join("، ")||"لا يوجد"),
   "السعر المبدئي: "+d.price,
-  "موقع السيارة: "+(d.location || "العميل لم يرسل موقعه"),
-  "ملاحظات العميل: "+(d.notes || "لا يوجد")
+  "موقع السيارة: "+(d.location||"العميل لم يرسل موقعه"),
+  "ملاحظات العميل: "+(d.notes||"لا يوجد")
  ].join(" | ");
-
- submit.disabled = true;
- submit.textContent = "جاري إرسال الطلب...";
-
+ submit.disabled=true;submit.textContent="جاري إرسال الطلب...";
  try{
-  const response = await fetch(SUPABASE_URL+"/rest/v1/bookings",{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/bookings",{
    method:"POST",
    headers:{
     "Content-Type":"application/json",
@@ -777,34 +606,73 @@ $("bookingForm").addEventListener("submit",async event=>{
     status:"pending"
    })
   });
-
   if(!response.ok){
-   const errorText = await response.text();
-   throw new Error(errorText || "تعذر تسجيل الحجز");
+   const errorText=await response.text();
+   throw new Error(errorText||"تعذر تسجيل الحجز");
   }
-
-  message.className = "notice ok";
-  message.textContent = "تم إرسال طلب الحجز بنجاح! طلبك في انتظار تأكيد الموعد. اضغط زر واتساب لإرسال تفاصيل طلبك لنا.";
-  $("whatsappLink").textContent = "إرسال تفاصيل الحجز على واتساب الآن";
-  $("whatsappLink").href = "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(makeWhatsappMessage(d));
-  submit.textContent = "تم إرسال الطلب ✓";
-
+  message.className="notice ok";
+  message.textContent="تم إرسال طلب الحجز بنجاح! طلبك في انتظار تأكيد الموعد. اضغط زر واتساب لإرسال تفاصيل طلبك لنا.";
+  $("whatsappLink").textContent="إرسال تفاصيل الحجز على واتساب الآن";
+  $("whatsappLink").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(makeWhatsappMessage(d));
+  submit.textContent="تم إرسال الطلب ✓";
  }catch(error){
   console.error(error);
-  message.className = "notice err";
-  message.textContent = "لم نتمكن من تسجيل الطلب. حاول مرة أخرى أو تواصل معنا على واتساب.";
-  submit.disabled = false;
-  submit.textContent = "إرسال طلب الحجز";
+  message.className="notice err";
+  message.textContent="لم نتمكن من تسجيل الطلب. حاول مرة أخرى أو تواصل معنا على واتساب.";
+  submit.disabled=false;submit.textContent="إرسال طلب الحجز";
  }
 });
 
-updatePrice();
+/* موسيقى ترحيبية أصلية بسيطة - تبدأ بعد ضغط العميل بسبب قيود المتصفح */
+let audioContext=null;
+let musicTimer=null;
+let musicPlaying=false;
+let noteIndex=0;
+const melody=[261.63,329.63,392,329.63,293.66,349.23,440,392];
+function playNote(){
+ if(!musicPlaying||!audioContext)return;
+ const osc=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+ osc.type="sine";
+ osc.frequency.value=melody[noteIndex%melody.length];
+ gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+ gain.gain.exponentialRampToValueAtTime(0.035,audioContext.currentTime+0.08);
+ gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.65);
+ osc.connect(gain);gain.connect(audioContext.destination);
+ osc.start();osc.stop(audioContext.currentTime+0.7);
+ noteIndex++;
+}
+async function toggleMusic(){
+ const btn=$("musicBtn");
+ try{
+  if(!audioContext){
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx){btn.textContent="الموسيقى غير مدعومة";return;}
+   audioContext=new AudioCtx();
+  }
+  if(musicPlaying){
+   musicPlaying=false;
+   clearInterval(musicTimer);
+   btn.textContent="♫ تشغيل الموسيقى";
+   btn.classList.remove("playing");
+   return;
+  }
+  await audioContext.resume();
+  musicPlaying=true;
+  playNote();
+  musicTimer=setInterval(playNote,720);
+  btn.textContent="♫ إيقاف الموسيقى";
+  btn.classList.add("playing");
+ }catch(error){
+  btn.textContent="تعذر تشغيل الموسيقى";
+ }
+}
+$("musicBtn").addEventListener("click",toggleMusic);
 
+updatePrice();
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./service-worker.js").catch(error=>{
-   console.log("Service Worker registration failed:",error);
-  });
+  navigator.serviceWorker.register("./service-worker.js").catch(error=>console.log("Service Worker registration failed:",error));
  });
 }
 </script>
