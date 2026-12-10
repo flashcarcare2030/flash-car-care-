@@ -1,12 +1,14 @@
+
 {
-  "name": "Flash Car Care",
+  "id": "./",
+  "name": "Flash Car Care | فلاش كار كير",
   "short_name": "Flash Car",
-  "description": "تطبيق فلاش كار كير لحجز خدمات غسيل وتنظيف السيارات",
+  "description": "نهتم بعربيتك كأنها عربيتنا",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#050505",
+  "theme_color": "#050505",
   "orientation": "portrait",
   "lang": "ar",
   "dir": "rtl",
@@ -14,12 +16,14 @@
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
