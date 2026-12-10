@@ -331,7 +331,7 @@ const services=[
 ['تلميع يدوي',750,350]
 ];
 
-let bookings=[],subs=[],employees=[],expenses=[];
+let bookings=[],subs=[],employees=[],expenses=[],customers=[];
 let currentUser=null;
 
 const msgTemplates=[
@@ -409,36 +409,45 @@ await loadAll();
 
 async function loadAll(){
 toast('جاري تحميل بيانات النظام...');
+
 const results=await Promise.all([
 db.from('bookings').select('*').order('created_at',{ascending:false}),
 db.from('subscriptions').select('*').order('created_at',{ascending:false}),
 db.from('fcc_employees').select('*').order('created_at',{ascending:false}),
-db.from('fcc_expenses').select('*').order('expense_date',{ascending:false})
+db.from('fcc_expenses').select('*').order('expense_date',{ascending:false}),
+db.from('customers').select('*').order('created_at',{ascending:false})
 ]);
+
 for(let i=0;i<results.length;i++){
 if(results[i].error){
 toast('خطأ تحميل البيانات: '+results[i].error.message);
 return;
 }
 }
+
 bookings=results[0].data||[];
 subs=results[1].data||[];
 employees=results[2].data||[];
 expenses=results[3].data||[];
+customers=results[4].data||[];
+
 renderAll();
 toast('تم تحميل البيانات من قاعدة البيانات');
 }
 
 function isDone(b){return b.service_completed===true}
+
 function statusText(b){
 return isDone(b)?'تم التنفيذ':b.status==='pending'?'بانتظار التأكيد':b.status==='approved'?'مؤكد':b.status==='rejected'?'ملغي / مرفوض':b.status||'—';
 }
+
 function commissionFor(b){
 if(!isDone(b)||!b.employee_id)return 0;
 if(Number(b.commission_amount)>0)return Number(b.commission_amount);
 const s=services.find(x=>x[0]===b.service);
 return s?s[2]:0;
 }
+
 function revenueFor(b){return isDone(b)?Number(b.price||0):0}
 
 function showView(id){
@@ -466,12 +475,13 @@ let done=bookings.filter(isDone);
 let rev=done.reduce((n,b)=>n+revenueFor(b),0);
 let com=done.reduce((n,b)=>n+commissionFor(b),0);
 let exp=expenses.reduce((n,e)=>n+Number(e.amount||0),0);
-let customers=new Set(bookings.map(b=>normPhone(b.phone))).size;
+let customerCount=customers.length;
+
 $('sTotal').textContent=bookings.length;
 $('sPending').textContent=bookings.filter(b=>b.status==='pending'&&!isDone(b)).length;
 $('sDone').textContent=done.length;
 $('sRevenue').textContent=money(rev);
-$('sCustomers').textContent=customers;
+$('sCustomers').textContent=customerCount;
 $('sExpenses').textContent=money(exp);
 $('sNet').textContent=money(rev-com-exp);
 $('sRate').textContent=(bookings.length?Math.round(done.length/bookings.length*100):0)+'%';
@@ -602,6 +612,39 @@ $('bookingService').onchange=()=>{
 $('bookingPrice').value=services.find(s=>s[0]===$('bookingService').value)?.[1]||0;
 };
 
+/* مزامنة بيانات العميل مع جدول customers */
+async function syncCustomer(data){
+const phone=String(data.phone||'').trim();
+if(!phone)return;
+
+const existing=customers.find(
+c=>normPhone(c.phone)===normPhone(phone)
+);
+
+const row={
+customer_name:data.customer_name,
+phone:phone,
+car:data.car||null
+};
+
+let result;
+
+if(existing){
+result=await db
+.from('customers')
+.update(row)
+.eq('id',existing.id);
+}else{
+result=await db
+.from('customers')
+.insert(row);
+}
+
+if(result.error){
+toast('تم الحجز، لكن تعذر تحديث ملف العميل: '+result.error.message);
+}
+}
+
 $('bookingForm').onsubmit=async e=>{
 e.preventDefault();
 let d=Object.fromEntries(new FormData(e.target));
@@ -612,24 +655,65 @@ booking_time:d.booking_time,employee_id:d.employee_id||null,
 subscription_id:d.subscription_id||null,notes:d.notes,status:'pending',
 service_completed:false,wash_deducted:false,commission_amount:0
 };
+
 let {error}=await db.from('bookings').insert(row);
-if(error){toast('تعذر حفظ الحجز: '+error.message);return}
+
+if(error){
+toast('تعذر حفظ الحجز: '+error.message);
+return;
+}
+
+await syncCustomer(row);
+
 closeModal('bookingModal');
 e.target.reset();
 await loadAll();
 toast('تم حفظ الحجز');
 };
 
+/* عرض العملاء من جدول customers وربطهم بحجوزاتهم */
 function renderCustomers(){
-let q=($('customerSearch')?.value||'').toLowerCase(),m={};
-bookings.forEach(b=>{
-let k=normPhone(b.phone);
-if(!m[k])m[k]={name:b.customer_name,phone:b.phone,count:0,rev:0,last:b.booking_date};
-m[k].count++;
-m[k].rev+=revenueFor(b);
-if(b.booking_date>m[k].last)m[k].last=b.booking_date;
+const q=($('customerSearch')?.value||'').toLowerCase();
+
+const rows=customers.map(c=>{
+const related=bookings.filter(
+b=>normPhone(b.phone)===normPhone(c.phone)
+);
+
+const revenue=related.reduce(
+(sum,b)=>sum+revenueFor(b),0
+);
+
+const last=related
+.map(b=>b.booking_date)
+.filter(Boolean)
+.sort()
+.pop()||'—';
+
+return {
+name:c.customer_name||'—',
+phone:c.phone||'',
+count:related.length,
+revenue,
+last
+};
 });
-$('customerRows').innerHTML=Object.values(m).filter(c=>c.name.toLowerCase().includes(q)||String(c.phone).includes(q)).map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${c.count}</td><td>${money(c.rev)}</td><td>${esc(c.last)}</td></tr>`).join('')||'<tr><td colspan="5">لا يوجد عملاء</td></tr>';
+
+$('customerRows').innerHTML=rows
+.filter(c=>
+c.name.toLowerCase().includes(q)||
+String(c.phone).includes(q)
+)
+.map(c=>`
+<tr>
+<td>${esc(c.name)}</td>
+<td>${esc(c.phone)}</td>
+<td>${c.count}</td>
+<td>${money(c.revenue)}</td>
+<td>${esc(c.last)}</td>
+</tr>
+`)
+.join('')||'<tr><td colspan="5">لا يوجد عملاء مسجلون</td></tr>';
 }
 window.renderCustomers=renderCustomers;
 
@@ -809,7 +893,7 @@ toast('تعذر النسخ من المتصفح');
 };
 
 window.exportData=()=>{
-let data={bookings,subscriptions:subs,employees,expenses};
+let data={bookings,subscriptions:subs,employees,expenses,customers};
 let a=document.createElement('a');
 a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
 a.download='flash-car-care-backup.json';
