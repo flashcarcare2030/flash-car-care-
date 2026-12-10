@@ -437,18 +437,47 @@ toast('تم تحميل البيانات من قاعدة البيانات');
 
 function isDone(b){return b.service_completed===true}
 
+/* إصلاح قراءة اسم الخدمة حتى لو كان السعر مكتوباً بجانبها */
+function serviceInfo(b){
+const raw=String(b?.service||'').trim();
+
+const name=raw
+.replace(/\s*[-–—]\s*[\d٠-٩,،.]+\s*(?:جنيه|ج\.م|جم|EGP)?\s*$/i,'')
+.trim();
+
+return services.find(s=>s[0]===name)
+||services.find(s=>raw.startsWith(s[0]))
+||null;
+}
+
+/* السعر المخزن له الأولوية، وإذا كان صفراً نستخدم سعر الخدمة */
+function priceFor(b){
+const stored=Number(b?.price||0);
+if(stored>0)return stored;
+
+const service=serviceInfo(b);
+return service?service[1]:0;
+}
+
 function statusText(b){
 return isDone(b)?'تم التنفيذ':b.status==='pending'?'بانتظار التأكيد':b.status==='approved'?'مؤكد':b.status==='rejected'?'ملغي / مرفوض':b.status||'—';
 }
 
+/* حساب العمولة من القيمة المخزنة أو من جدول الخدمات */
 function commissionFor(b){
 if(!isDone(b)||!b.employee_id)return 0;
-if(Number(b.commission_amount)>0)return Number(b.commission_amount);
-const s=services.find(x=>x[0]===b.service);
-return s?s[2]:0;
+
+const stored=Number(b.commission_amount||0);
+if(stored>0)return stored;
+
+const service=serviceInfo(b);
+return service?service[2]:0;
 }
 
-function revenueFor(b){return isDone(b)?Number(b.price||0):0}
+/* الإيراد لا يُحسب إلا للحجوزات المنفذة */
+function revenueFor(b){
+return isDone(b)?priceFor(b):0;
+}
 
 function showView(id){
 document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
@@ -495,9 +524,10 @@ return '<option value="">بدون تعيين</option>'+employees.map(e=>`<option
 function bookingCard(b){
 let ph=normPhone(b.phone);
 let msg=encodeURIComponent(`أهلاً ${b.customer_name}، مع حضرتك فلاش كار كير بخصوص ${b.service} في ${b.area}.`);
+
 return `<article class="booking">
 <div class="booking-top"><div><strong>${esc(b.customer_name)}</strong><div class="muted">${esc(b.phone)}</div></div><span class="tag">${statusText(b)}</span></div>
-<div class="details">السيارة: <b>${esc(b.car)}</b><br>المنطقة: <b>${esc(b.area)}</b><br>الخدمة: <b>${esc(b.service)}</b><br>الموعد: <b>${esc(b.booking_date)} ${esc(b.booking_time)}</b><br>السعر: <b>${money(b.price)}</b><br>الموظف: <b>${esc(employees.find(e=>e.id===b.employee_id)?.name||'بدون تعيين')}</b><br>${isDone(b)&&b.employee_id?'العمولة: <b>'+money(commissionFor(b))+'</b>':''}${b.wash_deducted?' <br><b>تم خصم غسلة الاشتراك</b>':''}</div>
+<div class="details">السيارة: <b>${esc(b.car)}</b><br>المنطقة: <b>${esc(b.area)}</b><br>الخدمة: <b>${esc(b.service)}</b><br>الموعد: <b>${esc(b.booking_date)} ${esc(b.booking_time)}</b><br>السعر: <b>${money(priceFor(b))}</b><br>الموظف: <b>${esc(employees.find(e=>e.id===b.employee_id)?.name||'بدون تعيين')}</b><br>${isDone(b)&&b.employee_id?'العمولة: <b>'+money(commissionFor(b))+'</b>':''}${b.wash_deducted?' <br><b>تم خصم غسلة الاشتراك</b>':''}</div>
 <div class="form-group" style="margin-top:8px"><label>تعيين الموظف</label><select class="field" onchange="assignEmployee('${b.id}',this.value)">${employeeOptions(b.employee_id||'')}</select></div>
 <div class="booking-foot">
 <select class="status" onchange="changeBookingStatus('${b.id}',this.value)" ${isDone(b)?'disabled':''}>
@@ -561,34 +591,64 @@ if(error){toast('تعذر تحديث الحالة: '+error.message);return}
 await loadAll();
 };
 
+/* عند تعيين موظف لحجز منفذ، نحسب عمولته من الخدمة حتى لو كان اسمها قديماً */
 window.assignEmployee=async(id,employee_id)=>{
 const b=bookings.find(x=>x.id===id);
-const commission_amount=isDone(b)&&employee_id?(services.find(s=>s[0]===b.service)?.[2]||0):0;
-const {error}=await db.from('bookings').update({employee_id:employee_id||null,commission_amount}).eq('id',id);
+if(!b)return;
+
+const service=serviceInfo(b);
+const commission_amount=isDone(b)&&employee_id?(service?.[2]||0):0;
+
+const {error}=await db.from('bookings').update({
+employee_id:employee_id||null,
+commission_amount
+}).eq('id',id);
+
 if(error){toast('تعذر تعيين الموظف: '+error.message);return}
 await loadAll();
 };
 
+/* تسجيل التنفيذ وحساب العمولة */
 window.completeBooking=async(id)=>{
 const b=bookings.find(x=>x.id===id);
 if(!b||isDone(b))return;
+
 if(!confirm('تأكيد تسجيل تنفيذ الغسلة؟'))return;
-let commission=b.employee_id?(services.find(s=>s[0]===b.service)?.[2]||0):0;
-const {error}=await db.from('bookings').update({service_completed:true,commission_amount:commission}).eq('id',id);
+
+const service=serviceInfo(b);
+let commission=b.employee_id?(service?.[2]||0):0;
+
+const {error}=await db.from('bookings').update({
+service_completed:true,
+commission_amount:commission
+}).eq('id',id);
+
 if(error){toast('تعذر تسجيل التنفيذ: '+error.message);return}
+
 if(b.subscription_id&&!b.wash_deducted){
 const s=subs.find(x=>x.id===b.subscription_id);
+
 if(s&&Number(s.washes_remaining)>0){
 const remain=Number(s.washes_remaining)-1;
-const {error:se}=await db.from('subscriptions').update({washes_remaining:remain}).eq('id',s.id);
+
+const {error:se}=await db.from('subscriptions').update({
+washes_remaining:remain
+}).eq('id',s.id);
+
 if(se){
-await db.from('bookings').update({service_completed:false,commission_amount:0}).eq('id',id);
+await db.from('bookings').update({
+service_completed:false,
+commission_amount:0
+}).eq('id',id);
+
 toast('لم يتم خصم الاشتراك، تم التراجع عن تسجيل التنفيذ: '+se.message);
 return;
 }
+
 await db.from('bookings').update({wash_deducted:true}).eq('id',id);
 }
 }
+
 await loadAll();
 toast('تم تسجيل الغسلة والعمولة وخصم الاشتراك إن وجد');
 };
@@ -630,14 +690,9 @@ car:data.car||null
 let result;
 
 if(existing){
-result=await db
-.from('customers')
-.update(row)
-.eq('id',existing.id);
+result=await db.from('customers').update(row).eq('id',existing.id);
 }else{
-result=await db
-.from('customers')
-.insert(row);
+result=await db.from('customers').insert(row);
 }
 
 if(result.error){
@@ -647,13 +702,25 @@ toast('تم الحجز، لكن تعذر تحديث ملف العميل: '+resul
 
 $('bookingForm').onsubmit=async e=>{
 e.preventDefault();
+
 let d=Object.fromEntries(new FormData(e.target));
+
 let row={
-customer_name:d.customer_name,phone:d.phone,car:d.car,area:d.area,
-service:d.service,price:Number(d.price),booking_date:d.booking_date,
-booking_time:d.booking_time,employee_id:d.employee_id||null,
-subscription_id:d.subscription_id||null,notes:d.notes,status:'pending',
-service_completed:false,wash_deducted:false,commission_amount:0
+customer_name:d.customer_name,
+phone:d.phone,
+car:d.car,
+area:d.area,
+service:d.service,
+price:Number(d.price),
+booking_date:d.booking_date,
+booking_time:d.booking_time,
+employee_id:d.employee_id||null,
+subscription_id:d.subscription_id||null,
+notes:d.notes,
+status:'pending',
+service_completed:false,
+wash_deducted:false,
+commission_amount:0
 };
 
 let {error}=await db.from('bookings').insert(row);
@@ -728,17 +795,29 @@ $('subscriptionModal').classList.add('show');
 
 $('subscriptionForm').onsubmit=async e=>{
 e.preventDefault();
+
 let d=Object.fromEntries(new FormData(e.target));
+
 let row={
-customer_name:d.customer_name,phone:d.phone,plan_name:d.plan_name,
-price:Number(d.price),washes_total:Number(d.washes_total),
-washes_remaining:Number(d.washes_total),start_date:d.start_date,
-end_date:d.end_date,status:'active',payment_status:d.payment_status,
+customer_name:d.customer_name,
+phone:d.phone,
+plan_name:d.plan_name,
+price:Number(d.price),
+washes_total:Number(d.washes_total),
+washes_remaining:Number(d.washes_total),
+start_date:d.start_date,
+end_date:d.end_date,
+status:'active',
+payment_status:d.payment_status,
 payment_method:d.payment_method,
-paid_at:d.payment_status==='paid'?new Date().toISOString():null,notes:d.notes
+paid_at:d.payment_status==='paid'?new Date().toISOString():null,
+notes:d.notes
 };
+
 let {error}=await db.from('subscriptions').insert(row);
+
 if(error){toast('تعذر حفظ الاشتراك: '+error.message);return}
+
 closeModal('subscriptionModal');
 e.target.reset();
 await loadAll();
@@ -747,26 +826,44 @@ toast('تم حفظ الاشتراك');
 
 function renderSubscriptions(){
 let q=($('subSearch')?.value||'').toLowerCase();
-$('subscriptionList').innerHTML=subs.filter(s=>(s.customer_name||'').toLowerCase().includes(q)||String(s.phone).includes(q)).map(s=>`<article class="booking">
+
+$('subscriptionList').innerHTML=subs
+.filter(s=>(s.customer_name||'').toLowerCase().includes(q)||String(s.phone).includes(q))
+.map(s=>`<article class="booking">
 <div class="booking-top"><b>${esc(s.customer_name)} - ${esc(s.phone)}</b><span class="tag">${esc(s.status)}</span></div>
 <div class="details">الباقة: <b>${esc(s.plan_name)}</b><br>السعر: <b>${money(s.price)}</b><br>الغسلات: <b>${s.washes_remaining} / ${s.washes_total}</b><br>الدفع: <b>${esc(s.payment_status||'—')}</b><br>الفترة: ${esc(s.start_date)} إلى ${esc(s.end_date)}</div>
 <div class="actions"><button class="btn small" onclick="editSubscriptionRemaining('${s.id}')">تعديل المتبقي</button><button class="btn small" onclick="toggleSubscription('${s.id}','${s.status}')">${s.status==='active'?'إيقاف':'تفعيل'}</button></div>
-</article>`).join('')||'<div class="empty">لا توجد اشتراكات</div>';
+</article>`)
+.join('')||'<div class="empty">لا توجد اشتراكات</div>';
 }
 window.renderSubscriptions=renderSubscriptions;
 
 window.editSubscriptionRemaining=async id=>{
-let s=subs.find(x=>x.id===id),v=prompt('عدد الغسلات المتبقية',s.washes_remaining);
+let s=subs.find(x=>x.id===id);
+if(!s)return;
+
+let v=prompt('عدد الغسلات المتبقية',s.washes_remaining);
 if(v===null)return;
+
 v=Number(v);
-if(!Number.isInteger(v)||v<0||v>s.washes_total){alert('عدد غير صحيح');return}
-let {error}=await db.from('subscriptions').update({washes_remaining:v}).eq('id',id);
+if(!Number.isInteger(v)||v<0||v>s.washes_total){
+alert('عدد غير صحيح');
+return;
+}
+
+let {error}=await db.from('subscriptions').update({
+washes_remaining:v
+}).eq('id',id);
+
 if(error){toast(error.message);return}
 await loadAll();
 };
 
 window.toggleSubscription=async(id,status)=>{
-let {error}=await db.from('subscriptions').update({status:status==='active'?'paused':'active'}).eq('id',id);
+let {error}=await db.from('subscriptions').update({
+status:status==='active'?'paused':'active'
+}).eq('id',id);
+
 if(error){toast(error.message);return}
 await loadAll();
 };
@@ -779,29 +876,48 @@ $('employeeModal').classList.add('show');
 
 $('employeeForm').onsubmit=async e=>{
 e.preventDefault();
-let d=Object.fromEntries(new FormData(e.target)),row={name:d.name,phone:d.phone,status:d.status};
-let q=d.id?db.from('fcc_employees').update(row).eq('id',d.id):db.from('fcc_employees').insert(row);
+
+let d=Object.fromEntries(new FormData(e.target));
+let row={name:d.name,phone:d.phone,status:d.status};
+
+let q=d.id
+?db.from('fcc_employees').update(row).eq('id',d.id)
+:db.from('fcc_employees').insert(row);
+
 let {error}=await q;
+
 if(error){toast('تعذر حفظ الموظف: '+error.message);return}
+
 closeModal('employeeModal');
 await loadAll();
 };
 
 function renderEmployees(){
 let done=bookings.filter(isDone);
+
 $('eCount').textContent=employees.length;
 $('eActive').textContent=employees.filter(e=>e.status==='نشط').length;
 $('eDone').textContent=done.length;
 $('eCommission').textContent=money(done.reduce((n,b)=>n+commissionFor(b),0));
+
 $('employeeRows').innerHTML=employees.map(e=>{
 let eb=done.filter(b=>b.employee_id===e.id);
-return `<tr><td>${esc(e.name)}</td><td>${esc(e.phone)}</td><td>${esc(e.status)}</td><td>${eb.length}</td><td>${money(eb.reduce((n,b)=>n+commissionFor(b),0))}</td><td><button class="btn small" onclick="editEmployee('${e.id}')">تعديل</button></td></tr>`;
+
+return `<tr>
+<td>${esc(e.name)}</td>
+<td>${esc(e.phone)}</td>
+<td>${esc(e.status)}</td>
+<td>${eb.length}</td>
+<td>${money(eb.reduce((n,b)=>n+commissionFor(b),0))}</td>
+<td><button class="btn small" onclick="editEmployee('${e.id}')">تعديل</button></td>
+</tr>`;
 }).join('')||'<tr><td colspan="6">لا يوجد موظفون</td></tr>';
 }
 
 window.editEmployee=id=>{
 let e=employees.find(x=>x.id===id);
 if(!e)return;
+
 let f=$('employeeForm');
 f.elements.id.value=e.id;
 f.elements.name.value=e.name;
@@ -811,7 +927,13 @@ $('employeeModal').classList.add('show');
 };
 
 function renderServices(){
-$('serviceGrid').innerHTML=services.map(s=>`<div class="service"><b>${esc(s[0])}</b><p class="hint">السعر المعتمد</p><strong style="color:var(--gold2)">${money(s[1])}</strong><p class="hint">عمولة التنفيذ: ${money(s[2])}</p></div>`).join('');
+$('serviceGrid').innerHTML=services.map(s=>`
+<div class="service">
+<b>${esc(s[0])}</b>
+<p class="hint">السعر المعتمد</p>
+<strong style="color:var(--gold2)">${money(s[1])}</strong>
+<p class="hint">عمولة التنفيذ: ${money(s[2])}</p>
+</div>`).join('');
 }
 
 window.openExpense=()=>{
@@ -822,27 +944,48 @@ $('expenseModal').classList.add('show');
 
 $('expenseForm').onsubmit=async e=>{
 e.preventDefault();
+
 let d=Object.fromEntries(new FormData(e.target));
+
 let {error}=await db.from('fcc_expenses').insert({
-category:d.category,amount:Number(d.amount),expense_date:d.expense_date,note:d.note
+category:d.category,
+amount:Number(d.amount),
+expense_date:d.expense_date,
+note:d.note
 });
+
 if(error){toast('تعذر حفظ المصروف: '+error.message);return}
+
 closeModal('expenseModal');
 await loadAll();
 };
 
 function renderFinance(){
-let total=expenses.reduce((n,e)=>n+Number(e.amount),0),g={};
+let total=expenses.reduce((n,e)=>n+Number(e.amount),0);
+let g={};
+
 expenses.forEach(e=>g[e.category]=(g[e.category]||0)+Number(e.amount));
+
 $('expenseTotal').textContent=money(total);
 $('expenseCount').textContent=expenses.length;
 $('expenseTop').textContent=Object.entries(g).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
-$('expenseRows').innerHTML=expenses.map(e=>`<tr><td>${esc(e.expense_date)}</td><td>${esc(e.category)}</td><td>${esc(e.note)}</td><td>${money(e.amount)}</td><td><button class="btn red small" onclick="deleteExpense('${e.id}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="5">لا توجد مصروفات</td></tr>';
+
+$('expenseRows').innerHTML=expenses.map(e=>`
+<tr>
+<td>${esc(e.expense_date)}</td>
+<td>${esc(e.category)}</td>
+<td>${esc(e.note)}</td>
+<td>${money(e.amount)}</td>
+<td><button class="btn red small" onclick="deleteExpense('${e.id}')">حذف</button></td>
+</tr>
+`).join('')||'<tr><td colspan="5">لا توجد مصروفات</td></tr>';
 }
 
 window.deleteExpense=async id=>{
 if(!confirm('حذف المصروف؟'))return;
+
 let {error}=await db.from('fcc_expenses').delete().eq('id',id);
+
 if(error){toast(error.message);return}
 await loadAll();
 };
@@ -850,37 +993,62 @@ await loadAll();
 function renderReports(){
 let from=$('fromDate')?.value||'0000-01-01';
 let to=$('toDate')?.value||'9999-12-31';
+
 let bs=bookings.filter(b=>b.booking_date>=from&&b.booking_date<=to&&isDone(b));
 let es=expenses.filter(e=>e.expense_date>=from&&e.expense_date<=to);
+
 let rev=bs.reduce((n,b)=>n+revenueFor(b),0);
 let com=bs.reduce((n,b)=>n+commissionFor(b),0);
 let exp=es.reduce((n,e)=>n+Number(e.amount),0);
+
 $('rRevenue').textContent=money(rev);
 $('rCommissions').textContent=money(com);
 $('rExpenses').textContent=money(exp);
 $('rNet').textContent=money(rev-com-exp);
+
 $('statusSummary').textContent=`الحجوزات: ${bookings.length} | المنفذ خلال الفترة: ${bs.length} | المعلق: ${bookings.filter(b=>b.status==='pending').length} | المؤكد: ${bookings.filter(b=>b.status==='approved').length}`;
 }
 window.renderReports=renderReports;
 
 function renderMessageCustomers(){
 let unique=[...new Map(bookings.map(b=>[normPhone(b.phone),b])).values()];
+
 $('messageCustomer').innerHTML='<option value="">اختر العميل</option>'+unique.map((b,i)=>`<option value="${i}">${esc(b.customer_name)} - ${esc(b.phone)}</option>`).join('');
+
 $('messageTemplate').innerHTML=msgTemplates.map((m,i)=>`<option value="${i}">${i+1} - ${m[0]}</option>`).join('');
 }
 
 window.updateMessagePreview=()=>{
 let b=[...new Map(bookings.map(x=>[normPhone(x.phone),x])).values()][Number($('messageCustomer').value)];
 let t=msgTemplates[Number($('messageTemplate').value)];
-if(!b||!t){$('messageText').value='';return}
-let text=t[1].replaceAll('{name}',b.customer_name||'').replaceAll('{service}',b.service||'الخدمة').replaceAll('{area}',b.area||'').replaceAll('{time}',`${b.booking_date||''} ${b.booking_time||''}`);
+
+if(!b||!t){
+$('messageText').value='';
+return;
+}
+
+let text=t[1]
+.replaceAll('{name}',b.customer_name||'')
+.replaceAll('{service}',b.service||'الخدمة')
+.replaceAll('{area}',b.area||'')
+.replaceAll('{time}',`${b.booking_date||''} ${b.booking_time||''}`);
+
 $('messageText').value=text;
 };
 
 window.sendPreparedMessage=()=>{
 let b=[...new Map(bookings.map(x=>[normPhone(x.phone),x])).values()][Number($('messageCustomer').value)];
-if(!b){alert('اختر العميل');return}
-window.open(`https://wa.me/${normPhone(b.phone)}?text=${encodeURIComponent($('messageText').value)}`,'_blank','noopener');
+
+if(!b){
+alert('اختر العميل');
+return;
+}
+
+window.open(
+`https://wa.me/${normPhone(b.phone)}?text=${encodeURIComponent($('messageText').value)}`,
+'_blank',
+'noopener'
+);
 };
 
 window.copyPreparedMessage=async()=>{
@@ -894,10 +1062,12 @@ toast('تعذر النسخ من المتصفح');
 
 window.exportData=()=>{
 let data={bookings,subscriptions:subs,employees,expenses,customers};
+
 let a=document.createElement('a');
 a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
 a.download='flash-car-care-backup.json';
 a.click();
+
 URL.revokeObjectURL(a.href);
 };
 
