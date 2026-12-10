@@ -5,165 +5,505 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Flash Car Care - Premium Mobile Car Care">
+<meta name="description" content="FLASH CAR CARE - Premium Mobile Car Care">
 <link rel="manifest" href="./manifest.json">
-<title>FLASH CAR CARE | فلاش كار كير</title>
+<title>FLASH CAR CARE | Premium Experience</title>
+
 <style>
-:root{--gold:#e8bd48;--gold2:#f7df9a;--bg:#080808;--panel:#151515;--panel2:#202020;--text:#fff;--muted:#bbb;--line:#38332a;--green:#20bd68;--red:#ff7777}
+:root{
+--gold:#d9b45b;
+--gold2:#f6e2a6;
+--black:#080808;
+--panel:#111;
+--panel2:#191919;
+--muted:#aaa;
+--line:#302a1d;
+--green:#20bd68;
+--red:#ff7777;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.7}
-a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
-header{position:relative;min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 16px 45px;overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,.38),#080808 96%),linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90') center 52%/cover no-repeat;border-bottom:1px solid #806326}
-header:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 10%,rgba(0,0,0,.42) 85%);pointer-events:none}
-.header-content{position:relative;z-index:1;width:100%;max-width:900px;animation:rise 1s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-.brand{font-size:clamp(34px,8vw,68px);letter-spacing:5px;color:var(--gold);font-weight:1000;margin:0;text-shadow:0 4px 28px #000}
-.arabic-brand{font-size:clamp(24px,5vw,36px);margin:0;color:white;font-weight:800}
-.tagline{color:var(--gold2);font-size:clamp(16px,3vw,22px);font-weight:bold;margin:12px 0}
-.header-line{width:75px;height:3px;background:var(--gold);margin:20px auto;border-radius:10px}
-header .intro{color:#eee;font-size:clamp(14px,2.5vw,18px);max-width:650px;margin:0 auto 25px}
-.top-nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px 10px;background:linear-gradient(#0009,transparent)}
-.top-nav a{padding:7px 13px;border:1px solid #ffffff50;border-radius:30px;text-decoration:none;font-size:13px;background:#0005}
-.top-nav a:hover{border-color:var(--gold);color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 20px;border:1px solid var(--gold);border-radius:9px;background:var(--gold);color:#111;font-weight:bold;text-decoration:none;min-height:47px;transition:.2s}
-.btn:hover{background:var(--gold2);transform:translateY(-2px)}
-.btn.secondary{background:#171717;color:white;border-color:#777}
-.btn.whatsapp{background:var(--green);border-color:var(--green);color:white}
-.btn.full{width:100%}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.hero-note{margin-top:30px;color:#ddd;font-size:12px;letter-spacing:2px}
-main{max-width:1120px;margin:auto;padding:18px 14px 45px}
-section{margin:42px 0;scroll-margin-top:18px}
-.section-head{text-align:center;margin-bottom:20px}
-.section-title{color:var(--gold);font-size:clamp(23px,4vw,30px);margin:0 0 5px}
-.section-desc{color:var(--muted);margin:0 auto;max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:.25s}
-.card:hover{transform:translateY(-4px);border-color:#9b7b35;box-shadow:0 12px 30px #0008}
-.card img{width:100%;height:178px;object-fit:cover;background:#26323b}
-.card-body{padding:16px;display:flex;flex-direction:column;flex:1}
-.card h3{color:var(--gold);font-size:20px;margin:0 0 7px}
-.card p{color:var(--muted);margin:0 0 12px;flex:1}
-.price{color:var(--gold2);font-weight:900;font-size:22px;margin:5px 0 10px}
-.pill{display:inline-block;align-self:flex-start;background:#3b321b;color:var(--gold2);padding:3px 10px;border-radius:30px;font-size:12px;font-weight:bold;margin-bottom:8px}
-.pill.green{background:#123d2a;color:#8df0b6}
-.hero{ text-align:center;padding:30px 18px;border:1px solid #4d452d;border-radius:20px;background:linear-gradient(135deg,#1b242b,#101519 65%,#211c10)}
-.hero h2{font-size:clamp(24px,5vw,36px);margin:0 0 8px}.hero h2 span{color:var(--gold)}.hero p{color:var(--muted);max-width:700px;margin:0 auto 18px}
-.vehicle-box,.booking-box,.info-box{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px}
-.vehicle-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.vehicle-option{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel2);text-align:center}
-.vehicle-option input{width:auto;accent-color:var(--gold);transform:scale(1.2)}
-.vehicle-option strong{display:block;color:var(--gold);font-size:18px}.vehicle-option small{color:var(--muted)}
-.booking-box{max-width:760px;margin:auto}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.field{min-width:0}
-label{display:block;color:var(--gold);font-weight:bold;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #52606a;background:#f5f6f7;color:#151515;min-height:46px}
-textarea{min-height:88px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
-.hint{font-size:13px;color:var(--muted);margin:6px 0}
-.addons{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:8px}
-.addon{display:flex;align-items:center;gap:9px;background:var(--panel2);border:1px solid var(--line);padding:10px;border-radius:9px;color:var(--text)}
-.addon input{width:auto;min-height:auto;accent-color:var(--gold)}
-.location-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.location-row .btn{flex:1}
-#locationStatus,#result{color:#9be8b4;margin-top:12px;white-space:pre-line}#result.error{color:var(--red)}
-.form-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
-.why-item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}
-.why-item b{color:var(--gold);display:block;font-size:18px;margin-bottom:5px}
-.before-after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.photo-placeholder{border:1px dashed #77683c;border-radius:14px;background:linear-gradient(145deg,#1a2228,#101519);padding:28px 14px;text-align:center;color:var(--muted)}
-.photo-placeholder strong{display:block;color:var(--gold);font-size:18px;margin-bottom:5px}
-.faq details{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin:9px 0}
-.faq summary{cursor:pointer;color:var(--gold);font-weight:bold}.faq details p{color:var(--muted);margin-bottom:0}
-.contact{text-align:center}.contact .phone{direction:ltr;display:inline-block;color:var(--gold);font-size:23px;font-weight:bold}
-footer{text-align:center;border-top:1px solid var(--line);padding:24px 14px;color:var(--muted)}footer strong{color:var(--gold)}
-.floating-wa{position:fixed;bottom:17px;left:15px;z-index:20;background:var(--green);color:white;text-decoration:none;border-radius:50px;padding:12px 16px;font-weight:bold;box-shadow:0 5px 22px #0009}
-.note{border-right:3px solid var(--gold);padding:8px 12px;background:#171c20;color:var(--muted);border-radius:7px;margin:12px 0}
-@media(max-width:620px){
- header{min-height:85vh;background-position:55% center}
- .top-nav{gap:5px}.top-nav a{font-size:11px;padding:6px 9px}
- main{padding:12px}.form-grid{grid-template-columns:1fr}.form-actions{grid-template-columns:1fr}
- .vehicle-options{grid-template-columns:1fr}.before-after{grid-template-columns:1fr}
+body{
+margin:0;background:var(--black);color:#fff;
+font-family:Arial,Tahoma,sans-serif;line-height:1.8;
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+.topbar{
+position:sticky;top:0;z-index:50;
+background:rgba(7,7,7,.94);
+backdrop-filter:blur(16px);
+border-bottom:1px solid #ffffff15;
+}
+.nav{
+min-height:68px;display:flex;align-items:center;
+justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:19px;font-weight:1000;letter-spacing:2px;color:var(--gold)}
+.logo span{display:block;font-size:10px;letter-spacing:4px;color:#aaa}
+.nav-links{display:flex;gap:7px;flex-wrap:wrap}
+.nav-links a{
+text-decoration:none;font-size:13px;color:#ddd;
+padding:7px 11px;border-radius:30px;transition:.2s
+}
+.nav-links a:hover{background:#292216;color:var(--gold)}
+.hero{
+min-height:690px;display:flex;align-items:center;
+position:relative;overflow:hidden;
+background:
+linear-gradient(90deg,rgba(0,0,0,.25),#080808 95%),
+linear-gradient(0deg,#080808 0%,transparent 55%),
+url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90')
+center/cover;
+}
+.hero:after{
+content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(ellipse at 25% 40%,transparent,#0008 75%);
+}
+.hero-content{position:relative;z-index:2;padding:90px 0;max-width:690px}
+.eyebrow{
+display:inline-flex;align-items:center;gap:9px;
+color:var(--gold2);font-size:12px;letter-spacing:3px;
+border:1px solid #d9b45b55;border-radius:30px;
+padding:7px 15px;background:#08080888;
+}
+.eyebrow:before{content:"";width:7px;height:7px;background:var(--gold);border-radius:50%}
+.hero h1{
+font-size:clamp(42px,8vw,82px);line-height:1.12;
+margin:24px 0 8px;font-weight:1000;letter-spacing:2px;
+}
+.hero h1 span{color:var(--gold)}
+.hero-ar{font-size:clamp(23px,4vw,35px);font-weight:800;margin:8px 0;color:#fff}
+.hero p{color:#ccc;font-size:17px;max-width:580px;margin:18px 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+border:1px solid var(--gold);background:var(--gold);
+color:#111;padding:12px 21px;border-radius:8px;
+font-weight:900;text-decoration:none;display:inline-flex;
+align-items:center;justify-content:center;gap:8px;
+min-height:47px;transition:.25s;
+}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.dark{background:#111;color:#fff;border-color:#777}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.full{width:100%}
+.hero-foot{
+margin-top:55px;padding-top:17px;border-top:1px solid #ffffff30;
+display:flex;gap:30px;flex-wrap:wrap;color:#bbb;font-size:12px;
+letter-spacing:1px;
+}
+.hero-foot b{color:var(--gold);font-size:15px;display:block}
+section{padding:65px 0;scroll-margin-top:80px}
+.section-head{text-align:center;margin-bottom:30px}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}
+.section-title{font-size:clamp(26px,5vw,39px);margin:5px 0;color:#fff}
+.section-title span{color:var(--gold)}
+.section-desc{color:var(--muted);max-width:700px;margin:auto}
+.intro-strip{
+border:1px solid var(--line);border-radius:18px;
+padding:25px;background:linear-gradient(110deg,#1c1a14,#101010 65%);
+display:flex;align-items:center;justify-content:space-between;
+gap:20px;flex-wrap:wrap;
+}
+.intro-strip h2{margin:0;font-size:25px}
+.intro-strip h2 span{color:var(--gold)}
+.intro-strip p{color:var(--muted);margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:15px;overflow:hidden;display:flex;
+flex-direction:column;min-width:0;transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 15px 35px #0009}
+.card img{width:100%;height:190px;object-fit:cover;background:#222}
+.card-body{padding:19px;display:flex;flex-direction:column;flex:1}
+.card h3{color:var(--gold);font-size:21px;margin:0 0 7px}
+.card p{color:var(--muted);margin:0 0 13px;flex:1;font-size:14px}
+.price{font-size:25px;font-weight:1000;color:var(--gold2);margin:5px 0 14px}
+.price small{font-size:12px;color:#aaa;font-weight:normal}
+.pill{
+align-self:flex-start;background:#342b17;color:var(--gold2);
+border:1px solid #8e7134;padding:3px 11px;
+border-radius:30px;font-size:11px;margin-bottom:9px;font-weight:bold;
+}
+.pill.green{background:#123d2a;color:#8df0b6;border-color:#236d47}
+.subheading{color:var(--gold);font-size:20px;margin:30px 0 15px}
+.vehicle-box,.booking-box,.info-box{
+background:var(--panel);border:1px solid var(--line);
+border-radius:17px;padding:22px;
+}
+.vehicle-options{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.vehicle-option{
+display:block;text-align:center;background:var(--panel2);
+border:1px solid var(--line);border-radius:12px;padding:18px;
+}
+.vehicle-option input{width:auto;accent-color:var(--gold)}
+.vehicle-option strong{display:block;color:var(--gold);font-size:18px}
+.vehicle-option small{color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin:10px 0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.field{min-width:0}
+label{display:block;color:var(--gold);font-weight:bold;margin:12px 0 6px}
+input,select,textarea{
+width:100%;padding:12px;border-radius:8px;
+border:1px solid #555;background:#f4f4f4;color:#151515;
+min-height:47px;
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.addons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.addon{
+display:flex;align-items:center;gap:8px;
+background:var(--panel2);border:1px solid var(--line);
+padding:11px;border-radius:9px;color:#eee;font-size:13px;
+}
+.addon input{width:auto;min-height:auto;accent-color:var(--gold)}
+.location-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.location-row .btn{flex:1}
+#locationStatus,#result{color:#9be8b4;margin-top:12px;white-space:pre-line}
+#result.error{color:var(--red)}
+.form-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.note{
+border-right:3px solid var(--gold);padding:11px 14px;
+background:#1a1915;color:#bbb;border-radius:7px;margin:14px 0;
+font-size:13px;
+}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.why-item{
+background:var(--panel);border:1px solid var(--line);
+border-radius:13px;padding:19px;
+}
+.why-item b{color:var(--gold);display:block;font-size:17px;margin-bottom:7px}
+.why-item span{font-size:13px;color:var(--muted)}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.photo-placeholder{
+border:1px dashed #77683c;border-radius:14px;
+background:linear-gradient(145deg,#1a2228,#101519);
+padding:35px 14px;text-align:center;color:var(--muted);
+}
+.photo-placeholder strong{display:block;color:var(--gold);font-size:19px}
+.faq details{
+background:var(--panel);border:1px solid var(--line);
+border-radius:11px;padding:14px 16px;margin:9px 0;
+}
+.faq summary{cursor:pointer;color:var(--gold);font-weight:bold}
+.faq details p{color:var(--muted);margin-bottom:0}
+.contact-box{
+text-align:center;padding:35px 15px;border-radius:18px;
+border:1px solid var(--line);
+background:linear-gradient(135deg,#1c1a14,#101010);
+}
+.phone{direction:ltr;display:inline-block;color:var(--gold);font-size:27px;font-weight:1000;margin:10px}
+footer{
+border-top:1px solid var(--line);text-align:center;
+padding:28px 14px;color:var(--muted);font-size:13px;
+}
+footer strong{color:var(--gold);font-size:18px}
+.floating-wa{
+position:fixed;bottom:17px;left:15px;z-index:60;
+background:var(--green);color:white;text-decoration:none;
+border-radius:50px;padding:12px 17px;font-weight:bold;
+box-shadow:0 5px 22px #0009;
+}
+@media(max-width:850px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.why-grid{grid-template-columns:repeat(2,1fr)}
+.hero{min-height:620px}
+}
+@media(max-width:600px){
+.container{width:92%}
+.nav{justify-content:center;padding:10px 0}
+.nav-links{justify-content:center}
+.nav-links a{font-size:11px;padding:6px 8px}
+.hero{min-height:590px;background-position:58% center}
+.hero-content{padding:65px 0}
+.hero p{font-size:15px}
+.hero-foot{gap:18px;margin-top:35px}
+section{padding:48px 0}
+.grid{grid-template-columns:1fr}
+.card img{height:205px}
+.vehicle-options,.form-grid,.form-actions,.results-grid{grid-template-columns:1fr}
+.addons{grid-template-columns:1fr}
+.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.intro-strip{padding:20px}
+.intro-strip h2{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
 </style>
 </head>
+
 <body>
-<header id="home">
-<nav class="top-nav" aria-label="القائمة الرئيسية">
-<a href="#services">الخدمات</a><a href="#packages">الاشتراكات</a><a href="#booking">احجز الآن</a><a href="#why-us">ليه فلاش؟</a><a href="#contact">تواصل معنا</a>
+
+<div class="topbar">
+<div class="container nav">
+<a class="logo" href="#home" style="text-decoration:none">
+FLASH CAR CARE <span>PREMIUM MOBILE CAR CARE</span>
+</a>
+<nav class="nav-links">
+<a href="#services">الخدمات</a>
+<a href="#packages">الاشتراكات</a>
+<a href="#booking">احجز الآن</a>
+<a href="#why-us">مميزاتنا</a>
+<a href="#contact">تواصل معنا</a>
 </nav>
-<div class="header-content">
-<p class="brand">FLASH CAR CARE</p>
-<h1 class="arabic-brand">فلاش كار كير</h1>
-<div class="header-line"></div>
-<p class="tagline">نهتم بعربيتك كأنها عربيتنا 🚘</p>
-<p class="intro">تجربة عناية مختلفة بسيارتك، أينما كنت. خدمة متنقلة بمعايير تليق بعربيتك.</p>
-<div class="hero-actions">
-<a class="btn" href="#booking">احجز خدمتك الآن</a>
-<a class="btn secondary" href="#services">اكتشف خدماتنا</a>
 </div>
-<p class="hero-note">PREMIUM MOBILE CAR CARE · EGYPT</p>
+</div>
+
+<header class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">PREMIUM MOBILE CAR CARE · EGYPT</div>
+<h1>YOUR CAR.<br><span>OUR PASSION.</span></h1>
+<div class="hero-ar">فلاش كار كير</div>
+<p>نهتم بعربيتك كأنها عربيتنا 🚘
+<br>تجربة عناية مختلفة بسيارتك، بخدمة متنقلة توصلك أينما كنت.</p>
+<div class="hero-actions">
+<a class="btn" href="#booking">احجز خدمتك الآن ←</a>
+<a class="btn dark" href="#services">اكتشف خدماتنا</a>
+</div>
+<div class="hero-foot">
+<div><b>خدمة متنقلة</b>لحد مكان عربيتك</div>
+<div><b>عناية متكاملة</b>اهتمام بالتفاصيل</div>
+<div><b>حجز سهل</b>اختار وقتك وخدمتك</div>
+</div>
+</div>
 </div>
 </header>
 
-<main>
-<section class="hero" id="welcome">
-<h2>عربيتك تستاهل <span>عناية تليق بيها</span></h2>
-<p>اختار نوع عربيتك والخدمة المناسبة، وحدد منطقتك وميعادك. فلاش كار كير يوصلك أينما كنت داخل مناطق التغطية.</p>
-<div class="hero-actions"><a class="btn" href="#booking">ابدأ الحجز</a><a class="btn secondary" href="#packages">اكتشف الاشتراكات</a></div>
+<main class="container">
+
+<section>
+<div class="intro-strip">
+<div>
+<h2>العناية الصح تبدأ من <span>فلاش</span></h2>
+<p>اختار الخدمة المناسبة وسيب الباقي علينا.</p>
+</div>
+<a class="btn" href="#booking">ابدأ الحجز الآن</a>
+</div>
 </section>
 
 <section id="vehicle">
-<div class="section-head"><h2 class="section-title">اختار نوع وحجم عربيتك</h2><p class="section-desc">اختيار الفئة بيساعدنا نحدد السعر المناسب قبل تأكيد الحجز.</p></div>
-<div class="vehicle-box"><div class="vehicle-options">
-<label class="vehicle-option"><input type="radio" name="vehicleType" value="سيدان / هاتشباك" checked><strong>🚗 سيدان / هاتشباك</strong><small>السيارات الصغيرة والمتوسطة</small></label>
-<label class="vehicle-option"><input type="radio" name="vehicleType" value="SUV / دفع رباعي"><strong>🚙 SUV / دفع رباعي</strong><small>السيارات الأكبر حجماً</small></label>
-</div><p class="hint">أسعار الخدمات المعروضة هي الأسعار الأساسية. فئة SUV / الدفع الرباعي يتم تأكيد سعرها مع العميل قبل اعتماد الحجز، ولا يتم إضافة أي مبلغ دون موافقته.</p></div>
+<div class="section-head">
+<div class="kicker">VEHICLE CATEGORY</div>
+<h2 class="section-title">اختار <span>نوع وحجم عربيتك</span></h2>
+<p class="section-desc">اختيار الفئة بيساعدنا نحدد السعر المناسب قبل تأكيد الحجز.</p>
+</div>
+<div class="vehicle-box">
+<div class="vehicle-options">
+<label class="vehicle-option">
+<input type="radio" name="vehicleType" value="سيدان / هاتشباك" checked>
+<strong>🚗 سيدان / هاتشباك</strong>
+<small>السيارات الصغيرة والمتوسطة</small>
+</label>
+<label class="vehicle-option">
+<input type="radio" name="vehicleType" value="SUV / دفع رباعي">
+<strong>🚙 SUV / دفع رباعي</strong>
+<small>السيارات الأكبر حجماً</small>
+</label>
+</div>
+<p class="hint">أسعار الخدمات المعروضة هي الأسعار الأساسية. فئة SUV / الدفع الرباعي يتم تأكيد سعرها مع العميل قبل اعتماد الحجز، ولا يتم إضافة أي مبلغ دون موافقته.</p>
+</div>
 </section>
 
 <section id="services">
-<div class="section-head"><h2 class="section-title">خدماتنا وأسعارنا</h2><p class="section-desc">اختار الخدمة اللي تناسب احتياج عربيتك. كل الأسعار بالجنيه المصري للفئة الأساسية.</p></div>
-<h3 style="color:var(--gold)">الباقات السريعة واليومية</h3>
-<div class="grid">
-<article class="card"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="سيارة بعد عناية خارجية"><div class="card-body"><h3>غسيل خارجي</h3><p>تنظيف جسم السيارة الخارجي وإزالة الأتربة والأوساخ مع الاهتمام بالتفاصيل.</p><div class="price">250 جنيه</div><button class="btn full" type="button" onclick="selectService('غسيل خارجي - 250 جنيه')">اختار الخدمة</button></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1607860108855-64ac7a7f5f2a?auto=format&fit=crop&w=900&q=80" alt="تنظيف مقصورة السيارة"><div class="card-body"><h3>غسيل داخلي</h3><p>تنظيف المقصورة وإزالة الأتربة من الأسطح والأماكن الداخلية الظاهرة.</p><div class="price">250 جنيه</div><button class="btn full" type="button" onclick="selectService('غسيل داخلي - 250 جنيه')">اختار الخدمة</button></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="سيارة نظيفة"><div class="card-body"><span class="pill green">اختيار عملي</span><h3>غسيل داخلي وخارجي</h3><p>عناية متكاملة بالسيارة من الداخل والخارج في زيارة واحدة.</p><div class="price">350 جنيه</div><button class="btn full" type="button" onclick="selectService('غسيل داخلي وخارجي - 350 جنيه')">اختار الخدمة</button></div></article>
+<div class="section-head">
+<div class="kicker">OUR SERVICES</div>
+<h2 class="section-title">خدماتنا <span>وأسعارنا</span></h2>
+<p class="section-desc">اختار الخدمة اللي تناسب احتياج عربيتك. كل الأسعار بالجنيه المصري للفئة الأساسية.</p>
 </div>
-<h3 style="color:var(--gold);margin-top:28px">باقات العناية والتنظيف المتخصص</h3>
+
+<h3 class="subheading">الباقات السريعة واليومية</h3>
 <div class="grid">
-<article class="card"><img src="https://images.unsplash.com/photo-1605515298946-d062f2e9da53?auto=format&fit=crop&w=900&q=80" alt="تنظيف داخلي عميق"><div class="card-body"><h3>غسيل عميق</h3><p>تنظيف أعمق للكراسي والأرضيات والأبواب والفتحات ومعالجة البقع حسب حالة الخامات.</p><div class="price">600 جنيه</div><button class="btn full" type="button" onclick="selectService('غسيل عميق - 600 جنيه')">اختار الخدمة</button></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="عناية متخصصة بالسيارة"><div class="card-body"><h3>غسيل كيماوي</h3><p>تنظيف متخصص باستخدام منتجات مخصصة للعناية بأجزاء السيارة وخاماتها المناسبة.</p><div class="price">900 جنيه</div><button class="btn full" type="button" onclick="selectService('غسيل كيماوي - 900 جنيه')">اختار الخدمة</button></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="تلميع السيارة"><div class="card-body"><h3>تلميع يدوي</h3><p>تلميع يدوي لتحسين مظهر السطح الخارجي وإظهار لمعانه بعناية.</p><div class="price">750 جنيه</div><button class="btn full" type="button" onclick="selectService('تلميع يدوي - 750 جنيه')">اختار الخدمة</button></div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="غسيل خارجي">
+<div class="card-body">
+<h3>غسيل خارجي</h3>
+<p>تنظيف جسم السيارة الخارجي وإزالة الأتربة والأوساخ مع الاهتمام بالتفاصيل.</p>
+<div class="price">250 <small>جنيه</small></div>
+<button class="btn full" type="button" onclick="selectService('غسيل خارجي - 250 جنيه')">اختار الخدمة</button>
 </div>
+</article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1607860108855-64ac7a7f5f2a?auto=format&fit=crop&w=900&q=80" alt="غسيل داخلي">
+<div class="card-body">
+<h3>غسيل داخلي</h3>
+<p>تنظيف المقصورة وإزالة الأتربة من الأسطح والأماكن الداخلية الظاهرة.</p>
+<div class="price">250 <small>جنيه</small></div>
+<button class="btn full" type="button" onclick="selectService('غسيل داخلي - 250 جنيه')">اختار الخدمة</button>
+</div>
+</article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="غسيل داخلي وخارجي">
+<div class="card-body">
+<span class="pill green">اختيار عملي</span>
+<h3>غسيل داخلي وخارجي</h3>
+<p>عناية متكاملة بالسيارة من الداخل والخارج في زيارة واحدة.</p>
+<div class="price">350 <small>جنيه</small></div>
+<button class="btn full" type="button" onclick="selectService('غسيل داخلي وخارجي - 350 جنيه')">اختار الخدمة</button>
+</div>
+</article>
+</div>
+
+<h3 class="subheading">باقات العناية والتنظيف المتخصص</h3>
+<div class="grid">
+<article class="card">
+<img src="https://images.unsplash.com/photo-1605515298946-d062f2e9da53?auto=format&fit=crop&w=900&q=80" alt="غسيل عميق">
+<div class="card-body">
+<h3>غسيل عميق</h3>
+<p>تنظيف أعمق للكراسي والأرضيات والأبواب والفتحات ومعالجة البقع حسب حالة الخامات.</p>
+<div class="price">600 <small>جنيه</small></div>
+<button class="btn full" type="button" onclick="selectService('غسيل عميق - 600 جنيه')">اختار الخدمة</button>
+</div>
+</article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="غسيل كيماوي">
+<div class="card-body">
+<h3>غسيل كيماوي</h3>
+<p>تنظيف متخصص باستخدام منتجات مخصصة للعناية بأجزاء السيارة وخاماتها المناسبة.</p>
+<div class="price">900 <small>جنيه</small></div>
+<button class="btn full" type="button" onclick="selectService('غسيل كيماوي - 900 جنيه')">اختار الخدمة</button>
+</div>
+</article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="تلميع يدوي">
+<div class="card-body">
+<h3>تلميع يدوي</h3>
+<p>تلميع يدوي لتحسين مظهر السطح الخارجي وإظهار لمعانه بعناية.</p>
+<div class="price">750 <small>جنيه</small></div>
+<button class="btn full" type="button" onclick="selectService('تلميع يدوي - 750 جنيه')">اختار الخدمة</button>
+</div>
+</article>
+</div>
+
 <div class="note">خدمة تجهيز المقصورة بلمسة مطفية طبيعية للتابلوه والفيبر، والعناية بالجنوط والإطارات، يمكن طلبها كإضافات أثناء الحجز. يتم تأكيد تفاصيلها وسعرها قبل التنفيذ.</div>
 </section>
 
 <section id="packages">
-<div class="section-head"><h2 class="section-title">الباقات الشهرية والاشتراكات</h2><p class="section-desc">اختيارات للعناية المنتظمة بعربيتك. الاشتراك يوفر عليك مقارنة بطلب كل غسلة منفردة وفق عدد الزيارات ومحتوى الباقة.</p></div>
+<div class="section-head">
+<div class="kicker">MEMBERSHIP PLANS</div>
+<h2 class="section-title">اشتراكات <span>فلاش الشهرية</span></h2>
+<p class="section-desc">عناية منتظمة بعربيتك مع باقات شهرية تناسب احتياجاتك.</p>
+</div>
 <div class="grid">
-<article class="card"><img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="باقة شهرية"><div class="card-body"><span class="pill">الباقة الفضية</span><h3>الفضية</h3><p>4 غسلات خارجية خلال الشهر.</p><div class="price">600 جنيه / شهر</div><button class="btn full" type="button" onclick="selectService('اشتراك الباقة الفضية - 600 جنيه')">اشترك الآن</button></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1607860108855-64ac7a7f5f2a?auto=format&fit=crop&w=900&q=80" alt="باقة ذهبية"><div class="card-body"><span class="pill green">الأكثر مبيعاً</span><h3>الذهبية</h3><p>3 غسلات داخلية وخارجية خلال الشهر.</p><div class="price">1,000 جنيه / شهر</div><button class="btn full" type="button" onclick="selectService('اشتراك الباقة الذهبية - 1000 جنيه')">اشترك الآن</button></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="باقة بلاتينية"><div class="card-body"><span class="pill">VIP</span><h3>البلاتينية</h3><p>4 غسلات داخلية وخارجية خلال الشهر.</p><div class="price">1,200 جنيه / شهر</div><button class="btn full" type="button" onclick="selectService('اشتراك الباقة البلاتينية - 1200 جنيه')">اشترك الآن</button></div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="الباقة الفضية">
+<div class="card-body">
+<span class="pill">SILVER</span>
+<h3>الباقة الفضية</h3>
+<p>4 غسلات خارجية خلال الشهر.</p>
+<div class="price">600 <small>جنيه / شهر</small></div>
+<button class="btn full" type="button" onclick="selectService('اشتراك الباقة الفضية - 600 جنيه')">اشترك الآن</button>
+</div>
+</article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1607860108855-64ac7a7f5f2a?auto=format&fit=crop&w=900&q=80" alt="الباقة الذهبية">
+<div class="card-body">
+<span class="pill green">MOST POPULAR</span>
+<h3>الباقة الذهبية</h3>
+<p>3 غسلات داخلية وخارجية خلال الشهر.</p>
+<div class="price">1,000 <small>جنيه / شهر</small></div>
+<button class="btn full" type="button" onclick="selectService('اشتراك الباقة الذهبية - 1000 جنيه')">اشترك الآن</button>
+</div>
+</article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="الباقة البلاتينية">
+<div class="card-body">
+<span class="pill">PLATINUM VIP</span>
+<h3>الباقة البلاتينية</h3>
+<p>4 غسلات داخلية وخارجية خلال الشهر.</p>
+<div class="price">1,200 <small>جنيه / شهر</small></div>
+<button class="btn full" type="button" onclick="selectService('اشتراك الباقة البلاتينية - 1200 جنيه')">اشترك الآن</button>
+</div>
+</article>
 </div>
 <p class="hint">مواعيد الزيارات وتفاصيل الاشتراك يتم تنسيقها مع العميل قبل تفعيل الباقة.</p>
 </section>
 
 <section id="booking">
-<div class="section-head"><h2 class="section-title">احجز خدمتك بسهولة</h2><p class="section-desc">املأ البيانات الأساسية، وابعت اللوكيشن علشان نوصل لك بسهولة.</p></div>
+<div class="section-head">
+<div class="kicker">BOOK YOUR SERVICE</div>
+<h2 class="section-title">احجز خدمتك <span>بسهولة</span></h2>
+<p class="section-desc">املأ البيانات الأساسية، وابعت اللوكيشن علشان نوصل لك بسهولة.</p>
+</div>
+
 <div class="booking-box">
 <form id="bookingForm">
 <div class="form-grid">
-<div class="field"><label for="customer">الاسم</label><input id="customer" name="customer" autocomplete="name" placeholder="اكتب اسمك" required></div>
-<div class="field"><label for="phone">رقم الموبايل</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
-<div class="field"><label for="carModel">ماركة / موديل العربية</label><input id="carModel" placeholder="مثال: تويوتا كورولا" required></div>
-<div class="field"><label for="area">المنطقة</label><select id="area" required><option value="">اختار المنطقة</option><option>التجمع الخامس</option><option>مدينتي</option><option>الشروق</option><option>العبور</option><option>مصر الجديدة</option><option>مدينة نصر</option><option>المطرية</option><option>عين شمس</option><option>حلمية الزيتون</option><option>منطقة أخرى</option></select></div>
-<div class="field"><label for="compound">اسم الكمبوند / الشارع / أقرب علامة</label><input id="compound" placeholder="مثال: اسم الكمبوند أو الشارع"></div>
-<div class="field"><label for="service">الخدمة أو الباقة</label><select id="service" required><option value="">اختار الخدمة</option><option>غسيل خارجي - 250 جنيه</option><option>غسيل داخلي - 250 جنيه</option><option>غسيل داخلي وخارجي - 350 جنيه</option><option>غسيل عميق - 600 جنيه</option><option>غسيل كيماوي - 900 جنيه</option><option>تلميع يدوي - 750 جنيه</option><option>اشتراك الباقة الفضية - 600 جنيه</option><option>اشتراك الباقة الذهبية - 1000 جنيه</option><option>اشتراك الباقة البلاتينية - 1200 جنيه</option></select></div>
-<div class="field"><label for="date">تاريخ الحجز</label><input id="date" type="date" required></div>
-<div class="field"><label for="time">فترة الوصول المناسبة</label><select id="time" required><option value="">اختار الفترة</option><option value="9 صباحاً - 11 صباحاً">من 9 صباحاً إلى 11 صباحاً</option><option value="11 صباحاً - 1 ظهراً">من 11 صباحاً إلى 1 ظهراً</option><option value="1 ظهراً - 3 عصراً">من 1 ظهراً إلى 3 عصراً</option><option value="3 عصراً - 5 مساءً">من 3 عصراً إلى 5 مساءً</option></select></div>
+<div class="field">
+<label for="customer">الاسم</label>
+<input id="customer" name="customer" autocomplete="name" placeholder="اكتب اسمك" required>
 </div>
+<div class="field">
+<label for="phone">رقم الموبايل</label>
+<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+</div>
+<div class="field">
+<label for="carModel">ماركة / موديل العربية</label>
+<input id="carModel" placeholder="مثال: تويوتا كورولا" required>
+</div>
+<div class="field">
+<label for="area">المنطقة</label>
+<select id="area" required>
+<option value="">اختار المنطقة</option>
+<option>التجمع الخامس</option>
+<option>مدينتي</option>
+<option>الشروق</option>
+<option>العبور</option>
+<option>مصر الجديدة</option>
+<option>مدينة نصر</option>
+<option>المطرية</option>
+<option>عين شمس</option>
+<option>حلمية الزيتون</option>
+<option>منطقة أخرى</option>
+</select>
+</div>
+<div class="field">
+<label for="compound">اسم الكمبوند / الشارع / أقرب علامة</label>
+<input id="compound" placeholder="مثال: اسم الكمبوند أو الشارع">
+</div>
+<div class="field">
+<label for="service">الخدمة أو الباقة</label>
+<select id="service" required>
+<option value="">اختار الخدمة</option>
+<option>غسيل خارجي - 250 جنيه</option>
+<option>غسيل داخلي - 250 جنيه</option>
+<option>غسيل داخلي وخارجي - 350 جنيه</option>
+<option>غسيل عميق - 600 جنيه</option>
+<option>غسيل كيماوي - 900 جنيه</option>
+<option>تلميع يدوي - 750 جنيه</option>
+<option>اشتراك الباقة الفضية - 600 جنيه</option>
+<option>اشتراك الباقة الذهبية - 1000 جنيه</option>
+<option>اشتراك الباقة البلاتينية - 1200 جنيه</option>
+</select>
+</div>
+<div class="field">
+<label for="date">تاريخ الحجز</label>
+<input id="date" type="date" required>
+</div>
+<div class="field">
+<label for="time">فترة الوصول المناسبة</label>
+<select id="time" required>
+<option value="">اختار الفترة</option>
+<option value="9 صباحاً - 11 صباحاً">من 9 صباحاً إلى 11 صباحاً</option>
+<option value="11 صباحاً - 1 ظهراً">من 11 صباحاً إلى 1 ظهراً</option>
+<option value="1 ظهراً - 3 عصراً">من 1 ظهراً إلى 3 عصراً</option>
+<option value="3 عصراً - 5 مساءً">من 3 عصراً إلى 5 مساءً</option>
+</select>
+</div>
+</div>
+
 <label>إضافات اختيارية</label>
 <div class="addons">
 <label class="addon"><input type="checkbox" name="addon" value="تجهيز التابلوه والفيبر بلمسة مطفية طبيعية"> تجهيز التابلوه والفيبر</label>
@@ -171,23 +511,49 @@ footer{text-align:center;border-top:1px solid var(--line);padding:24px 14px;colo
 <label class="addon"><input type="checkbox" name="addon" value="معالجة / تلميع إضافي"> معالجة أو تلميع إضافي</label>
 </div>
 <p class="hint">الإضافات اختيارية، وسيتم تأكيد السعر معك قبل تنفيذها.</p>
-<label for="notes">ملاحظات إضافية</label><textarea id="notes" placeholder="أي تفاصيل تحب نعرفها عن العربية أو مكانك؟"></textarea>
-<label>موقع السيارة (اختياري لكنه يساعدنا نوصل لك)</label>
-<div class="location-row"><button class="btn secondary" type="button" id="getLocation">📍 ابعت موقعي الحالي</button><a class="btn secondary" id="openMap" href="#" target="_blank" rel="noopener" style="display:none">افتح اللوكيشن</a></div>
-<p id="locationStatus" class="hint" aria-live="polite">اضغط على زر الموقع واسمح للمتصفح بالوصول للموقع، أو اكتب وصف المكان في الملاحظات.</p>
-<div class="form-grid">
-<div class="field"><label for="payment">طريقة الدفع المفضلة</label><select id="payment"><option value="كاش">كاش</option><option value="محفظة إلكترونية">محفظة إلكترونية</option><option value="يتم الاتفاق">يتم الاتفاق</option></select></div>
-<div class="field"><label for="vehicleSummary">فئة السيارة المختارة</label><input id="vehicleSummary" value="سيدان / هاتشباك" readonly></div>
+
+<label for="notes">ملاحظات إضافية</label>
+<textarea id="notes" placeholder="أي تفاصيل تحب نعرفها عن العربية أو مكانك؟"></textarea>
+
+<label>موقع السيارة</label>
+<div class="location-row">
+<button class="btn dark" type="button" id="getLocation">📍 ابعت موقعي الحالي</button>
+<a class="btn dark" id="openMap" href="#" target="_blank" rel="noopener" style="display:none">افتح اللوكيشن</a>
 </div>
+<p id="locationStatus" class="hint" aria-live="polite">الموقع اختياري، ويمكنك كتابة وصف المكان في الملاحظات.</p>
+
+<div class="form-grid">
+<div class="field">
+<label for="payment">طريقة الدفع المفضلة</label>
+<select id="payment">
+<option value="كاش">كاش</option>
+<option value="محفظة إلكترونية">محفظة إلكترونية</option>
+<option value="يتم الاتفاق">يتم الاتفاق</option>
+</select>
+</div>
+<div class="field">
+<label for="vehicleSummary">فئة السيارة المختارة</label>
+<input id="vehicleSummary" value="سيدان / هاتشباك" readonly>
+</div>
+</div>
+
 <div class="note">طلب الحجز المرسل من الموقع بيكون في انتظار موافقة الإدارة. الحجز لا يعتبر مؤكداً إلا بعد التواصل وتأكيد الموعد والسعر النهائي، خصوصاً لسيارات SUV والإضافات.</div>
-<div class="form-actions"><button class="btn" id="submitButton" type="submit">إرسال طلب الحجز</button><button class="btn whatsapp" type="button" id="whatsappBooking">إرسال التفاصيل عبر واتساب</button></div>
+
+<div class="form-actions">
+<button class="btn" id="submitButton" type="submit">إرسال طلب الحجز</button>
+<button class="btn green" type="button" id="whatsappBooking">إرسال التفاصيل عبر واتساب</button>
+</div>
 <p id="result" aria-live="polite"></p>
 </form>
 </div>
 </section>
 
 <section id="why-us">
-<div class="section-head"><h2 class="section-title">ليه فلاش كار كير؟</h2><p class="section-desc">عناية منظمة واهتمام بالتفاصيل في مكان عربيتك.</p></div>
+<div class="section-head">
+<div class="kicker">WHY FLASH</div>
+<h2 class="section-title">ليه تختار <span>فلاش كار كير؟</span></h2>
+<p class="section-desc">خدمة متنقلة واهتمام بالتفاصيل في مكان عربيتك.</p>
+</div>
 <div class="why-grid">
 <div class="why-item"><b>🚘 بنوصلك لحد عندك</b><span>خدمة متنقلة لحد باب البيت أو داخل الكمبوند حسب التغطية والموافقة.</span></div>
 <div class="why-item"><b>🧴 منتجات مناسبة</b><span>اختيار منتجات تنظيف مناسبة لطبيعة الخامات والاستخدام المطلوب.</span></div>
@@ -197,13 +563,24 @@ footer{text-align:center;border-top:1px solid var(--line);padding:24px 14px;colo
 </section>
 
 <section id="results">
-<div class="section-head"><h2 class="section-title">قبل وبعد</h2><p class="section-desc">هنعرض هنا صور حقيقية من شغل فلاش كار كير علشان تشوف الفرق بنفسك.</p></div>
-<div class="before-after"><div class="photo-placeholder"><strong>📷 صور قبل التنظيف</strong>مكان مخصص لإضافة صور حقيقية من شغلنا</div><div class="photo-placeholder"><strong>✨ صور بعد التنظيف</strong>مكان مخصص لإضافة صور حقيقية من شغلنا</div></div>
-<p class="hint">لم نضع صوراً تجريبية على أنها نتائج فعلية؛ يمكن استبدال المساحات دي بصور شغلك الحقيقية وقت ما تكون جاهزة.</p>
+<div class="section-head">
+<div class="kicker">OUR WORK</div>
+<h2 class="section-title">النتيجة <span>تتكلم عننا</span></h2>
+<p class="section-desc">مساحات مخصصة لإضافة صور حقيقية من شغل فلاش كار كير.</p>
+</div>
+<div class="results-grid">
+<div class="photo-placeholder"><strong>📷 قبل التنظيف</strong>مكان مخصص لإضافة صور حقيقية من شغلنا</div>
+<div class="photo-placeholder"><strong>✨ بعد التنظيف</strong>مكان مخصص لإضافة صور حقيقية من شغلنا</div>
+</div>
+<p class="hint">لم نضع صوراً تجريبية على أنها نتائج فعلية؛ يمكن إضافة صور شغلك الحقيقية هنا.</p>
 </section>
 
 <section id="faq" class="faq">
-<div class="section-head"><h2 class="section-title">الأسئلة الشائعة</h2><p class="section-desc">إجابات سريعة قبل ما تحجز.</p></div>
+<div class="section-head">
+<div class="kicker">FAQ</div>
+<h2 class="section-title">الأسئلة <span>الشائعة</span></h2>
+<p class="section-desc">إجابات سريعة قبل ما تحجز.</p>
+</div>
 <details><summary>مدة الغسيل بتكون قد إيه؟</summary><p>المدة بتختلف حسب نوع الخدمة وحالة العربية وحجمها. بنأكد لك الوقت المتوقع عند تنسيق الحجز.</p></details>
 <details><summary>هل لازم أنزل أو أسلم مفتاح العربية؟</summary><p>مش لازم تنزل لمجرد طلب الخدمة. بننسق معاك طريقة الوصول ومكان العربية، وأي احتياج للمفتاح يتم بالاتفاق معاك وبحضورك.</p></details>
 <details><summary>هل الخدمة متاحة في كل المناطق؟</summary><p>الخدمة متاحة حسب مناطق التغطية والجدول. اختار منطقتك واكتب اسم الكمبوند أو الشارع، وهنأكد لك إمكانية الوصول.</p></details>
@@ -211,13 +588,25 @@ footer{text-align:center;border-top:1px solid var(--line);padding:24px 14px;colo
 <details><summary>هل الحجز بيتأكد بمجرد إرسال الطلب؟</summary><p>لا، الطلب بيوصل للإدارة في انتظار المراجعة. الحجز يتأكد بعد موافقة الإدارة والتواصل معاك لتأكيد الموعد والتفاصيل.</p></details>
 </section>
 
-<section class="contact" id="contact">
-<div class="section-head"><h2 class="section-title">تواصل مع فلاش كار كير</h2><p class="section-desc">لو عندك سؤال أو عايز تنسق خدمة، كلمنا مباشرة.</p></div>
-<p class="phone">01559232247</p><br><a class="btn whatsapp" href="https://wa.me/201559232247" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
+<section id="contact">
+<div class="contact-box">
+<div class="kicker">CONTACT FLASH</div>
+<h2 class="section-title">جاهز تهتم <span>بعربيتك؟</span></h2>
+<p class="section-desc">كلمنا وهنساعدك تختار الخدمة المناسبة.</p>
+<div class="phone">01559232247</div><br>
+<a class="btn green" href="https://wa.me/201559232247" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
+</div>
 </section>
+
 </main>
-<a class="floating-wa" href="https://wa.me/201559232247" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">واتساب مباشر</a>
-<footer><strong>FLASH CAR CARE 🚘</strong><br>نهتم بعربيتك كأنها عربيتنا<br>© فلاش كار كير</footer>
+
+<a class="floating-wa" href="https://wa.me/201559232247" target="_blank" rel="noopener">واتساب مباشر</a>
+
+<footer>
+<strong>FLASH CAR CARE 🚘</strong><br>
+نهتم بعربيتك كأنها عربيتنا<br>
+© فلاش كار كير
+</footer>
 
 <script>
 const WHATSAPP_NUMBER='201559232247';
@@ -226,55 +615,149 @@ const result=document.getElementById('result');
 const dateInput=document.getElementById('date');
 const submitButton=document.getElementById('submitButton');
 let customerLocation='';
-function localToday(){const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().split('T')[0]}
+
+function localToday(){
+const now=new Date();
+return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().split('T')[0];
+}
 dateInput.min=localToday();
-function selectedVehicle(){return document.querySelector('input[name="vehicleType"]:checked')?.value||'سيدان / هاتشباك'}
-document.querySelectorAll('input[name="vehicleType"]').forEach(radio=>radio.addEventListener('change',()=>{document.getElementById('vehicleSummary').value=selectedVehicle()}));
-function selectService(serviceName){document.getElementById('service').value=serviceName;document.getElementById('vehicleSummary').value=selectedVehicle();document.getElementById('booking').scrollIntoView({behavior:'smooth'});document.getElementById('customer').focus({preventScroll:true})}
+
+function selectedVehicle(){
+return document.querySelector('input[name="vehicleType"]:checked')?.value||'سيدان / هاتشباك';
+}
+
+document.querySelectorAll('input[name="vehicleType"]').forEach(radio=>{
+radio.addEventListener('change',()=>{
+document.getElementById('vehicleSummary').value=selectedVehicle();
+});
+});
+
+function selectService(serviceName){
+document.getElementById('service').value=serviceName;
+document.getElementById('vehicleSummary').value=selectedVehicle();
+document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+document.getElementById('customer').focus({preventScroll:true});
+}
+
 function getBookingData(){
 const addons=[...document.querySelectorAll('input[name="addon"]:checked')].map(el=>el.value);
-const vehicle=selectedVehicle(),carModel=document.getElementById('carModel').value.trim();
+const vehicle=selectedVehicle();
+const carModel=document.getElementById('carModel').value.trim();
 const car=`${carModel} - ${vehicle}`;
-const extraNotes=[document.getElementById('notes').value.trim(),addons.length?'إضافات: '+addons.join('، '):'',customerLocation?'موقع العميل: '+customerLocation:'','طريقة الدفع المفضلة: '+document.getElementById('payment').value].filter(Boolean).join('\n');
-return{customer_name:document.getElementById('customer').value.trim(),phone:document.getElementById('phone').value.trim(),car,area:[document.getElementById('area').value,document.getElementById('compound').value.trim()].filter(Boolean).join(' - '),service:document.getElementById('service').value+(addons.length?' | إضافات: '+addons.join('، '):''),booking_date:document.getElementById('date').value,booking_time:document.getElementById('time').value,notes:extraNotes,status:'pending'}
+const extraNotes=[
+document.getElementById('notes').value.trim(),
+addons.length?'إضافات: '+addons.join('، '):'',
+customerLocation?'موقع العميل: '+customerLocation:'',
+'طريقة الدفع المفضلة: '+document.getElementById('payment').value
+].filter(Boolean).join('\n');
+
+return{
+customer_name:document.getElementById('customer').value.trim(),
+phone:document.getElementById('phone').value.trim(),
+car,
+area:[document.getElementById('area').value,document.getElementById('compound').value.trim()].filter(Boolean).join(' - '),
+service:document.getElementById('service').value+(addons.length?' | إضافات: '+addons.join('، '):''),
+booking_date:document.getElementById('date').value,
+booking_time:document.getElementById('time').value,
+notes:extraNotes,
+status:'pending'
+};
 }
-function bookingMessage(data){return`أهلاً فلاش كار كير، عايز أطلب حجز جديد:\n\nالاسم: ${data.customer_name}\nالموبايل: ${data.phone}\nالعربية: ${data.car}\nالمنطقة: ${data.area}\nالخدمة: ${data.service}\nالتاريخ: ${data.booking_date}\nفترة الوصول: ${data.booking_time}\nالملاحظات: ${data.notes||'لا يوجد'}\n\nبرجاء تأكيد السعر النهائي والموعد.`}
+
+function bookingMessage(data){
+return`أهلاً فلاش كار كير، عايز أطلب حجز جديد:
+
+الاسم: ${data.customer_name}
+الموبايل: ${data.phone}
+العربية: ${data.car}
+المنطقة: ${data.area}
+الخدمة: ${data.service}
+التاريخ: ${data.booking_date}
+فترة الوصول: ${data.booking_time}
+الملاحظات: ${data.notes||'لا يوجد'}
+
+برجاء تأكيد السعر النهائي والموعد.`;
+}
+
 document.getElementById('getLocation').addEventListener('click',()=>{
-const status=document.getElementById('locationStatus'),mapLink=document.getElementById('openMap');
-if(!navigator.geolocation){status.textContent='المتصفح لا يدعم تحديد الموقع. اكتب وصف المكان في الملاحظات.';return}
+const status=document.getElementById('locationStatus');
+const mapLink=document.getElementById('openMap');
+
+if(!navigator.geolocation){
+status.textContent='المتصفح لا يدعم تحديد الموقع. اكتب وصف المكان في الملاحظات.';
+return;
+}
+
 status.textContent='جاري تحديد موقعك...';
+
 navigator.geolocation.getCurrentPosition(position=>{
-const lat=position.coords.latitude,lon=position.coords.longitude;
+const lat=position.coords.latitude;
+const lon=position.coords.longitude;
 customerLocation=`https://www.google.com/maps?q=${lat},${lon}`;
-mapLink.href=customerLocation;mapLink.style.display='inline-flex';
+mapLink.href=customerLocation;
+mapLink.style.display='inline-flex';
 status.textContent='تم تجهيز رابط موقعك. هيتم إرساله مع تفاصيل الحجز عند الإرسال.';
-},()=>{status.textContent='لم نتمكن من تحديد الموقع. اسمح للمتصفح بالموقع أو اكتب وصف المكان في الملاحظات.'},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+},()=>{
+status.textContent='لم نتمكن من تحديد الموقع. اسمح للمتصفح بالموقع أو اكتب وصف المكان في الملاحظات.';
+},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
 });
+
 document.getElementById('whatsappBooking').addEventListener('click',()=>{
 if(!form.reportValidity())return;
 const data=getBookingData();
 const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(bookingMessage(data))}`;
 window.open(url,'_blank','noopener');
 });
+
 form.addEventListener('submit',async event=>{
-event.preventDefault();if(!form.reportValidity())return;
-submitButton.disabled=true;submitButton.textContent='جاري إرسال الطلب...';result.classList.remove('error');result.textContent='';
+event.preventDefault();
+if(!form.reportValidity())return;
+
+submitButton.disabled=true;
+submitButton.textContent='جاري إرسال الطلب...';
+result.classList.remove('error');
+result.textContent='';
+
 const booking=getBookingData();
+
 try{
 const{createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
 const SUPABASE_URL='https://jsekidhcvipsbqrnxqhy.supabase.co';
 const SUPABASE_KEY='sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP';
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const{error}=await db.from('bookings').insert([booking]);
 if(error)throw error;
+
 result.textContent='تم استلام طلبك بنجاح، وهو الآن في انتظار موافقة الإدارة. سنتواصل معك لتأكيد الموعد والسعر النهائي. يمكنك أيضاً إرسال تفاصيل الطلب عبر واتساب.';
-form.reset();customerLocation='';document.getElementById('vehicleSummary').value=selectedVehicle();document.getElementById('openMap').style.display='none';document.getElementById('locationStatus').textContent='اضغط على زر الموقع لإرسال موقعك، أو اكتب وصف المكان في الملاحظات.';dateInput.min=localToday();
-}catch(error){console.error('Booking error:',error);result.classList.add('error');result.textContent='حصلت مشكلة أثناء إرسال الطلب. حاول مرة أخرى أو أرسل تفاصيل الحجز عبر واتساب.'}
-finally{submitButton.disabled=false;submitButton.textContent='إرسال طلب الحجز'}
+
+form.reset();
+customerLocation='';
+document.getElementById('vehicleSummary').value=selectedVehicle();
+document.getElementById('openMap').style.display='none';
+document.getElementById('locationStatus').textContent='اضغط على زر الموقع لإرسال موقعك، أو اكتب وصف المكان في الملاحظات.';
+dateInput.min=localToday();
+
+}catch(error){
+console.error('Booking error:',error);
+result.classList.add('error');
+result.textContent='حصلت مشكلة أثناء إرسال الطلب. حاول مرة أخرى أو أرسل تفاصيل الحجز عبر واتساب.';
+}finally{
+submitButton.disabled=false;
+submitButton.textContent='إرسال طلب الحجز';
+}
 });
 </script>
+
 <script>
-if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js').then(()=>console.log('Flash Car Care ready')).catch(error=>console.error('Service Worker:',error))})}
+if('serviceWorker' in navigator){
+window.addEventListener('load',()=>{
+navigator.serviceWorker.register('./service-worker.js')
+.then(()=>console.log('Flash Car Care ready'))
+.catch(error=>console.error('Service Worker:',error));
+});
+}
 </script>
+
 </body>
 </html>
