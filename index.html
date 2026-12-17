@@ -100,6 +100,10 @@ background:linear-gradient(90deg,#090a0c 2%,#090a0cdd 43%,#090a0c55 100%),url("h
 #sendRating:disabled{opacity:.45;cursor:not-allowed}
 .review-form{display:grid;gap:12px;text-align:right;margin-top:15px}
 .review-form input,.review-form textarea{width:100%}
+.review-identity{display:flex;align-items:center;gap:12px;text-align:right;background:#0b0d10;border:1px solid #51432b;border-radius:11px;padding:12px}
+.review-identity .review-avatar{width:43px;height:43px}
+.review-identity .review-name{color:var(--white)}
+.review-identity .review-verified{margin-top:3px}
 
 .review-dashboard{
 background:linear-gradient(145deg,#181b20,#101216);
@@ -129,7 +133,6 @@ display:grid;grid-template-columns:230px 1fr;gap:25px;align-items:center;
 .review-avatar{width:43px;height:43px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f1d99f,#bd9145);color:#17130b;font-weight:bold;font-size:18px;flex-shrink:0}
 .review-name{font-size:13px;font-weight:bold}
 .review-verified{color:var(--green);font-size:10px;display:flex;align-items:center;gap:4px}
-.review-verified span{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#20bd6920;border:1px solid var(--green);font-size:10px}
 .review-date{font-size:10px;color:var(--muted);margin-top:2px}
 .review-rating{color:var(--gold2);direction:ltr;margin-top:10px;letter-spacing:2px}
 .review-comment{font-size:12px;color:#d1d1d1;margin:9px 0 0;overflow-wrap:anywhere}
@@ -330,10 +333,17 @@ input,select,textarea{padding:12px;font-size:13px}
    <div class="customer-tile"><div class="symbol">💬</div><h3>الشكاوى والمقترحات</h3><p>رأيك يهمنا وهدفنا نكون أفضل دائمًا.</p><a class="btn btn-outline" href="https://wa.me/201559232247?text=أريد%20تقديم%20ملاحظة%20أو%20شكوى" target="_blank" rel="noopener">راسلنا</a></div>
 
    <div class="customer-tile">
-    <div class="symbol">⭐</div><h3>قيّم تجربتك</h3>
+    <div class="symbol">⭐</div>
+    <h3>قيّم تجربتك</h3>
     <p>رأيك يساعدنا نقدم خدمة أفضل.</p>
     <div class="review-form">
-     <input id="reviewName" maxlength="80" placeholder="اسمك" autocomplete="given-name">
+     <div class="review-identity">
+      <div class="review-avatar" id="reviewAvatar">؟</div>
+      <div>
+       <div class="review-name" id="reviewCustomerName">جاري التحقق من بياناتك</div>
+       <div class="review-verified">بيانات حجزك</div>
+      </div>
+     </div>
      <div>
       <label>تقييمك من 5 نجوم</label>
       <div class="rating-stars" id="ratingStars">
@@ -358,7 +368,6 @@ input,select,textarea{padding:12px;font-size:13px}
 <section id="reviews">
  <div class="container">
   <div class="section-title"><h2>تجارب <span class="gold">عملائنا</span></h2><p>آراء حقيقية من عملاء فلاش كار كير</p></div>
-
   <div class="review-dashboard">
    <div class="review-overview">
     <div class="review-score">
@@ -668,6 +677,17 @@ const errorText=await response.text();
 throw new Error(errorText||"تعذر تسجيل الحجز");
 }
 
+/* حفظ بيانات آخر حجز ناجح على نفس الجهاز لاستخدامها في نموذج التقييم */
+try{
+localStorage.setItem("fcc_review_customer",JSON.stringify({
+name:d.name,
+phone:d.phone
+}));
+}catch(storageError){
+console.warn("تعذر حفظ بيانات العميل على الجهاز",storageError);
+}
+showReviewIdentity();
+
 message.className="notice ok";
 message.textContent="تم إرسال طلب الحجز بنجاح! طلبك في انتظار تأكيد الموعد. اضغط زر واتساب لإرسال تفاصيل طلبك لنا.";
 $("whatsappLink").textContent="إرسال تفاصيل الحجز على واتساب الآن";
@@ -683,11 +703,44 @@ submit.textContent="إرسال طلب الحجز";
 }
 });
 
-/* نظام تقييمات العملاء - لا يعرض إلا التقييمات المعتمدة */
+/* نظام تقييمات العملاء */
 let selectedRating=0;
+let reviewCustomer=null;
+
+function getReviewCustomer(){
+try{
+const saved=localStorage.getItem("fcc_review_customer");
+if(!saved)return null;
+const data=JSON.parse(saved);
+if(!data.name||!data.phone)return null;
+return data;
+}catch(error){
+return null;
+}
+}
+
+function showReviewIdentity(){
+reviewCustomer=getReviewCustomer();
+
+if(!reviewCustomer){
+$("reviewAvatar").textContent="؟";
+$("reviewCustomerName").textContent="احجز أولًا لتتمكن من التقييم";
+$("sendRating").disabled=true;
+$("reviewMessage").textContent="بيانات الاسم تُسجل تلقائيًا بعد نجاح الحجز من هذا الجهاز.";
+$("reviewMessage").style.color="#c6a66b";
+return;
+}
+
+const firstName=reviewCustomer.name.trim().split(/\s+/)[0];
+$("reviewAvatar").textContent=firstName.charAt(0)||"ع";
+$("reviewCustomerName").textContent=firstName+" ****";
+$("reviewMessage").textContent="";
+}
 
 document.querySelectorAll("#ratingStars button").forEach(btn=>{
 btn.addEventListener("click",()=>{
+if(!reviewCustomer)return;
+
 selectedRating=Number(btn.dataset.rating);
 document.querySelectorAll("#ratingStars button").forEach(star=>{
 star.classList.toggle("active",Number(star.dataset.rating)<=selectedRating);
@@ -713,7 +766,6 @@ year:"numeric",month:"short",day:"numeric"
 
 function updateReviewDashboard(reviews){
 const count=reviews.length;
-const ratings=[1,2,3,4,5];
 const total=reviews.reduce((sum,r)=>sum+Number(r.rating),0);
 const average=count?total/count:0;
 const satisfied=count?Math.round(
@@ -729,7 +781,7 @@ const roundedAverage=Math.round(average);
 $("reviewAverageStars").textContent=
 "★".repeat(count?roundedAverage:0)+"☆".repeat(5-(count?roundedAverage:0));
 
-ratings.forEach(rating=>{
+[1,2,3,4,5].forEach(rating=>{
 const ratingCount=reviews.filter(r=>Number(r.rating)===rating).length;
 const percentage=count?(ratingCount/count)*100:0;
 $("count"+rating).textContent=ratingCount;
@@ -757,11 +809,7 @@ name.textContent=maskReviewName(review.customer_name);
 
 const verified=document.createElement("div");
 verified.className="review-verified";
-const verifiedMark=document.createElement("span");
-verifiedMark.textContent="✓";
-const verifiedText=document.createElement("span");
-verifiedText.textContent="تقييم معتمد";
-verified.append(verifiedMark,verifiedText);
+verified.textContent="✓ تقييم معتمد";
 
 const date=document.createElement("div");
 date.className="review-date";
@@ -785,7 +833,10 @@ return card;
 
 async function loadReviews(){
 const list=$("reviewsList");
-list.innerHTML='<div class="review-empty">جاري تحميل التقييمات...</div>';
+const loading=document.createElement("div");
+loading.className="review-empty";
+loading.textContent="جاري تحميل التقييمات...";
+list.replaceChildren(loading);
 
 try{
 const response=await fetch(
@@ -804,7 +855,10 @@ const reviews=await response.json();
 updateReviewDashboard(reviews);
 
 if(!reviews.length){
-list.innerHTML='<div class="review-empty">لسه مفيش تقييمات معتمدة منشورة. كن أول من يشارك تجربته معنا ⭐</div>';
+const empty=document.createElement("div");
+empty.className="review-empty";
+empty.textContent="لسه مفيش تقييمات معتمدة منشورة. كن أول من يشارك تجربته معنا ⭐";
+list.replaceChildren(empty);
 return;
 }
 
@@ -815,18 +869,28 @@ list.appendChild(createReviewCard(review));
 
 }catch(error){
 console.error("Reviews loading error:",error);
-list.innerHTML='<div class="review-empty">تعذر تحميل التقييمات حاليًا. حاول مرة أخرى لاحقًا.</div>';
+const empty=document.createElement("div");
+empty.className="review-empty";
+empty.textContent="تعذر تحميل التقييمات حاليًا. حاول مرة أخرى لاحقًا.";
+list.replaceChildren(empty);
 }
 }
 
 $("sendRating").addEventListener("click",async()=>{
-const name=$("reviewName").value.trim();
+reviewCustomer=getReviewCustomer();
+
 const comment=$("reviewComment").value.trim();
 const button=$("sendRating");
 const message=$("reviewMessage");
 
-if(name.length<2||!selectedRating||comment.length<3){
-message.textContent="اكتب اسمك واختر النجوم واكتب تعليقك.";
+if(!reviewCustomer){
+message.textContent="لا توجد بيانات حجز محفوظة على هذا الجهاز. احجز أولًا.";
+message.style.color="#ffaaaa";
+return;
+}
+
+if(!selectedRating||comment.length<3){
+message.textContent="اختار النجوم واكتب تعليقك.";
 message.style.color="#ffaaaa";
 return;
 }
@@ -845,7 +909,7 @@ headers:{
 "Prefer":"return=minimal"
 },
 body:JSON.stringify({
-customer_name:name,
+customer_name:reviewCustomer.name,
 rating:selectedRating,
 comment:comment,
 status:"pending"
@@ -860,17 +924,16 @@ throw new Error(errorText||"تعذر إرسال التقييم");
 message.textContent="وصلنا تقييمك بنجاح! هيظهر على الصفحة بعد مراجعة الإدارة واعتماده. شكرًا ليك ❤️";
 message.style.color="#20bd69";
 
-$("reviewName").value="";
 $("reviewComment").value="";
 selectedRating=0;
 $("ratingText").textContent="اختار عدد النجوم";
+
 document.querySelectorAll("#ratingStars button").forEach(star=>{
 star.classList.remove("active");
 });
 
 button.textContent="تم استلام تقييمك ✓";
-
-/* لا نضيف التقييم للقائمة العامة قبل اعتماده من الإدارة */
+/* لا نضيف التقييم للقائمة العامة قبل اعتماده */
 
 }catch(error){
 console.error("Review submit error:",error);
@@ -881,6 +944,7 @@ button.textContent="إرسال التقييم";
 }
 });
 
+showReviewIdentity();
 loadReviews();
 
 /* موسيقى ترحيبية أصلية */
