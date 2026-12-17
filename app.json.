@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Flash Car Care",
+    "slug": "flash-car-care",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./icon-512.png",
+    "android": {
+      "package": "com.flashcarcare.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./icon-512.png",
+        "backgroundColor": "#090a0c"
+      }
+    },
+    "ios": {
+      "supportsTablet": true
+    }
+  }
+}
