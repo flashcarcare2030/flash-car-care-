@@ -91,28 +91,52 @@ background:linear-gradient(90deg,#090a0c 2%,#090a0cdd 43%,#090a0c55 100%),url("h
 .customer-tile p{font-size:11px;color:var(--muted);min-height:40px}
 .customer-tile .btn{width:100%;font-size:11px;padding:10px}
 
-/* التقييمات */
+/* نظام التقييمات */
 .rating-stars{display:flex;justify-content:center;gap:7px;direction:ltr;margin:12px 0}
 .rating-stars button{border:0;background:none;color:#555;font-size:30px;padding:2px;line-height:1.2;transition:.2s}
 .rating-stars button.active{color:var(--gold2)}
 .rating-stars button:hover{transform:scale(1.15)}
 .rating-text{min-height:25px!important;margin:5px 0 10px!important}
-#sendRating:disabled{opacity:.4;cursor:not-allowed}
+#sendRating:disabled{opacity:.45;cursor:not-allowed}
 .review-form{display:grid;gap:12px;text-align:right;margin-top:15px}
 .review-form input,.review-form textarea{width:100%}
+
+.review-dashboard{
+background:linear-gradient(145deg,#181b20,#101216);
+border:1px solid #51432b;border-radius:16px;padding:23px;
+margin-bottom:22px;
+}
+.review-overview{
+display:grid;grid-template-columns:230px 1fr;gap:25px;align-items:center;
+}
+.review-score{text-align:center;border-left:1px solid var(--line);padding-left:20px}
+.review-score strong{display:block;font-size:53px;line-height:1.3;color:var(--gold2)}
+.review-score span{font-size:11px;color:var(--muted)}
+.review-score-stars{direction:ltr;color:var(--gold2);font-size:21px;letter-spacing:3px}
+.review-bars{display:grid;gap:8px}
+.review-bar-row{display:grid;grid-template-columns:55px 1fr 35px;align-items:center;gap:9px;font-size:11px;color:#ccc}
+.review-bar-track{height:8px;background:#292c31;border-radius:20px;overflow:hidden}
+.review-bar-fill{height:100%;width:0;background:linear-gradient(90deg,#bd9145,#f2d69a);border-radius:20px;transition:width .5s}
+.review-bar-number{text-align:left;color:var(--muted);direction:ltr}
 .review-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
 .review-stat{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:15px 5px;text-align:center}
 .review-stat strong{display:block;color:var(--gold2);font-size:23px}
 .review-stat span{font-size:10px;color:var(--muted)}
 .reviews-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.review-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:17px}
+.review-card{background:linear-gradient(145deg,#181b20,#111317);border:1px solid var(--line);border-radius:13px;padding:18px;transition:.2s}
+.review-card:hover{border-color:#8d7040;transform:translateY(-2px)}
 .review-head{display:flex;align-items:center;gap:11px}
 .review-avatar{width:43px;height:43px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f1d99f,#bd9145);color:#17130b;font-weight:bold;font-size:18px;flex-shrink:0}
 .review-name{font-size:13px;font-weight:bold}
-.review-verified{color:var(--green);font-size:11px}
-.review-rating{color:var(--gold2);direction:ltr;margin-top:7px}
+.review-verified{color:var(--green);font-size:10px;display:flex;align-items:center;gap:4px}
+.review-verified span{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#20bd6920;border:1px solid var(--green);font-size:10px}
+.review-date{font-size:10px;color:var(--muted);margin-top:2px}
+.review-rating{color:var(--gold2);direction:ltr;margin-top:10px;letter-spacing:2px}
 .review-comment{font-size:12px;color:#d1d1d1;margin:9px 0 0;overflow-wrap:anywhere}
 .review-empty{grid-column:1/-1;text-align:center;padding:25px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+.review-note{font-size:11px;color:var(--muted);text-align:center;margin-top:17px}
+.review-message{font-size:11px;min-height:20px;margin:0;color:var(--green)}
+.review-form textarea{min-height:90px}
 
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:17px}
 .gallery figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -203,9 +227,14 @@ section{padding:52px 0}
 .customer-tile .btn{font-size:9px;padding:9px 4px}
 .rating-stars{gap:3px}
 .rating-stars button{font-size:26px}
+.review-dashboard{padding:15px}
+.review-overview{grid-template-columns:1fr;gap:17px}
+.review-score{border-left:0;border-bottom:1px solid var(--line);padding:0 0 15px}
+.review-score strong{font-size:43px}
 .review-stats{gap:6px}
 .review-stat{padding:12px 3px}
 .review-stat strong{font-size:19px}
+.review-stat span{font-size:9px}
 .reviews-list{grid-template-columns:1fr}
 .gallery{gap:9px}
 .gallery img{height:125px}
@@ -304,7 +333,7 @@ input,select,textarea{padding:12px;font-size:13px}
     <div class="symbol">⭐</div><h3>قيّم تجربتك</h3>
     <p>رأيك يساعدنا نقدم خدمة أفضل.</p>
     <div class="review-form">
-     <input id="reviewName" maxlength="80" placeholder="اسمك الأول" autocomplete="given-name">
+     <input id="reviewName" maxlength="80" placeholder="اسمك" autocomplete="given-name">
      <div>
       <label>تقييمك من 5 نجوم</label>
       <div class="rating-stars" id="ratingStars">
@@ -318,25 +347,45 @@ input,select,textarea{padding:12px;font-size:13px}
      </div>
      <textarea id="reviewComment" maxlength="500" placeholder="اكتب رأيك في الخدمة..."></textarea>
      <button class="btn btn-gold" id="sendRating" type="button" disabled>إرسال التقييم</button>
-     <p id="reviewMessage" class="hint" aria-live="polite"></p>
+     <p id="reviewMessage" class="review-message" aria-live="polite"></p>
     </div>
    </div>
   </div>
-  <p class="hint" style="text-align:center;margin-top:20px">تظهر التقييمات بعد مراجعتها واعتمادها.</p>
+  <p class="hint" style="text-align:center;margin-top:20px">تظهر التقييمات بعد مراجعتها واعتمادها من الإدارة.</p>
  </div>
 </section>
 
 <section id="reviews">
  <div class="container">
-  <div class="section-title"><h2>تجارب <span class="gold">عملائنا</span></h2><p>آراء عملاء فلاش كار كير</p></div>
+  <div class="section-title"><h2>تجارب <span class="gold">عملائنا</span></h2><p>آراء حقيقية من عملاء فلاش كار كير</p></div>
+
+  <div class="review-dashboard">
+   <div class="review-overview">
+    <div class="review-score">
+     <strong id="reviewAverage">—</strong>
+     <div class="review-score-stars" id="reviewAverageStars">☆☆☆☆☆</div>
+     <span>متوسط تقييم العملاء</span>
+    </div>
+    <div class="review-bars">
+     <div class="review-bar-row"><span>5 نجوم</span><div class="review-bar-track"><div class="review-bar-fill" id="bar5"></div></div><span class="review-bar-number" id="count5">0</span></div>
+     <div class="review-bar-row"><span>4 نجوم</span><div class="review-bar-track"><div class="review-bar-fill" id="bar4"></div></div><span class="review-bar-number" id="count4">0</span></div>
+     <div class="review-bar-row"><span>3 نجوم</span><div class="review-bar-track"><div class="review-bar-fill" id="bar3"></div></div><span class="review-bar-number" id="count3">0</span></div>
+     <div class="review-bar-row"><span>نجمتان</span><div class="review-bar-track"><div class="review-bar-fill" id="bar2"></div></div><span class="review-bar-number" id="count2">0</span></div>
+     <div class="review-bar-row"><span>نجمة</span><div class="review-bar-track"><div class="review-bar-fill" id="bar1"></div></div><span class="review-bar-number" id="count1">0</span></div>
+    </div>
+   </div>
+  </div>
+
   <div class="review-stats">
    <div class="review-stat"><strong id="reviewCount">0</strong><span>إجمالي التقييمات</span></div>
-   <div class="review-stat"><strong id="reviewAverage">0.0</strong><span>متوسط النجوم</span></div>
-   <div class="review-stat"><strong id="reviewSatisfaction">0%</strong><span>رضا العملاء</span></div>
+   <div class="review-stat"><strong id="reviewSatisfaction">0%</strong><span>رضا العملاء (4 و5 نجوم)</span></div>
+   <div class="review-stat"><strong id="reviewFiveStars">0</strong><span>تقييمات خمس نجوم</span></div>
   </div>
+
   <div id="reviewsList" class="reviews-list">
    <div class="review-empty">جاري تحميل التقييمات...</div>
   </div>
+  <p class="review-note">كل التقييمات الظاهرة هنا تمت مراجعتها واعتمادها.</p>
  </div>
 </section>
 
@@ -634,7 +683,7 @@ submit.textContent="إرسال طلب الحجز";
 }
 });
 
-/* نظام تقييمات العملاء عبر Supabase */
+/* نظام تقييمات العملاء - لا يعرض إلا التقييمات المعتمدة */
 let selectedRating=0;
 
 document.querySelectorAll("#ratingStars button").forEach(btn=>{
@@ -653,37 +702,42 @@ const first=(String(name||"").trim().split(/\s+/)[0]||"عميل");
 return first+" ****";
 }
 
-async function loadReviews(){
-const list=$("reviewsList");
-try{
-const response=await fetch(
-SUPABASE_URL+"/rest/v1/customer_reviews?select=id,customer_name,rating,comment,created_at&status=eq.approved&order=created_at.desc",
-{
-headers:{
-"apikey":SUPABASE_KEY,
-"Authorization":"Bearer "+SUPABASE_KEY
+function formatReviewDate(dateValue){
+if(!dateValue)return "";
+const date=new Date(dateValue);
+if(Number.isNaN(date.getTime()))return "";
+return new Intl.DateTimeFormat("ar-EG",{
+year:"numeric",month:"short",day:"numeric"
+}).format(date);
 }
-}
-);
-if(!response.ok)throw new Error("تعذر تحميل التقييمات");
-const reviews=await response.json();
 
+function updateReviewDashboard(reviews){
 const count=reviews.length;
-const average=count?reviews.reduce((sum,r)=>sum+Number(r.rating),0)/count:0;
-const satisfied=count?Math.round(reviews.filter(r=>Number(r.rating)>=4).length/count*100):0;
+const ratings=[1,2,3,4,5];
+const total=reviews.reduce((sum,r)=>sum+Number(r.rating),0);
+const average=count?total/count:0;
+const satisfied=count?Math.round(
+reviews.filter(r=>Number(r.rating)>=4).length/count*100
+):0;
 
 $("reviewCount").textContent=count;
-$("reviewAverage").textContent=average.toFixed(1);
+$("reviewAverage").textContent=count?average.toFixed(1):"—";
 $("reviewSatisfaction").textContent=satisfied+"%";
+$("reviewFiveStars").textContent=reviews.filter(r=>Number(r.rating)===5).length;
 
-if(!count){
-list.innerHTML='<div class="review-empty">لسه مفيش تقييمات منشورة. كن أول من يشارك تجربته معنا ⭐</div>';
-return;
+const roundedAverage=Math.round(average);
+$("reviewAverageStars").textContent=
+"★".repeat(count?roundedAverage:0)+"☆".repeat(5-(count?roundedAverage:0));
+
+ratings.forEach(rating=>{
+const ratingCount=reviews.filter(r=>Number(r.rating)===rating).length;
+const percentage=count?(ratingCount/count)*100:0;
+$("count"+rating).textContent=ratingCount;
+$("bar"+rating).style.width=percentage+"%";
+});
 }
 
-list.replaceChildren();
-
-reviews.forEach(review=>{
+function createReviewCard(review){
 const card=document.createElement("article");
 card.className="review-card";
 
@@ -695,31 +749,72 @@ avatar.className="review-avatar";
 avatar.textContent=(String(review.customer_name||"ع").trim()[0]||"ع");
 
 const info=document.createElement("div");
+info.style.flex="1";
+
 const name=document.createElement("div");
 name.className="review-name";
 name.textContent=maskReviewName(review.customer_name);
 
 const verified=document.createElement("div");
 verified.className="review-verified";
-verified.textContent="✓ تقييم معتمد";
+const verifiedMark=document.createElement("span");
+verifiedMark.textContent="✓";
+const verifiedText=document.createElement("span");
+verifiedText.textContent="تقييم معتمد";
+verified.append(verifiedMark,verifiedText);
 
-info.append(name,verified);
+const date=document.createElement("div");
+date.className="review-date";
+date.textContent=formatReviewDate(review.created_at);
+
+info.append(name,verified,date);
 head.append(avatar,info);
 
 const stars=document.createElement("div");
 stars.className="review-rating";
-stars.textContent="★".repeat(Number(review.rating))+"☆".repeat(5-Number(review.rating));
+const rating=Math.max(0,Math.min(5,Number(review.rating)||0));
+stars.textContent="★".repeat(rating)+"☆".repeat(5-rating);
 
 const comment=document.createElement("p");
 comment.className="review-comment";
-comment.textContent=review.comment;
+comment.textContent=review.comment||"";
 
 card.append(head,stars,comment);
-list.appendChild(card);
+return card;
+}
+
+async function loadReviews(){
+const list=$("reviewsList");
+list.innerHTML='<div class="review-empty">جاري تحميل التقييمات...</div>';
+
+try{
+const response=await fetch(
+SUPABASE_URL+"/rest/v1/customer_reviews?select=customer_name,rating,comment,created_at&status=eq.approved&order=created_at.desc",
+{
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer "+SUPABASE_KEY
+}
+}
+);
+
+if(!response.ok)throw new Error("تعذر تحميل التقييمات");
+
+const reviews=await response.json();
+updateReviewDashboard(reviews);
+
+if(!reviews.length){
+list.innerHTML='<div class="review-empty">لسه مفيش تقييمات معتمدة منشورة. كن أول من يشارك تجربته معنا ⭐</div>';
+return;
+}
+
+list.replaceChildren();
+reviews.forEach(review=>{
+list.appendChild(createReviewCard(review));
 });
 
 }catch(error){
-console.error(error);
+console.error("Reviews loading error:",error);
 list.innerHTML='<div class="review-empty">تعذر تحميل التقييمات حاليًا. حاول مرة أخرى لاحقًا.</div>';
 }
 }
@@ -732,6 +827,7 @@ const message=$("reviewMessage");
 
 if(name.length<2||!selectedRating||comment.length<3){
 message.textContent="اكتب اسمك واختر النجوم واكتب تعليقك.";
+message.style.color="#ffaaaa";
 return;
 }
 
@@ -761,18 +857,23 @@ const errorText=await response.text();
 throw new Error(errorText||"تعذر إرسال التقييم");
 }
 
-message.textContent="شكرًا لك! تم استلام تقييمك وسيظهر بعد المراجعة والاعتماد.";
+message.textContent="وصلنا تقييمك بنجاح! هيظهر على الصفحة بعد مراجعة الإدارة واعتماده. شكرًا ليك ❤️";
 message.style.color="#20bd69";
 
 $("reviewName").value="";
 $("reviewComment").value="";
 selectedRating=0;
 $("ratingText").textContent="اختار عدد النجوم";
-document.querySelectorAll("#ratingStars button").forEach(star=>star.classList.remove("active"));
-button.textContent="تم إرسال التقييم ✓";
+document.querySelectorAll("#ratingStars button").forEach(star=>{
+star.classList.remove("active");
+});
+
+button.textContent="تم استلام تقييمك ✓";
+
+/* لا نضيف التقييم للقائمة العامة قبل اعتماده من الإدارة */
 
 }catch(error){
-console.error(error);
+console.error("Review submit error:",error);
 message.textContent="لم نتمكن من إرسال التقييم. حاول مرة أخرى.";
 message.style.color="#ffaaaa";
 button.disabled=false;
