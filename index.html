@@ -60,12 +60,13 @@ backdrop-filter:blur(15px);
 .nav .btn{padding:10px 16px;font-size:12px}
 
 .hero{
-min-height:650px;min-height:calc(88svh - 76px);
+min-height:650px;
+min-height:calc(88svh - 76px);
 display:flex;align-items:center;position:relative;overflow:hidden;
 background:
 linear-gradient(90deg,#090a0c 2%,#090a0cdd 43%,#090a0c55 100%),
-url("https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=2000&q=90")
-center/cover no-repeat;
+url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90")
+60% center/cover no-repeat;
 }
 .hero:after{
 content:"";position:absolute;inset:0;pointer-events:none;
@@ -112,7 +113,14 @@ border-radius:3px;font-size:10px;font-weight:bold;
 .tag.vip{background:#29251e;color:var(--gold2);border:1px solid #a9864a}
 .choose{width:100%;margin-top:16px;font-size:12px}
 .package-card{height:100%}
-.package-card .card-body{padding:25px}
+
+/* إصلاح شارات الباقات حتى لا تغطي العناوين */
+.package-card>.tag{
+top:13px;
+left:13px;
+right:auto;
+}
+.package-card .card-body{padding:55px 25px 25px}
 .package-card ul{padding-right:20px;color:#d2d2d2;font-size:12px;line-height:2.2}
 .package-card .price{margin-top:20px}
 
@@ -134,6 +142,35 @@ border-radius:12px;padding:23px;text-align:center;
 .customer-tile h3{font-size:15px;margin:7px 0}
 .customer-tile p{font-size:11px;color:var(--muted);min-height:40px}
 .customer-tile .btn{width:100%;font-size:11px;padding:10px}
+
+/* تقييم النجوم */
+.rating-stars{
+display:flex;
+justify-content:center;
+gap:7px;
+direction:ltr;
+margin:12px 0;
+}
+.rating-stars button{
+border:0;
+background:none;
+color:#555;
+font-size:30px;
+padding:2px;
+line-height:1.2;
+transition:.2s;
+}
+.rating-stars button.active{color:var(--gold2)}
+.rating-stars button:hover{transform:scale(1.15)}
+.rating-text{
+min-height:25px!important;
+margin:5px 0 10px!important;
+}
+#sendRating:disabled{
+opacity:.4;
+cursor:not-allowed;
+transform:none;
+}
 
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:17px}
 .gallery figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -214,7 +251,7 @@ section{padding:52px 0}
 min-height:570px;
 background:
 linear-gradient(90deg,#090a0cf5 0%,#090a0cce 60%,#090a0c66 100%),
-url("https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1100&q=85")
+url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85")
 60% center/cover no-repeat;
 }
 .hero-content{padding:55px 0}
@@ -236,7 +273,14 @@ url("https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fi
 .price small{font-size:9px}
 .tag{font-size:8px;padding:4px 7px;top:8px;right:8px}
 .choose{font-size:10px;padding:9px 5px;margin-top:10px}
-.package-card .card-body{padding:15px 10px}
+
+/* مساحة إضافية للشارة في الباقات على الموبايل */
+.package-card>.tag{
+top:9px;
+left:9px;
+right:auto;
+}
+.package-card .card-body{padding:45px 10px 15px}
 .package-card h3{font-size:12px}
 .package-card p{font-size:10px}
 .package-card ul{font-size:9px;padding-right:15px;line-height:2}
@@ -252,6 +296,8 @@ url("https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fi
 .customer-tile h3{font-size:12px}
 .customer-tile p{font-size:10px;min-height:45px}
 .customer-tile .btn{font-size:9px;padding:9px 4px}
+.rating-stars{gap:3px}
+.rating-stars button{font-size:26px}
 .gallery{gap:9px}
 .gallery img{height:125px}
 .gallery figcaption{font-size:10px;padding:9px}
@@ -423,7 +469,22 @@ input,select,textarea{padding:12px;font-size:13px}
    <div class="customer-tile"><div class="symbol">🧾</div><h3>سجل الخدمات</h3><p>اطلب تفاصيل الخدمات السابقة والفواتير.</p><a class="btn btn-outline" href="https://wa.me/201559232247?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B3%D8%AC%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%8A" target="_blank" rel="noopener">اطلب سجلك</a></div>
    <div class="customer-tile"><div class="symbol">🎁</div><h3>العروض والمكافآت</h3><p>اسأل عن العروض الحالية ومكافآت العملاء.</p><a class="btn btn-outline" href="https://wa.me/201559232247?text=%D9%85%D8%A7%20%D9%87%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D9%88%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F" target="_blank" rel="noopener">اكتشف العروض</a></div>
    <div class="customer-tile"><div class="symbol">💬</div><h3>الشكاوى والمقترحات</h3><p>رأيك يهمنا وهدفنا نكون أفضل دائمًا.</p><a class="btn btn-outline" href="https://wa.me/201559232247?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%A3%D9%88%20%D8%B4%D9%83%D9%88%D9%89" target="_blank" rel="noopener">راسلنا</a></div>
-   <div class="customer-tile"><div class="symbol">⭐</div><h3>تقييم الخدمة</h3><p>ساعدنا نعرف رأيك بعد تنفيذ الخدمة.</p><a class="btn btn-outline" href="https://wa.me/201559232247?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%81%D9%84%D8%A7%D8%B4%20%D9%83%D8%A7%D8%B1%20%D9%83%D9%8A%D8%B1" target="_blank" rel="noopener">قيّم تجربتك</a></div>
+
+   <!-- تقييم بالنجوم -->
+   <div class="customer-tile">
+    <div class="symbol">⭐</div>
+    <h3>قيّم تجربتك</h3>
+    <p>اختار عدد النجوم اللي يعبر عن تجربتك مع فلاش.</p>
+    <div class="rating-stars" id="ratingStars" aria-label="اختيار التقييم">
+     <button type="button" data-rating="1" aria-label="نجمة واحدة">★</button>
+     <button type="button" data-rating="2" aria-label="نجمتان">★</button>
+     <button type="button" data-rating="3" aria-label="ثلاث نجوم">★</button>
+     <button type="button" data-rating="4" aria-label="أربع نجوم">★</button>
+     <button type="button" data-rating="5" aria-label="خمس نجوم">★</button>
+    </div>
+    <p id="ratingText" class="rating-text">اختار تقييمك من 5 نجوم</p>
+    <button class="btn btn-outline" id="sendRating" type="button" disabled>إرسال التقييم</button>
+   </div>
   </div>
   <p class="hint" style="text-align:center;margin-top:20px">لخصوصيتك، تواصل معنا للتحقق من بياناتك ومساعدتك.</p>
  </div>
@@ -757,6 +818,34 @@ message.textContent="لم نتمكن من تسجيل الطلب. حاول مرة
 submit.disabled=false;
 submit.textContent="إرسال طلب الحجز";
 }
+});
+
+/* نظام تقييم النجوم وإرسال التقييم على واتساب */
+let selectedRating=0;
+
+document.querySelectorAll("#ratingStars button").forEach(btn=>{
+btn.addEventListener("click",()=>{
+selectedRating=Number(btn.dataset.rating);
+
+document.querySelectorAll("#ratingStars button").forEach(star=>{
+star.classList.toggle("active",Number(star.dataset.rating)<=selectedRating);
+});
+
+$("ratingText").textContent="تقييمك: "+selectedRating+" من 5 نجوم";
+$("sendRating").disabled=false;
+});
+});
+
+$("sendRating").addEventListener("click",()=>{
+if(!selectedRating)return;
+
+const message=
+"تقييم عميل Flash Car Care ⭐\n"+
+"التقييم: "+selectedRating+" من 5 نجوم\n"+
+"شكرًا لفلاش كار كير.";
+
+const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+window.open(url,"_blank","noopener,noreferrer");
 });
 
 /* موسيقى ترحيبية أصلية */
