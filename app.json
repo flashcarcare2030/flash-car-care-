@@ -1,7 +1,9 @@
+
 {
   "expo": {
     "name": "Flash Car Care",
-    "slug": "flash-car-care",
+    "slug": "flash-car-care-wlw-tlb-asmana-tqnyana-llmshrwa-aktb",
+    "owner": "flash_2030_care",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
@@ -15,6 +17,11 @@
     },
     "ios": {
       "supportsTablet": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c6e8fe9d-fc77-4f7d-ac7c-dea866f1affe"
+      }
     }
   }
 }
