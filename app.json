@@ -7,12 +7,19 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
+    "description": "Flash Car Care - خدمات غسيل وتنظيف والعناية بالسيارات حتى باب منزلك.",
     "icon": "./icon-512.png",
     "android": {
       "package": "com.flashcarcare.app",
+      "permissions": [
+        "INTERNET",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./icon-512.png",
-        "backgroundColor": "#090a0c"
+        "backgroundColor": "#07111D"
       }
     },
     "ios": {
