@@ -1,16 +1,16 @@
-
 {
   "expo": {
     "name": "Flash Car Care",
     "slug": "flash-car-care-wlw-tlb-asmana-tqnyana-llmshrwa-aktb",
     "owner": "flash_2030_care",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "description": "Flash Car Care - خدمات غسيل وتنظيف والعناية بالسيارات حتى باب منزلك.",
     "icon": "./icon-512.png",
     "android": {
       "package": "com.flashcarcare.app",
+      "versionCode": 3,
       "permissions": [
         "INTERNET",
         "ACCESS_FINE_LOCATION",
@@ -19,7 +19,7 @@
       ],
       "adaptiveIcon": {
         "foregroundImage": "./icon-512.png",
-        "backgroundColor": "#07111D"
+        "backgroundColor": "#061321"
       }
     },
     "ios": {
