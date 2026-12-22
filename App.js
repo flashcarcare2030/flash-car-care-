@@ -9,7 +9,7 @@ import {
 
 // ============================================
 // FLASH CAR CARE — PREMIUM CUSTOMER APP
-// BLACK / ELECTRIC BLUE / GOLD
+// BLACK / GOLD EDITION
 // ============================================
 
 const SUPABASE_URL = 'https://jsekidhcvipsbqrnxqhy.supabase.co';
@@ -18,21 +18,21 @@ const WHATSAPP = '201559232247';
 const PHONE = '01559232247';
 
 const C = {
-  bg: '#070B14',
-  panel: '#101827',
-  panel2: '#142238',
-  panel3: '#1B2D46',
-  blue: '#168BFF',
-  blue2: '#42B4FF',
-  blueDark: '#0754A5',
+  bg: '#080808',
+  panel: '#141414',
+  panel2: '#1C1A16',
+  panel3: '#292319',
+  blue: '#C49A43',
+  blue2: '#F0D18A',
+  blueDark: '#806027',
   gold: '#D8B45A',
-  gold2: '#F2D58B',
-  white: '#F7FAFF',
-  muted: '#9BAEC5',
-  line: '#263A54',
-  green: '#42D39A',
+  gold2: '#F5DEA0',
+  white: '#FAF7F0',
+  muted: '#B6AA91',
+  line: '#403521',
+  green: '#65C995',
   red: '#FF7777',
-  input: '#0B1422'
+  input: '#11100D'
 };
 
 const HERO_IMAGE =
@@ -50,7 +50,7 @@ const SERVICES = [
 const PACKAGES = [
   { name: 'فضية', price: 600, detail: '4 غسلات خارجية', washes: 4, service: 'غسيل خارجي', color: '#C7D0DE' },
   { name: 'ذهبية', price: 1000, detail: '3 غسلات داخلية وخارجية', washes: 3, service: 'داخلي وخارجي', color: C.gold },
-  { name: 'بلاتينية VIP', price: 1200, detail: '4 غسلات داخلية وخارجية', washes: 4, service: 'داخلي وخارجي', color: '#E8ECF5' }
+  { name: 'بلاتينية VIP', price: 1200, detail: '4 غسلات داخلية وخارجية', washes: 4, service: 'داخلي وخارجي', color: '#E8D9B8' }
 ];
 
 const AREAS = ['التجمع الخامس', 'مدينتي', 'مصر الجديدة', 'مدينة نصر', 'منطقة أخرى'];
@@ -120,7 +120,7 @@ function Field({ label, value, onChangeText, placeholder, keyboardType, multilin
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder || label}
-        placeholderTextColor="#6F829A"
+        placeholderTextColor="#81745D"
         keyboardType={keyboardType || 'default'}
         multiline={multiline}
         secureTextEntry={secureTextEntry}
@@ -954,7 +954,7 @@ export default function App() {
 }
 
 // ============================================
-// PREMIUM DESIGN SYSTEM
+// PREMIUM BLACK & GOLD DESIGN SYSTEM
 // ============================================
 
 const styles = StyleSheet.create({
@@ -971,47 +971,47 @@ const styles = StyleSheet.create({
     borderBottomColor: C.line, backgroundColor: C.bg
   },
   logo: { color: C.white, fontSize: 25, fontWeight: '900', letterSpacing: 1.5 },
-  logoSub: { color: C.blue2, fontSize: 9, letterSpacing: 4, textAlign: 'center', fontWeight: '900' },
+  logoSub: { color: C.gold, fontSize: 9, letterSpacing: 4, textAlign: 'center', fontWeight: '900' },
   headerTitle: { color: C.white, fontSize: 15, fontWeight: '900' },
   headerHint: { color: C.muted, fontSize: 8, marginTop: 4, letterSpacing: 1.2 },
 
   hero: {
     marginTop: 16, minHeight: 390, borderRadius: 23,
-    overflow: 'hidden', borderWidth: 1, borderColor: '#1C6CB2',
+    overflow: 'hidden', borderWidth: 1, borderColor: C.gold,
     justifyContent: 'flex-end', backgroundColor: C.panel
   },
   heroImage: { resizeMode: 'cover' },
   heroShade: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(3,9,20,0.65)'
+    backgroundColor: 'rgba(3,3,3,0.68)'
   },
   heroContent: { padding: 20, alignItems: 'flex-end' },
   heroPill: {
-    borderWidth: 1, borderColor: C.blue2, borderRadius: 30,
+    borderWidth: 1, borderColor: C.gold, borderRadius: 30,
     paddingHorizontal: 12, paddingVertical: 7,
-    backgroundColor: 'rgba(7,20,40,0.75)'
+    backgroundColor: 'rgba(20,16,8,0.82)'
   },
-  heroPillText: { color: C.blue2, fontSize: 9, letterSpacing: 1.4, fontWeight: '900' },
+  heroPillText: { color: C.gold2, fontSize: 9, letterSpacing: 1.4, fontWeight: '900' },
   heroTitle: {
     color: C.white, fontSize: 37, fontWeight: '900',
     textAlign: 'right', lineHeight: 49, marginTop: 16
   },
   heroDesc: {
-    color: '#E1EAF7', textAlign: 'right', fontSize: 13,
+    color: '#E8DFCC', textAlign: 'right', fontSize: 13,
     marginTop: 10, marginBottom: 8, lineHeight: 23
   },
   heroFoot: { flexDirection: 'row', alignItems: 'center', marginTop: 17 },
   heroDot: { width: 7, height: 7, borderRadius: 5, backgroundColor: C.gold, marginRight: 8 },
-  heroFootText: { color: '#D8E5F6', fontSize: 10, letterSpacing: 1 },
+  heroFootText: { color: '#E4D5B5', fontSize: 10, letterSpacing: 1 },
 
   button: {
-    backgroundColor: C.blue, borderRadius: 13, paddingVertical: 14,
+    backgroundColor: C.gold, borderRadius: 13, paddingVertical: 14,
     paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center',
-    marginTop: 12, borderWidth: 1, borderColor: '#53B6FF'
+    marginTop: 12, borderWidth: 1, borderColor: C.gold2
   },
-  buttonOutline: { backgroundColor: 'transparent', borderWidth: 1, borderColor: C.blue2 },
+  buttonOutline: { backgroundColor: 'transparent', borderWidth: 1, borderColor: C.gold },
   buttonSmall: { paddingVertical: 9 },
-  buttonText: { color: '#FFFFFF', fontSize: 14, fontWeight: '900' },
+  buttonText: { color: '#171107', fontSize: 14, fontWeight: '900' },
 
   quickGrid: {
     flexDirection: 'row-reverse', flexWrap: 'wrap',
@@ -1024,10 +1024,10 @@ const styles = StyleSheet.create({
   },
   quickIconBox: {
     width: 43, height: 43, borderRadius: 14,
-    backgroundColor: '#102B49', borderWidth: 1, borderColor: '#1C5F9A',
+    backgroundColor: '#2B2110', borderWidth: 1, borderColor: C.gold,
     alignItems: 'center', justifyContent: 'center', marginBottom: 8
   },
-  quickIcon: { color: C.blue2, fontSize: 24, fontWeight: '900' },
+  quickIcon: { color: C.gold2, fontSize: 24, fontWeight: '900' },
   quickText: { color: C.white, fontSize: 11, fontWeight: '800' },
 
   section: { marginTop: 25 },
@@ -1042,21 +1042,21 @@ const styles = StyleSheet.create({
   serviceImage: { width: '100%', height: 112, backgroundColor: C.panel2 },
   serviceTileInfo: { padding: 10, alignItems: 'flex-end' },
   serviceTileTitle: { color: C.white, fontSize: 12, fontWeight: '900' },
-  serviceTilePrice: { color: C.blue2, fontSize: 12, fontWeight: '900', marginTop: 6 },
+  serviceTilePrice: { color: C.gold2, fontSize: 12, fontWeight: '900', marginTop: 6 },
 
   packageBanner: {
     marginTop: 19, borderRadius: 19, padding: 19,
-    backgroundColor: '#102B49', borderWidth: 1, borderColor: C.blue,
+    backgroundColor: '#241C0D', borderWidth: 1, borderColor: C.gold,
     overflow: 'hidden', alignItems: 'flex-end'
   },
   packageBannerGlow: {
     position: 'absolute', width: 150, height: 150, borderRadius: 100,
-    backgroundColor: '#155A9A', opacity: 0.35, top: -70, left: -35
+    backgroundColor: '#A77B2D', opacity: 0.25, top: -70, left: -35
   },
-  packageBannerEyebrow: { color: C.gold, fontSize: 9, letterSpacing: 2, fontWeight: '900' },
+  packageBannerEyebrow: { color: C.gold2, fontSize: 9, letterSpacing: 2, fontWeight: '900' },
   packageBannerTitle: { color: C.white, fontSize: 20, fontWeight: '900', marginTop: 9 },
-  packageBannerDesc: { color: '#C1D5EB', fontSize: 12, marginTop: 7 },
-  packageBannerLink: { color: C.blue2, fontSize: 12, fontWeight: '900', marginTop: 14 },
+  packageBannerDesc: { color: '#D9CBAE', fontSize: 12, marginTop: 7 },
+  packageBannerLink: { color: C.gold2, fontSize: 12, fontWeight: '900', marginTop: 14 },
 
   card: {
     backgroundColor: C.panel, borderWidth: 1, borderColor: C.line,
@@ -1073,8 +1073,8 @@ const styles = StyleSheet.create({
   serviceListInfo: { flex: 1, alignItems: 'flex-end', paddingHorizontal: 10 },
   rowTitle: { color: C.white, textAlign: 'right', fontSize: 14, fontWeight: '900' },
   rowDesc: { color: C.muted, textAlign: 'right', fontSize: 11, marginTop: 5, lineHeight: 19 },
-  rowPrice: { color: C.blue2, textAlign: 'right', fontSize: 13, fontWeight: '900', marginTop: 7 },
-  rowArrow: { color: C.blue2, fontSize: 27, marginHorizontal: 5 },
+  rowPrice: { color: C.gold2, textAlign: 'right', fontSize: 13, fontWeight: '900', marginTop: 7 },
+  rowArrow: { color: C.gold2, fontSize: 27, marginHorizontal: 5 },
   muted: { color: C.muted, fontSize: 10 },
 
   packageCard: {
@@ -1083,53 +1083,53 @@ const styles = StyleSheet.create({
   },
   packageTop: { flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center' },
   packageName: { color: C.gold, fontSize: 16, fontWeight: '900', textAlign: 'right' },
-  packagePrice: { color: C.gold, fontSize: 16, fontWeight: '900' },
+  packagePrice: { color: C.gold2, fontSize: 16, fontWeight: '900' },
   packageDetail: { color: C.muted, textAlign: 'right', marginTop: 8, fontSize: 12 },
 
   field: { marginTop: 13 },
-  label: { color: '#DCEBFA', textAlign: 'right', fontSize: 12, fontWeight: '800', marginBottom: 7, marginTop: 10 },
+  label: { color: '#E8D9B8', textAlign: 'right', fontSize: 12, fontWeight: '800', marginBottom: 7, marginTop: 10 },
   input: {
-    minHeight: 48, borderWidth: 1, borderColor: '#294969',
+    minHeight: 48, borderWidth: 1, borderColor: '#69532B',
     backgroundColor: C.input, borderRadius: 11, color: C.white,
     paddingHorizontal: 13, paddingVertical: 11, fontSize: 14
   },
   wrap: { flexDirection: 'row-reverse', flexWrap: 'wrap', marginTop: 5, marginBottom: 5 },
   choice: {
-    borderWidth: 1, borderColor: '#30445E', backgroundColor: C.panel,
+    borderWidth: 1, borderColor: '#51432B', backgroundColor: C.panel,
     paddingHorizontal: 11, paddingVertical: 10, borderRadius: 10,
     marginLeft: 7, marginBottom: 7
   },
-  choiceActive: { borderColor: C.blue2, backgroundColor: '#102C4A' },
-  choiceText: { color: '#D5E0ED', fontSize: 11, fontWeight: '800' },
+  choiceActive: { borderColor: C.gold, backgroundColor: '#30230E' },
+  choiceText: { color: '#E4D9C5', fontSize: 11, fontWeight: '800' },
 
   totalLabel: { color: C.muted, textAlign: 'center', fontSize: 12 },
-  totalPrice: { color: C.gold, textAlign: 'center', fontSize: 29, fontWeight: '900', marginTop: 7 },
+  totalPrice: { color: C.gold2, textAlign: 'center', fontSize: 29, fontWeight: '900', marginTop: 7 },
   note: { color: C.muted, fontSize: 11, textAlign: 'right', marginTop: 10, lineHeight: 20 },
   empty: { color: C.muted, textAlign: 'center', padding: 24, lineHeight: 24 },
   status: { color: C.green, fontSize: 11, fontWeight: '900' },
-  stars: { color: C.gold, marginVertical: 7, fontSize: 17 },
+  stars: { color: C.gold2, marginVertical: 7, fontSize: 17 },
 
-  whatsCard: { borderColor: C.blueDark, marginTop: 20 },
+  whatsCard: { borderColor: C.goldDark, marginTop: 20 },
   whatsTitle: { color: C.white, fontSize: 15, fontWeight: '900', textAlign: 'center' },
-  whatsNumber: { color: C.blue2, fontSize: 22, fontWeight: '900', textAlign: 'center', marginTop: 8 },
+  whatsNumber: { color: C.gold2, fontSize: 22, fontWeight: '900', textAlign: 'center', marginTop: 8 },
 
   footer: { alignItems: 'center', paddingVertical: 28 },
-  footerLogo: { color: C.blue2, fontSize: 17, fontWeight: '900', letterSpacing: 2 },
+  footerLogo: { color: C.gold2, fontSize: 17, fontWeight: '900', letterSpacing: 2 },
   footerText: { color: C.muted, fontSize: 9, letterSpacing: 1.4, marginTop: 6 },
 
   bottomNav: {
-    flexDirection: 'row-reverse', backgroundColor: '#080F1B',
+    flexDirection: 'row-reverse', backgroundColor: '#0D0C09',
     borderTopWidth: 1, borderTopColor: C.line, paddingTop: 9, paddingBottom: 7
   },
   navItem: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  navIcon: { color: '#91A3B9', fontSize: 21 },
-  navIconActive: { color: C.blue2, fontSize: 24 },
-  navText: { color: '#91A3B9', fontSize: 9, marginTop: 4, fontWeight: '700' },
-  navTextActive: { color: C.blue2, fontWeight: '900' },
+  navIcon: { color: '#9A907D', fontSize: 21 },
+  navIconActive: { color: C.gold2, fontSize: 24 },
+  navText: { color: '#9A907D', fontSize: 9, marginTop: 4, fontWeight: '700' },
+  navTextActive: { color: C.gold2, fontWeight: '900' },
 
   loadingOverlay: {
     position: 'absolute', top: 0, bottom: 0, left: 0, right: 0,
-    backgroundColor: 'rgba(0,5,15,0.78)', alignItems: 'center', justifyContent: 'center'
+    backgroundColor: 'rgba(0,0,0,0.82)', alignItems: 'center', justifyContent: 'center'
   },
-  loadingText: { color: C.blue2, fontSize: 11, fontWeight: '900', letterSpacing: 2, marginTop: 12 }
+  loadingText: { color: C.gold2, fontSize: 11, fontWeight: '900', letterSpacing: 2, marginTop: 12 }
 });
