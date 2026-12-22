@@ -1,3 +1,4 @@
+
 {
   "name": "flash-car-care",
   "version": "1.1.0",
@@ -14,7 +15,8 @@
     "react": "19.3.0",
     "react-native": "0.88.0",
     "@supabase/supabase-js": "^2.120.1",
-    "react-native-url-polyfill": "^4.0.0"
+    "react-native-url-polyfill": "^4.0.0",
+    "react-native-webview": "14.0.1"
   },
   "devDependencies": {
     "eas-cli": "^16.0.0"
