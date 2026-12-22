@@ -7,36 +7,20 @@ import {
   KeyboardAvoidingView, Platform
 } from 'react-native';
 
-// ============================================
-// FLASH CAR CARE — PREMIUM CUSTOMER APP
-// BLACK / GOLD EDITION
-// ============================================
-
 const SUPABASE_URL = 'https://jsekidhcvipsbqrnxqhy.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ITy4j3UciUamVHb4hwFauw_5dShbGiP';
 const WHATSAPP = '201559232247';
 const PHONE = '01559232247';
 
 const C = {
-  bg: '#080808',
-  panel: '#141414',
-  panel2: '#1C1A16',
-  panel3: '#292319',
-  blue: '#C49A43',
-  blue2: '#F0D18A',
-  blueDark: '#806027',
-  gold: '#D8B45A',
-  gold2: '#F5DEA0',
-  white: '#FAF7F0',
-  muted: '#B6AA91',
-  line: '#403521',
-  green: '#65C995',
-  red: '#FF7777',
-  input: '#11100D'
+  bg: '#080808', panel: '#141414', panel2: '#1C1A16', panel3: '#292319',
+  blue: '#C49A43', blue2: '#F0D18A', blueDark: '#806027',
+  gold: '#D8B45A', gold2: '#F5DEA0', white: '#FAF7F0',
+  muted: '#B6AA91', line: '#403521', green: '#65C995',
+  red: '#FF7777', input: '#11100D'
 };
 
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=85';
+const HERO_IMAGE = 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=85';
 
 const SERVICES = [
   { name: 'غسيل خارجي', price: 250, icon: '🚘', desc: 'تنظيف الهيكل الخارجي والعناية بالمظهر', image: 'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=700&q=80' },
@@ -84,10 +68,7 @@ async function api(path, options = {}, token) {
   return data;
 }
 
-// ============================================
 // REUSABLE COMPONENTS
-// ============================================
-
 function Txt({ children, style }) {
   return <Text style={[styles.text, style]}>{children}</Text>;
 }
@@ -158,10 +139,7 @@ function Divider() {
   return <View style={styles.divider} />;
 }
 
-// ============================================
 // MAIN APP
-// ============================================
-
 export default function App() {
   const [screen, setScreen] = useState('home');
   const [tab, setTab] = useState('home');
@@ -253,10 +231,7 @@ export default function App() {
 
   useEffect(() => { loadReviews(); }, []);
 
-  // ============================================
   // AUTHENTICATION
-  // ============================================
-
   async function signInOrUp() {
     const email = auth.email.trim().toLowerCase();
 
@@ -339,10 +314,7 @@ export default function App() {
     }
   }
 
-  // ============================================
   // BOOKING
-  // ============================================
-
   async function submitBooking() {
     const name = booking.name.trim();
     const phone = booking.phone.trim();
@@ -412,10 +384,7 @@ export default function App() {
     }
   }
 
-  // ============================================
   // REVIEWS / TRACKING / REFRESH / LOGOUT
-  // ============================================
-
   async function submitReview() {
     if (!session?.access_token) {
       return Alert.alert('يلزم تسجيل الدخول', 'سجّل الدخول قبل إرسال تقييمك.');
@@ -494,10 +463,7 @@ export default function App() {
     ]);
   }
 
-  // ============================================
   // HOME SCREEN
-  // ============================================
-
   function HomeScreen() {
     const shortcuts = [
       ['booking', 'احجز الآن', '＋'],
@@ -516,12 +482,8 @@ export default function App() {
             <View style={styles.heroPill}>
               <Txt style={styles.heroPillText}>PREMIUM MOBILE CAR CARE</Txt>
             </View>
-            <Txt style={styles.heroTitle}>
-              عناية تليق{'\n'}بسيارتك
-            </Txt>
-            <Txt style={styles.heroDesc}>
-              تجربة عناية احترافية لسيارتك حتى باب بيتك.
-            </Txt>
+            <Txt style={styles.heroTitle}>عناية تليق{'\n'}بسيارتك</Txt>
+            <Txt style={styles.heroDesc}>تجربة عناية احترافية لسيارتك حتى باب بيتك.</Txt>
             <Button title="احجز خدمتك الآن  ←" onPress={() => go('booking')} />
             <View style={styles.heroFoot}>
               <View style={styles.heroDot} />
@@ -573,10 +535,7 @@ export default function App() {
     );
   }
 
-  // ============================================
   // SERVICES / PACKAGES
-  // ============================================
-
   function ServicesScreen() {
     return (
       <Section title="خدماتنا" subtitle="عناية احترافية تناسب سيارتك">
@@ -616,10 +575,7 @@ export default function App() {
     );
   }
 
-  // ============================================
   // BOOKING
-  // ============================================
-
   function BookingScreen() {
     return (
       <>
@@ -696,10 +652,7 @@ export default function App() {
     );
   }
 
-  // ============================================
   // ORDERS
-  // ============================================
-
   function OrdersScreen() {
     return (
       <Section title="حجوزاتي" subtitle="تابع طلبات خدماتك">
@@ -746,10 +699,7 @@ export default function App() {
     );
   }
 
-  // ============================================
   // PROFILE / AUTH
-  // ============================================
-
   function ProfileScreen() {
     return (
       <Section title="حساب العميل" subtitle="بياناتك وخدماتك في مكان واحد">
@@ -799,10 +749,7 @@ export default function App() {
     );
   }
 
-  // ============================================
   // OFFERS / REVIEWS / SUPPORT / TRACKING
-  // ============================================
-
   function OffersScreen() {
     return (
       <Section title="عروض Flash" subtitle="عناية مميزة وعروض خاصة">
@@ -864,10 +811,7 @@ export default function App() {
     );
   }
 
-  // ============================================
   // SCREEN ROUTER
-  // ============================================
-
   function renderScreen() {
     switch (screen) {
       case 'home': return <HomeScreen />;
@@ -893,10 +837,7 @@ export default function App() {
     ['profile', 'حسابي', '●']
   ];
 
-  // ============================================
   // APP LAYOUT
-  // ============================================
-
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
@@ -953,15 +894,11 @@ export default function App() {
   );
 }
 
-// ============================================
 // PREMIUM BLACK & GOLD DESIGN SYSTEM
-// ============================================
-
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: C.bg },
   scroll: { flex: 1 },
   content: { paddingHorizontal: 16, paddingBottom: 25 },
-
   text: { color: C.white, writingDirection: 'rtl' },
 
   header: {
@@ -981,10 +918,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end', backgroundColor: C.panel
   },
   heroImage: { resizeMode: 'cover' },
-  heroShade: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(3,3,3,0.68)'
-  },
+  heroShade: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(3,3,3,0.68)' },
   heroContent: { padding: 20, alignItems: 'flex-end' },
   heroPill: {
     borderWidth: 1, borderColor: C.gold, borderRadius: 30,
@@ -1109,7 +1043,8 @@ const styles = StyleSheet.create({
   status: { color: C.green, fontSize: 11, fontWeight: '900' },
   stars: { color: C.gold2, marginVertical: 7, fontSize: 17 },
 
-  whatsCard: { borderColor: C.goldDark, marginTop: 20 },
+  // تم تصحيح اللون هنا: C.gold بدل C.goldDark
+  whatsCard: { borderColor: C.gold, marginTop: 20 },
   whatsTitle: { color: C.white, fontSize: 15, fontWeight: '900', textAlign: 'center' },
   whatsNumber: { color: C.gold2, fontSize: 22, fontWeight: '900', textAlign: 'center', marginTop: 8 },
 
